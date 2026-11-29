@@ -22,6 +22,8 @@ world-salary-across, world-work-hours.
 - `shown`: `{name: {"input": KEY, "format"} | {"labelOf": KEY}}`: inputs formatted for the text.
 - `phrases`: `{name: {"one": t, "many": t}}` chosen by the number of items, or any phrase.
 - `bars`: `title`, `unit`, `currency`, `ends` (keep only the first and last n).
+- `bars.ref`: `{"input": KEY}`: a reference line across the bars at that input's value, keyed
+  "Your salary: {amount}" in the app.
 - `rowStats`: `{"label": "Same living standard in {label}"}`: one stat per item instead of bars.
 - `stats` / `caveats`: conditional, as in item_record.
 

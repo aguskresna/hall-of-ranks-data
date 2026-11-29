@@ -371,7 +371,8 @@
           {
             "text": "Angka hari ini termasuk orang yang berpindah ke AS dan tidak termasuk mereka yang telah keluar."
           }
-        ]
+        ],
+        "placeName": "AS"
       },
       "text": {
         "sentence": "Kira-kira {alive} orang yang lahir pada {year} tinggal di AS hari ini.{birthsLine}"
@@ -1426,7 +1427,15 @@
         }
       },
       "params": {
-        "error": "Belum ada angka untuk pekerjaan itu."
+        "error": "Belum ada angka untuk pekerjaan itu.",
+        "pair": [
+          {
+            "label": "Wanita"
+          },
+          {
+            "label": "Lelaki"
+          }
+        ]
       },
       "text": {
         "headline": "{cents}¢ bagi setiap $1",
@@ -2132,6 +2141,11 @@
         ],
         "projection": {
           "caveat": "Angka selepas 2023 ialah unjuran PBB."
+        },
+        "placeName": {
+          "map": {
+            "WLD": "dunia"
+          }
         }
       },
       "text": {

@@ -371,7 +371,8 @@
           {
             "text": "Jumlah saat ini termasuk orang yang pindah ke AS dan tidak menghitung mereka yang sudah pergi."
           }
-        ]
+        ],
+        "placeName": "AS"
       },
       "text": {
         "sentence": "Sekitar {alive} orang kelahiran {year} tinggal di AS saat ini.{birthsLine}"
@@ -1426,7 +1427,15 @@
         }
       },
       "params": {
-        "error": "Belum ada angka untuk pekerjaan itu."
+        "error": "Belum ada angka untuk pekerjaan itu.",
+        "pair": [
+          {
+            "label": "Perempuan"
+          },
+          {
+            "label": "Laki-laki"
+          }
+        ]
       },
       "text": {
         "headline": "{cents}¢ per $1",
@@ -2132,6 +2141,11 @@
         ],
         "projection": {
           "caveat": "Angka setelah 2023 adalah proyeksi PBB."
+        },
+        "placeName": {
+          "map": {
+            "WLD": "dunia"
+          }
         }
       },
       "text": {

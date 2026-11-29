@@ -22,3 +22,5 @@ value is `{KEY}` in templates and paths. Lists of `stats` and `caveats` in param
 or conditional ones, `{"stat": [label, value], "when": FLAG}` / `{"text": template, "unless": FLAG}`,
 added after `text.stats` / `text.caveats`; a caveat may be a phrase, skipped when it comes out empty.
 `projection: {"after": 2023, "caveat": "..."}` adds the caveat when a year used is past `after`.
+- `placeName`: the place as a name ("the US", or a map on the place input), for the two bars
+  "Babies born in {year}" and "Living in {place} today" the app draws when there are births and no grid.

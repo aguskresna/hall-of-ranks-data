@@ -24,3 +24,5 @@ value is `{KEY}` in templates and paths. Lists of `stats` and `caveats` in param
 or conditional ones, `{"stat": [label, value], "when": FLAG}` / `{"text": template, "unless": FLAG}`,
 added after `text.stats` / `text.caveats`; a caveat may be a phrase, skipped when it comes out empty.
 `projection: {"after": 2023, "caveat": "..."}` adds the caveat when a year used is past `after`.
+- `pair`: `[{"label": template, "value": pointName, "main": true}, ...]`: two bars in the result card
+  (then and now); the `main` one is what the headline is about.

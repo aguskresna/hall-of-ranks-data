@@ -81,7 +81,18 @@
             "type": "int"
           }
         }
-      }
+      },
+      "pair": [
+        {
+          "label": "Women",
+          "value": "women",
+          "main": true
+        },
+        {
+          "label": "Men",
+          "value": "men"
+        }
+      ]
     },
     "text": {
       "headline": "{cents}¢ per $1",
@@ -1016,7 +1027,10 @@
         "title": "Salary needed for the same standard of living",
         "ends": 5,
         "unit": "money",
-        "currency": "USD"
+        "currency": "USD",
+        "ref": {
+          "input": "salary"
+        }
       }
     },
     "text": {

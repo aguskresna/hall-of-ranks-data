@@ -324,6 +324,13 @@
       "projection": {
         "after": 2023,
         "caveat": "Figures after 2023 are UN projections."
+      },
+      "placeName": {
+        "input": "place",
+        "map": {
+          "WLD": "the world"
+        },
+        "default": "{label.place}"
       }
     },
     "text": {
@@ -420,7 +427,18 @@
       "projection": {
         "after": 2023,
         "caveat": "Figures after 2023 are UN projections."
-      }
+      },
+      "pair": [
+        {
+          "label": "{v.birthYear}",
+          "value": "then",
+          "main": true
+        },
+        {
+          "label": "{thisYear}",
+          "value": "today"
+        }
+      ]
     },
     "text": {
       "headline": "{then}",

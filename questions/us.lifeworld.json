@@ -42,7 +42,8 @@
           "text": "Today’s count includes people who moved to the US and leaves out those who left.",
           "when": "births"
         }
-      ]
+      ],
+      "placeName": "the US"
     },
     "text": {
       "headline": "{alive}",

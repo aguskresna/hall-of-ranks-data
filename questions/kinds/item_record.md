@@ -19,6 +19,9 @@ my-pay-gap, my-education-earns.
   `abs`, `format`, and `atLeast` with `then` / `else` templates (`{value}` is the formatted value,
   `{inverse}` the formatted 1/value), e.g. "The first is {value} times as likely".
 - `grid`: `{"share": valueName}` or `{"rank": valueName}`, optional `caption`.
+- `pair`: `[{"label": template, "value": valueName, "main": true}, ...]`: two bars in the result
+  card (older app builds ignore it), the `main` one is what the headline is about. Only for figures the
+  sentence already gives.
 - `bars`: `title` (template), `unit`, `currency`, `scale`, `limit`, `labels` (label source), and one of
   - `"list": "item.field"`: rows `[code or label, value]`, optional `"sort": "desc"`;
   - `"items": [[label template, valueName], ...]`;
