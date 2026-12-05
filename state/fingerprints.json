@@ -73,8 +73,8 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "78b0d5632f6d06993b22ac1926052b950d78cb5d5fa09d810792455a88d72dd1",
-    "built": "2026-12-04T03:20:37+00:00",
+    "fingerprint": "c5bf0e4d744fa17793090ee354b9019cd294d2db8df1fba9605236d0ebfec221",
+    "built": "2026-12-05T10:55:07+00:00",
     "datasets": [
       "us.ahs.size"
     ]
