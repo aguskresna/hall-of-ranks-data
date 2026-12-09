@@ -218,6 +218,8 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
     }, year=year)
 
     ctx.write("us.acs.singles", singles(adults, states, n), year=year)
+    ctx.write("us.acs.partner_pool", partner_pool(adults, n), year=year,
+              note="Weighted counts of adults at or above each income, by sex, age group, marital status, children at home, race and education.")
 
     young = adults[adults["age"] <= 40]
     ctx.write("us.acs.with_parents", {
@@ -372,3 +374,49 @@ def singles(adults: pd.DataFrame, states: list[str], n: int) -> dict:
             if any(v is not None for v in everyone):
                 groups[f"{sex}|{st}"] = {"single": single, "all": everyone}
     return {"ages": [lo, hi], "groups": groups}
+
+
+POOL_INCOMES = [0, 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 125000, 150000,
+                175000, 200000, 250000, 300000, 400000, 500000, 750000, 1000000]
+POOL_RACES = ["white", "black", "asian", "hispanic", "other"]
+
+
+def partner_pool(adults: pd.DataFrame, n: int) -> dict:
+    """Weighted counts of adults 18-80 who meet several standards at once, for the stacked-filter questions.
+
+    Key: sex|band|single (band '*' = all ages 18-80)|kids|race|edu, where single is 1 (not married) or 0, kids is 1 (own children at
+    home) or 0, edu is the minimum education level (0-4, people at that level or higher), and '*' means
+    any. Each value lists the weighted count at or above each of `incomes`; a count backed by fewer than
+    n survey records is null, never estimated.
+    """
+    a = adults[adults["age"] <= SINGLE_AGES[1]]
+    k = len(POOL_INCOMES)
+    # The highest threshold each person reaches (0 for everyone, since the first threshold is 0).
+    step = np.searchsorted(np.array(POOL_INCOMES[1:], dtype=float), a["income"].fillna(0).to_numpy(), side="right")
+    frame = pd.DataFrame({
+        "sex": a["sex"].to_numpy(), "band": a["band"].astype(str).to_numpy(),
+        "single": np.where(a["marital"].to_numpy() != "married", "1", "0"),
+        "kids": np.where(a["kids"].to_numpy() > 0, "1", "0"), "race": a["race"].to_numpy(),
+        "edu": a["edu"].to_numpy().astype(int), "step": step, "w": a["w"].to_numpy(dtype=float),
+    })
+    groups = {}
+    frame = frame[frame["band"].isin(AGE_BANDS) & frame["sex"].isin(["M", "F"])]
+    # Every band, then all ages 18-80 together ('*'), whose rarer incomes the app falls back on.
+    parts = [*frame.groupby(["sex", "band"], sort=True), *(((sex, "*"), rows) for sex, rows in frame.groupby("sex", sort=True))]
+    for (sex, band), rows in parts:
+        for single in ("1", "0", "*"):
+            r1 = rows if single == "*" else rows[rows["single"] == single]
+            for kids in ("1", "0", "*"):
+                r2 = r1 if kids == "*" else r1[r1["kids"] == kids]
+                for race in [*POOL_RACES, "*"]:
+                    r3 = r2 if race == "*" else r2[r2["race"] == race]
+                    for level in range(5):
+                        r4 = r3[r3["edu"] >= level]
+                        if len(r4) < n:
+                            continue
+                        st = r4["step"].to_numpy()
+                        people = np.bincount(st, minlength=k)[::-1].cumsum()[::-1]
+                        weight = np.bincount(st, weights=r4["w"].to_numpy(), minlength=k)[::-1].cumsum()[::-1]
+                        groups[f"{sex}|{band}|{single}|{kids}|{race}|{level}"] = [
+                            round(float(wt)) if c >= n else None for c, wt in zip(people, weight)]
+    return {"incomes": POOL_INCOMES, "bands": AGE_BANDS, "groups": groups}

@@ -60,6 +60,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random person in {province}: there's a {chanceAbove} chance they spend more per person than you ({oddsAbove}).",
       "sentence": "You spend more per person than about {pct} of people in {province}. Your bracket, {range} a month, holds {bracketShare} of them.",
       "caveats": [
         "Within a bracket, spending is assumed to be spread evenly."

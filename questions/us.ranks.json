@@ -1,5 +1,901 @@
 [
   {
+    "id": "us-dream-partner",
+    "mode": "us",
+    "topic": "dating",
+    "title": "Dream partner odds",
+    "question": "What are the odds someone meets all your standards?",
+    "kind": "stacked_odds",
+    "datasets": [
+      "us.acs.partner_pool",
+      "us.acs.singles"
+    ],
+    "uses": [
+      "us.nhanes.body",
+      "us.nhis.traits"
+    ],
+    "inputs": [
+      {
+        "key": "seeking",
+        "type": "choice",
+        "label": "Looking for",
+        "options": [
+          [
+            "M",
+            "Men"
+          ],
+          [
+            "F",
+            "Women"
+          ]
+        ],
+        "default": "M"
+      },
+      {
+        "key": "ages",
+        "type": "range",
+        "label": "Age range",
+        "min": 18,
+        "max": 80,
+        "step": 1,
+        "default": [
+          25,
+          35
+        ]
+      },
+      {
+        "key": "minHeight",
+        "type": "select",
+        "label": "Minimum height",
+        "options": [
+          [
+            "0",
+            "Any height"
+          ],
+          [
+            "150",
+            "4′11″ (150 cm) or taller"
+          ],
+          [
+            "152",
+            "5′0″ (152 cm) or taller"
+          ],
+          [
+            "155",
+            "5′1″ (155 cm) or taller"
+          ],
+          [
+            "157",
+            "5′2″ (157 cm) or taller"
+          ],
+          [
+            "160",
+            "5′3″ (160 cm) or taller"
+          ],
+          [
+            "163",
+            "5′4″ (163 cm) or taller"
+          ],
+          [
+            "165",
+            "5′5″ (165 cm) or taller"
+          ],
+          [
+            "168",
+            "5′6″ (168 cm) or taller"
+          ],
+          [
+            "170",
+            "5′7″ (170 cm) or taller"
+          ],
+          [
+            "173",
+            "5′8″ (173 cm) or taller"
+          ],
+          [
+            "175",
+            "5′9″ (175 cm) or taller"
+          ],
+          [
+            "178",
+            "5′10″ (178 cm) or taller"
+          ],
+          [
+            "180",
+            "5′11″ (180 cm) or taller"
+          ],
+          [
+            "183",
+            "6′0″ (183 cm) or taller"
+          ],
+          [
+            "185",
+            "6′1″ (185 cm) or taller"
+          ],
+          [
+            "188",
+            "6′2″ (188 cm) or taller"
+          ],
+          [
+            "190",
+            "6′3″ (190 cm) or taller"
+          ],
+          [
+            "193",
+            "6′4″ (193 cm) or taller"
+          ],
+          [
+            "196",
+            "6′5″ (196 cm) or taller"
+          ],
+          [
+            "198",
+            "6′6″ (198 cm) or taller"
+          ]
+        ],
+        "default": "183"
+      },
+      {
+        "key": "minIncome",
+        "type": "select",
+        "label": "Minimum income",
+        "options": [
+          [
+            "0",
+            "Any income"
+          ],
+          [
+            "10000",
+            "$10,000 a year or more"
+          ],
+          [
+            "20000",
+            "$20,000 a year or more"
+          ],
+          [
+            "30000",
+            "$30,000 a year or more"
+          ],
+          [
+            "40000",
+            "$40,000 a year or more"
+          ],
+          [
+            "50000",
+            "$50,000 a year or more"
+          ],
+          [
+            "60000",
+            "$60,000 a year or more"
+          ],
+          [
+            "70000",
+            "$70,000 a year or more"
+          ],
+          [
+            "80000",
+            "$80,000 a year or more"
+          ],
+          [
+            "90000",
+            "$90,000 a year or more"
+          ],
+          [
+            "100000",
+            "$100,000 a year or more"
+          ],
+          [
+            "125000",
+            "$125,000 a year or more"
+          ],
+          [
+            "150000",
+            "$150,000 a year or more"
+          ],
+          [
+            "175000",
+            "$175,000 a year or more"
+          ],
+          [
+            "200000",
+            "$200,000 a year or more"
+          ],
+          [
+            "250000",
+            "$250,000 a year or more"
+          ],
+          [
+            "300000",
+            "$300,000 a year or more"
+          ],
+          [
+            "400000",
+            "$400,000 a year or more"
+          ],
+          [
+            "500000",
+            "$500,000 a year or more"
+          ],
+          [
+            "750000",
+            "$750,000 a year or more"
+          ],
+          [
+            "1000000",
+            "$1,000,000 a year or more"
+          ]
+        ],
+        "default": "100000"
+      },
+      {
+        "key": "minEdu",
+        "type": "select",
+        "label": "Minimum education",
+        "options": [
+          [
+            "0",
+            "Any education"
+          ],
+          [
+            "1",
+            "High school or more"
+          ],
+          [
+            "2",
+            "Some college or more"
+          ],
+          [
+            "3",
+            "Bachelor's degree or more"
+          ],
+          [
+            "4",
+            "Graduate degree"
+          ]
+        ],
+        "default": "0"
+      },
+      {
+        "key": "races",
+        "type": "multi",
+        "label": "Race or ethnicity (any if none picked)",
+        "options": [
+          [
+            "white",
+            "White"
+          ],
+          [
+            "black",
+            "Black"
+          ],
+          [
+            "asian",
+            "Asian"
+          ],
+          [
+            "hispanic",
+            "Hispanic"
+          ],
+          [
+            "other",
+            "Another race or several"
+          ]
+        ],
+        "default": []
+      },
+      {
+        "key": "excludeMarried",
+        "type": "toggle",
+        "label": "Leave out married people",
+        "default": true
+      },
+      {
+        "key": "noKids",
+        "type": "toggle",
+        "label": "Leave out people with children at home",
+        "default": false
+      },
+      {
+        "key": "notObese",
+        "type": "toggle",
+        "label": "Leave out people with obesity",
+        "default": false
+      },
+      {
+        "key": "nonSmoker",
+        "type": "toggle",
+        "label": "Non-smokers only",
+        "default": false
+      },
+      {
+        "key": "orientation",
+        "type": "select",
+        "label": "Orientation",
+        "options": [
+          [
+            "any",
+            "Any orientation"
+          ],
+          [
+            "straight",
+            "Straight"
+          ],
+          [
+            "gay",
+            "Gay or lesbian"
+          ],
+          [
+            "bisexual",
+            "Bisexual"
+          ]
+        ],
+        "default": "any"
+      }
+    ],
+    "params": {
+      "sex": "seeking",
+      "pool": "us.acs.partner_pool",
+      "singles": "us.acs.singles",
+      "body": "us.nhanes.body",
+      "traits": "us.nhis.traits",
+      "ages": "ages",
+      "minHeight": "minHeight",
+      "minIncome": "minIncome",
+      "minEdu": "minEdu",
+      "races": "races",
+      "excludeMarried": "excludeMarried",
+      "noKids": "noKids",
+      "notObese": "notObese",
+      "nonSmoker": "nonSmoker",
+      "orientation": "orientation",
+      "people": {
+        "input": "seeking",
+        "map": {
+          "F": "women aged {lo}–{hi}",
+          "M": "men aged {lo}–{hi}"
+        },
+        "default": "people aged {lo}–{hi}"
+      },
+      "labels": {
+        "single": "Not married",
+        "kids": "No children at home",
+        "body": "No obesity",
+        "smoke": "Non-smoker"
+      },
+      "or": " or ",
+      "without": "Without “{standard}”",
+      "allOfThem": "All your standards",
+      "barsTitle": "What limits you most",
+      "limit": 6,
+      "tiers": [
+        [
+          0.3,
+          "Easy to find"
+        ],
+        [
+          0.1,
+          "Around if you look"
+        ],
+        [
+          0.025,
+          "Rare"
+        ],
+        [
+          0.005,
+          "Very rare"
+        ],
+        [
+          0,
+          "Needle in a haystack"
+        ]
+      ],
+      "noPeople": "No one in the survey matches that age range.",
+      "tooFew": "Too few people in the survey match all of that to give a fair figure. Try a wider age range or fewer standards.",
+      "stats": [
+        [
+          "That's",
+          "{oneIn}"
+        ],
+        [
+          "People who fit",
+          "about {match}"
+        ],
+        [
+          "Rarity",
+          "{tier} ({score} of {scoreMax})"
+        ]
+      ],
+      "caveats": [
+        {
+          "text": "Some of these combinations are too rare in the survey to count directly, so income is combined with the rest as if unrelated.",
+          "when": "approx"
+        },
+        {
+          "text": "Height, obesity, smoking and orientation come from other surveys and are combined as if unrelated to the rest.",
+          "when": "otherSurveys"
+        },
+        {
+          "text": "Income is personal income before tax, from all sources, in the past 12 months.",
+          "when": "income"
+        },
+        {
+          "text": "Children means their own children living with them.",
+          "when": "kids"
+        },
+        "Not married means never married, divorced, separated or widowed; some of them have partners."
+      ]
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "The chance that one of the {everyone} {people} in the US meets all your standards is {share}: about {oneIn}.",
+      "odds": "Pick a random one of them: there's a {share} chance they meet all your standards, about {oneIn}."
+    }
+  },
+  {
+    "id": "us-how-rare",
+    "mode": "us",
+    "topic": "identity",
+    "title": "How rare are you?",
+    "question": "How many people your age are as tall, as well paid and as educated as you?",
+    "kind": "stacked_odds",
+    "datasets": [
+      "us.acs.partner_pool",
+      "us.acs.singles"
+    ],
+    "uses": [
+      "us.nhanes.body"
+    ],
+    "inputs": [
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "You are",
+        "options": [
+          [
+            "M",
+            "A man"
+          ],
+          [
+            "F",
+            "A woman"
+          ]
+        ],
+        "default": "M"
+      },
+      {
+        "key": "age",
+        "type": "number",
+        "label": "Your age",
+        "min": 18,
+        "max": 80,
+        "step": 1,
+        "default": 30
+      },
+      {
+        "key": "height",
+        "type": "height",
+        "label": "Your height",
+        "default": 175
+      },
+      {
+        "key": "income",
+        "type": "money",
+        "label": "Your income per year",
+        "currency": "USD",
+        "default": 60000,
+        "min": 0,
+        "step": 1000
+      },
+      {
+        "key": "edu",
+        "type": "select",
+        "label": "Your education",
+        "options": [
+          [
+            "0",
+            "Less than high school"
+          ],
+          [
+            "1",
+            "High school"
+          ],
+          [
+            "2",
+            "Some college"
+          ],
+          [
+            "3",
+            "Bachelor's degree"
+          ],
+          [
+            "4",
+            "Graduate degree"
+          ]
+        ],
+        "default": "3"
+      }
+    ],
+    "params": {
+      "pool": "us.acs.partner_pool",
+      "singles": "us.acs.singles",
+      "body": "us.nhanes.body",
+      "traits": "us.nhis.traits",
+      "sex": "sex",
+      "age": "age",
+      "limit": 6,
+      "or": " or ",
+      "without": "Without “{standard}”",
+      "allOfThem": "All of them",
+      "tiers": [
+        [
+          0.3,
+          "Common"
+        ],
+        [
+          0.1,
+          "Uncommon"
+        ],
+        [
+          0.025,
+          "Rare"
+        ],
+        [
+          0.005,
+          "Very rare"
+        ],
+        [
+          0,
+          "One in a crowd"
+        ]
+      ],
+      "noPeople": "No one in the survey matches that age.",
+      "tooFew": "Too few people in the survey match all of that to give a fair figure.",
+      "people": {
+        "input": "sex",
+        "map": {
+          "F": "women aged {lo}–{hi}",
+          "M": "men aged {lo}–{hi}"
+        },
+        "default": "people aged {lo}–{hi}"
+      },
+      "minHeight": "height",
+      "minIncome": "income",
+      "minEdu": "edu",
+      "labels": {
+        "height": "At least {heightText}",
+        "income": "Earns {incomeUsed} or more",
+        "edu": "At least {label.edu}"
+      },
+      "barsTitle": "Without one of them",
+      "stats": [
+        [
+          "That's",
+          "{oneIn}"
+        ],
+        [
+          "People like you",
+          "about {match}"
+        ],
+        [
+          "Rarity",
+          "{tier} ({score} of {scoreMax})"
+        ]
+      ],
+      "caveats": [
+        {
+          "text": "Some of these combinations are too rare in the survey to count directly, so income is combined with the rest as if unrelated.",
+          "when": "approx"
+        },
+        {
+          "text": "Height comes from a different survey and is combined as if unrelated to income and education.",
+          "when": "otherSurveys"
+        },
+        {
+          "text": "Your income is rounded down to {incomeUsed}, the nearest step the figures are published at.",
+          "when": "rounded"
+        },
+        "Income is personal income before tax, from all sources, in the past 12 months."
+      ]
+    },
+    "text": {
+      "headline": "{oneIn}",
+      "sentence": "Only {share} of the {everyone} {people} in the US are at least as tall as you, earn at least as much and have at least as much education.",
+      "odds": "Pick a random person your sex and age: there's a {share} chance they match or beat you on all three."
+    }
+  },
+  {
+    "id": "us-earning-odds",
+    "mode": "us",
+    "topic": "money",
+    "title": "Odds of earning an amount",
+    "question": "What are the odds that someone like you earns a given amount?",
+    "kind": "stacked_odds",
+    "datasets": [
+      "us.acs.partner_pool",
+      "us.acs.singles"
+    ],
+    "inputs": [
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "You are",
+        "options": [
+          [
+            "M",
+            "A man"
+          ],
+          [
+            "F",
+            "A woman"
+          ]
+        ],
+        "default": "M"
+      },
+      {
+        "key": "age",
+        "type": "number",
+        "label": "Your age",
+        "min": 18,
+        "max": 80,
+        "step": 1,
+        "default": 30
+      },
+      {
+        "key": "edu",
+        "type": "select",
+        "label": "Education",
+        "options": [
+          [
+            "0",
+            "Less than high school"
+          ],
+          [
+            "1",
+            "High school"
+          ],
+          [
+            "2",
+            "Some college"
+          ],
+          [
+            "3",
+            "Bachelor's degree"
+          ],
+          [
+            "4",
+            "Graduate degree"
+          ]
+        ],
+        "default": "3"
+      },
+      {
+        "key": "race",
+        "type": "select",
+        "label": "Race or ethnicity",
+        "options": [
+          [
+            "*",
+            "Any"
+          ],
+          [
+            "white",
+            "White"
+          ],
+          [
+            "black",
+            "Black"
+          ],
+          [
+            "asian",
+            "Asian"
+          ],
+          [
+            "hispanic",
+            "Hispanic"
+          ],
+          [
+            "other",
+            "Another race or several"
+          ]
+        ],
+        "default": "*"
+      },
+      {
+        "key": "target",
+        "type": "select",
+        "label": "Earning at least",
+        "options": [
+          [
+            "10000",
+            "$10,000 a year or more"
+          ],
+          [
+            "20000",
+            "$20,000 a year or more"
+          ],
+          [
+            "30000",
+            "$30,000 a year or more"
+          ],
+          [
+            "40000",
+            "$40,000 a year or more"
+          ],
+          [
+            "50000",
+            "$50,000 a year or more"
+          ],
+          [
+            "60000",
+            "$60,000 a year or more"
+          ],
+          [
+            "70000",
+            "$70,000 a year or more"
+          ],
+          [
+            "80000",
+            "$80,000 a year or more"
+          ],
+          [
+            "90000",
+            "$90,000 a year or more"
+          ],
+          [
+            "100000",
+            "$100,000 a year or more"
+          ],
+          [
+            "125000",
+            "$125,000 a year or more"
+          ],
+          [
+            "150000",
+            "$150,000 a year or more"
+          ],
+          [
+            "175000",
+            "$175,000 a year or more"
+          ],
+          [
+            "200000",
+            "$200,000 a year or more"
+          ],
+          [
+            "250000",
+            "$250,000 a year or more"
+          ],
+          [
+            "300000",
+            "$300,000 a year or more"
+          ],
+          [
+            "400000",
+            "$400,000 a year or more"
+          ],
+          [
+            "500000",
+            "$500,000 a year or more"
+          ],
+          [
+            "750000",
+            "$750,000 a year or more"
+          ],
+          [
+            "1000000",
+            "$1,000,000 a year or more"
+          ]
+        ],
+        "default": "100000"
+      }
+    ],
+    "params": {
+      "pool": "us.acs.partner_pool",
+      "singles": "us.acs.singles",
+      "body": "us.nhanes.body",
+      "traits": "us.nhis.traits",
+      "sex": "sex",
+      "age": "age",
+      "limit": 6,
+      "or": " or ",
+      "without": "Without “{standard}”",
+      "allOfThem": "All of them",
+      "tiers": [
+        [
+          0.3,
+          "Common"
+        ],
+        [
+          0.1,
+          "Uncommon"
+        ],
+        [
+          0.025,
+          "Rare"
+        ],
+        [
+          0.005,
+          "Very rare"
+        ],
+        [
+          0,
+          "One in a crowd"
+        ]
+      ],
+      "noPeople": "No one in the survey matches that age.",
+      "tooFew": "Too few people in the survey match all of that to give a fair figure.",
+      "people": {
+        "input": "sex",
+        "map": {
+          "F": "{background}women aged {lo}–{hi}",
+          "M": "{background}men aged {lo}–{hi}"
+        },
+        "default": "people aged {lo}–{hi}"
+      },
+      "minIncome": "target",
+      "minEdu": "edu",
+      "races": "race",
+      "labels": {
+        "income": "Earns {incomeUsed} or more",
+        "edu": "{label.edu} or more",
+        "race": "{label.race}"
+      },
+      "barsTitle": "Without one of them",
+      "stats": [
+        [
+          "That's",
+          "{oneIn}"
+        ],
+        [
+          "People who do",
+          "about {match}"
+        ]
+      ],
+      "caveats": [
+        {
+          "text": "Some of these combinations are too rare in the survey to count directly, so income is combined with the rest as if unrelated.",
+          "when": "approx"
+        },
+        "Income is personal income before tax, from all sources, in the past 12 months.",
+        "Education counts people with at least the level you pick."
+      ],
+      "given": [
+        "edu",
+        "race"
+      ],
+      "phrases": {
+        "background": {
+          "input": "race",
+          "map": {
+            "*": "",
+            "white": "White ",
+            "black": "Black ",
+            "asian": "Asian ",
+            "hispanic": "Hispanic ",
+            "other": ""
+          },
+          "default": ""
+        },
+        "eduWords": {
+          "input": "edu",
+          "map": {
+            "0": "any education",
+            "1": "at least a high school diploma",
+            "2": "at least some college",
+            "3": "at least a bachelor's degree",
+            "4": "a graduate degree"
+          },
+          "default": "that education"
+        }
+      }
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "{share} of the {everyone} {people} in the US with {eduWords} earn {incomeUsed} a year or more.",
+      "odds": "Pick a random person like that: about {oneIn} earn {incomeUsed} or more."
+    }
+  },
+  {
     "id": "us-singles-near-you",
     "mode": "us",
     "topic": "dating",
@@ -82,6 +978,7 @@
     },
     "text": {
       "headline": "{count}",
+      "odds": "Pick a random one of the {seeking} aged {lo}–{hi} {state}: there's a {share} chance they're single ({odds}).",
       "sentence": "About {count} single {seeking} aged {lo}–{hi} live {state}, {share} of everyone that age there.",
       "caveats": [
         "Single means never married, divorced, separated or widowed; some of them have partners."
@@ -168,6 +1065,7 @@
     },
     "text": {
       "headline": "{value}-year gap",
+      "odds": "Pick a random couple living together: there's a {chanceAbove} chance their age gap is this big or bigger ({oddsAbove}).",
       "sentence": "{pctAbove} of couples living together have an age gap this big or bigger.",
       "stats": [
         [
@@ -306,6 +1204,7 @@
     },
     "text": {
       "headline": "{share}",
+      "odds": "Pick a random one of {sex} aged {age} {state}: there's a {share} chance they have been married ({odds}).",
       "sentence": "{share} of {sex} aged {age} {state} have been married at least once.",
       "stats": [
         [
@@ -405,6 +1304,7 @@
     },
     "text": {
       "headline": "{share}",
+      "odds": "Going by first marriages like yours, the chance yours is still together after 10 years is {share} ({odds}).",
       "sentence": "{share} of first marriages like yours are still together after 10 years.",
       "stats": [
         [
@@ -567,6 +1467,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth more than your household ({oddsAbove}).",
       "sentence": "Your household is worth more than {pct} of {group}.",
       "stats": [
         [
@@ -636,6 +1537,7 @@
     },
     "text": {
       "headline": "{pctAbove}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth $1 million or more ({oddsAbove}).",
       "sentence": "{pctAbove} of {group} are worth $1 million or more."
     }
   },
@@ -695,6 +1597,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they have more saved for retirement than you ({oddsAbove}).",
       "sentence": "You have more saved for retirement than {pct} of {group}.",
       "stats": [
         [
@@ -814,6 +1717,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random household aged {age} that owes anything: there's a {chanceAbove} chance it owes more than yours ({oddsAbove}).",
       "sentence": "Your total debt of {total} is more than {pct} of households aged {age} that owe anything.",
       "stats": [
         [
@@ -914,6 +1818,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're paid more than you ({oddsAbove}).",
       "sentence": "You're paid more than about {pct} of {group}.",
       "stats": [
         [
@@ -1005,6 +1910,7 @@
     },
     "text": {
       "headline": "{value}% of income",
+      "odds": "Pick a random renter {group}: there's a {chanceAbove} chance they spend a bigger share of their income on rent ({oddsAbove}).",
       "sentence": "{pctAbove} of renters {group} spend a bigger share of their income on rent than you.",
       "stats": [
         [
@@ -1091,6 +1997,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their home is bigger than yours ({oddsAbove}).",
       "sentence": "Your home is bigger than about {pct} of {group}.",
       "stats": [
         [
@@ -1177,6 +2084,7 @@
     },
     "text": {
       "headline": "{share}",
+      "odds": "Pick a random household headed by someone aged {band} {state}: there's a {share} chance they own their home ({odds}).",
       "sentence": "{share} of households headed by someone aged {band} {state} own their home.",
       "caveats": [
         "Counts the person whose name the home is in or rented under."
@@ -1262,6 +2170,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they weigh more than you ({oddsAbove}).",
       "sentence": "{pct} of {group} have a lower weight than you.",
       "caveats": [
         "A comparison only; there is no ideal value here."
@@ -1347,6 +2256,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their waist is bigger than yours ({oddsAbove}).",
       "sentence": "{pct} of {group} have a lower waist measurement than you.",
       "caveats": [
         "A comparison only; there is no ideal value here."
@@ -1390,6 +2300,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random baby born in the US: there's a {chanceBelow} chance they weighed less than you did ({oddsBelow}).",
       "sentence": "{pct} of babies born in the US weighed less.",
       "stats": [
         [
@@ -1437,6 +2348,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random US baby: there's a {chanceBelow} chance their mother was younger ({oddsBelow}).",
       "sentence": "{pct} of US babies were born to younger mothers.",
       "stats": [
         [
@@ -1506,6 +2418,7 @@
     },
     "text": {
       "headline": "More than {pct}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they sleep more than you ({oddsAbove}).",
       "sentence": "You sleep more than {pct} of {group}.",
       "stats": [
         [
@@ -1565,6 +2478,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random householder or partner aged {age}: there's a {chanceAbove} chance they have more children at home than you ({oddsAbove}).",
       "sentence": "You have more children at home than about {pct} of householders and their partners aged {age}, counting half of those with the same number.",
       "stats": [
         [
@@ -1614,6 +2528,7 @@
     },
     "text": {
       "headline": "Older than {pct}",
+      "odds": "Pick a random US mother having her first child: there's a {chanceAbove} chance she's older than you were ({oddsAbove}).",
       "sentence": "You were older than {pct} of US mothers having their first child.",
       "stats": [
         [
@@ -1697,6 +2612,7 @@
     },
     "text": {
       "headline": "{share}",
+      "odds": "Pick a random one of {sex} aged {age} in the US: there's a {share} chance they live in a parent's home ({odds}).",
       "sentence": "{share} of {sex} aged {age} in the US live in a parent's home.",
       "caveats": [
         "Counts adults living in a home their parent owns or rents."
@@ -1772,6 +2688,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random American aged {age}: there's a {chanceAbove} chance they have more education than you ({oddsAbove}).",
       "sentence": "You have more education than about {pct} of Americans aged {age}, counting half of those at your level.",
       "stats": [
         [
@@ -1844,6 +2761,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random household aged {age} with student debt: there's a {chanceAbove} chance it owes more than you ({oddsAbove}).",
       "sentence": "You owe more than {pct} of households aged {age} that have student debt.",
       "stats": [
         [

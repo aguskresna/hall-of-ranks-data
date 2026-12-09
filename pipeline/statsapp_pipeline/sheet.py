@@ -88,6 +88,10 @@ EXAMPLES = {
     "bracketShare": "21%", "period": "March 2026", "multiple": "4.2",
     "class": "Middle class (kelas menengah)", "local": "kelas menengah",
     "localNote": " BPS calls this kelas menengah.", "sub": "upper part",
+    "chanceAbove": "28%", "chanceBelow": "72%", "oddsAbove": "1 in 4", "oddsBelow": "7 in 10",
+    "odds": "1 in 5", "match": "408,000", "everyone": "25 million", "score": "2", "scoreMax": "5",
+    "incomeUsed": "$100,000", "heightText": "6'0\" (183 cm)", "standard": "Not married",
+    "background": "Asian ", "eduWords": "at least a bachelor's degree",
 }
 # Amounts, in each mode's currency.
 MONEY = {

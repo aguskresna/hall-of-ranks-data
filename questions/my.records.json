@@ -574,6 +574,7 @@
     },
     "text": {
       "headline": "{share}",
+      "odds": "Pick a random one of {people} born from {first} to {last}: there's a {share} chance they're {sign} ({odds}).",
       "sentence": "{share} of {people} born from {first} to {last} are {sign}, against {even} if births were spread evenly."
     }
   },

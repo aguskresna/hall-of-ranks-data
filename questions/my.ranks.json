@@ -71,6 +71,7 @@
     },
     "text": {
       "headline": "{tier}, {sub}",
+      "odds": "Pick a random Malaysian household: there's a {chanceAbove} chance it earns more than yours ({oddsAbove}).",
       "sentence": "Your household is in the {tier}, earning more than {pct} of Malaysian households. The {tier} covers household incomes {range} a month.",
       "stats": [
         [

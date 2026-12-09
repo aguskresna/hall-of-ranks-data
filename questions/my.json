@@ -56,6 +56,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random household {group}: there's a {chanceAbove} chance it earns more than yours ({oddsAbove}).",
       "sentence": "Your household earns more than {pct} of households {group}.",
       "stats": [
         [
@@ -256,6 +257,7 @@
     },
     "text": {
       "headline": "Older than {younger}",
+      "odds": "Pick a random one of {who} living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
       "sentence": "You're older than {younger} of {who} living {place}, and younger than {older}."
     }
   }

@@ -7,6 +7,11 @@
       "description": "Weighted counts of adults by sex, single year of age and state, and how many of them are single (never married, divorced, separated or widowed). Group figures only.",
       "schema": "{ages:[first, last], groups:{'F|*'|'M|TX':{single:[count per age, or null where the cell has fewer than MIN_RECORDS records], all:[...]}}}"
     },
+    "us.acs.partner_pool": {
+      "sources": ["census_acs_pums"], "kind": "counts", "file": "us/acs_partner_pool.json",
+      "description": "Weighted counts of adults 18-80 meeting several standards at once: by sex, age band, marital status, own children at home, race and minimum education, at or above each personal income. Group figures only.",
+      "schema": "{incomes:[thresholds, USD/year], bands:[age bands], groups:{'<sex M|F>|<band|* (18-80)>|<single 1|0|*>|<kids 1|0|*>|<race white|black|asian|hispanic|other|*>|<min edu 0-4>': [weighted count at or above each income, or null where fewer than MIN_RECORDS records]}}"
+    },
     "us.acs.income_q": {
       "sources": ["census_acs_pums"], "kind": "quantiles", "file": "us/acs_income_quantiles.json",
       "description": "Personal income percentiles for adults 18+ with income above zero.",

@@ -58,6 +58,7 @@
     },
     "text": {
       "headline": "Older than {younger}",
+      "odds": "Pick a random person living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
       "sentence": "You're older than {younger} of the people living {place}, and younger than {older}."
     }
   },

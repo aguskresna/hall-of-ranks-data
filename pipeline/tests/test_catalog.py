@@ -65,13 +65,13 @@ def test_publish_writes_hashed_files_and_an_index(tmp_path):
     import hashlib
 
     assert hashlib.sha256(body).hexdigest() == entry["sha256"] and len(body) == entry["bytes"]
-    catalog = json.loads((site / index["catalog"]["path"]).read_text())
+    catalog = json.loads((site / index["catalog"]["path"]).read_text(encoding="utf-8"))
     # Every published question has its data built; kelas sosial's (the poverty line) always is.
     assert "id-kelas-sosial" in [q["id"] for q in catalog["questions"]]
     built = set(index["datasets"])
     assert all(set(q["datasets"]) <= built for q in catalog["questions"])
     assert "lists" in catalog and "topics" in catalog
-    sources = json.loads((site / index["sources"]["path"]).read_text())
+    sources = json.loads((site / index["sources"]["path"]).read_text(encoding="utf-8"))
     assert "bps" in sources and all(s["licenseUrl"] for s in sources.values())
     assert "max-age=300" in (site / "_headers").read_text()
 

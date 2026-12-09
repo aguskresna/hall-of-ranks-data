@@ -86,6 +86,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
       "sentence": "You earn more than {pct} of {group}.",
       "stats": [
         [
@@ -169,6 +170,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're taller than you ({oddsAbove}).",
       "sentence": "You're taller than {pct} of {group}.",
       "stats": [
         [
@@ -232,6 +234,7 @@
     },
     "text": {
       "headline": "Longer than {pct}",
+      "odds": "Pick a random commute {group}: there's a {chanceAbove} chance it's longer than yours ({oddsAbove}).",
       "sentence": "Your commute is longer than {pct} of commutes {group}.",
       "stats": [
         [
@@ -317,6 +320,7 @@
     },
     "text": {
       "headline": "{rank}",
+      "odds": "Pick a random working {group}: there's a {chanceAbove} chance they work more hours than you ({oddsAbove}).",
       "sentence": "You work more hours than {pct} of working {group}.",
       "stats": [
         [
@@ -458,6 +462,7 @@
     },
     "text": {
       "headline": "Older than {younger}",
+      "odds": "Pick a random person living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
       "sentence": "You're older than {younger} of the people living {place}, and younger than {older}."
     }
   }

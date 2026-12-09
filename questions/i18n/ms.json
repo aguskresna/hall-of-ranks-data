@@ -142,6 +142,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang pendapatannya lebih tinggi daripada anda ({oddsAbove}).",
         "sentence": "Pendapatan anda lebih tinggi daripada {pct} {group}.",
         "stats": [
           [
@@ -187,6 +188,7 @@
         "suffix": "di AS"
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang dia lebih tinggi daripada anda ({oddsAbove}).",
         "sentence": "Anda lebih tinggi daripada {pct} {group}.",
         "stats": [
           [
@@ -223,6 +225,7 @@
       },
       "text": {
         "headline": "Lebih lama daripada {pct}",
+        "odds": "Pilih satu perjalanan ke tempat kerja {group} secara rawak: ada {chanceAbove} peluang perjalanan itu lebih lama daripada perjalanan anda ({oddsAbove}).",
         "sentence": "Perjalanan anda lebih lama daripada {pct} perjalanan ke tempat kerja {group}.",
         "stats": [
           [
@@ -271,6 +274,7 @@
         }
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} yang bekerja secara rawak: ada {chanceAbove} peluang dia bekerja lebih banyak jam daripada anda ({oddsAbove}).",
         "sentence": "Anda bekerja lebih banyak jam daripada {pct} {group} yang bekerja.",
         "stats": [
           [
@@ -353,6 +357,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {younger}",
+        "odds": "Pilih seorang penduduk yang tinggal {place} secara rawak: ada {chanceBelow} peluang dia lebih muda daripada anda ({oddsBelow}).",
         "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
       }
     },
@@ -505,6 +510,437 @@
         "sentence": "Daripada kira-kira {left} tahun yang masih tinggal bagi seorang {who} biasa seusia anda, anda akan menghabiskan {years.sleep} tahun untuk tidur dan {years.work} tahun untuk bekerja."
       }
     },
+    "us-dream-partner": {
+      "title": "Peluang pasangan idaman",
+      "question": "Apakah peluang seseorang memenuhi semua syarat anda?",
+      "inputs": {
+        "seeking": {
+          "label": "Mencari",
+          "options": {
+            "M": "Lelaki",
+            "F": "Wanita"
+          }
+        },
+        "ages": {
+          "label": "Julat umur"
+        },
+        "minHeight": {
+          "label": "Ketinggian minimum",
+          "options": {
+            "0": "Mana-mana ketinggian",
+            "150": "4′11″ (150 cm) atau lebih tinggi",
+            "152": "5′0″ (152 cm) atau lebih tinggi",
+            "155": "5′1″ (155 cm) atau lebih tinggi",
+            "157": "5′2″ (157 cm) atau lebih tinggi",
+            "160": "5′3″ (160 cm) atau lebih tinggi",
+            "163": "5′4″ (163 cm) atau lebih tinggi",
+            "165": "5′5″ (165 cm) atau lebih tinggi",
+            "168": "5′6″ (168 cm) atau lebih tinggi",
+            "170": "5′7″ (170 cm) atau lebih tinggi",
+            "173": "5′8″ (173 cm) atau lebih tinggi",
+            "175": "5′9″ (175 cm) atau lebih tinggi",
+            "178": "5′10″ (178 cm) atau lebih tinggi",
+            "180": "5′11″ (180 cm) atau lebih tinggi",
+            "183": "6′0″ (183 cm) atau lebih tinggi",
+            "185": "6′1″ (185 cm) atau lebih tinggi",
+            "188": "6′2″ (188 cm) atau lebih tinggi",
+            "190": "6′3″ (190 cm) atau lebih tinggi",
+            "193": "6′4″ (193 cm) atau lebih tinggi",
+            "196": "6′5″ (196 cm) atau lebih tinggi",
+            "198": "6′6″ (198 cm) atau lebih tinggi"
+          }
+        },
+        "minIncome": {
+          "label": "Pendapatan minimum",
+          "options": {
+            "0": "Mana-mana pendapatan",
+            "10000": "$10,000 setahun atau lebih",
+            "20000": "$20,000 setahun atau lebih",
+            "30000": "$30,000 setahun atau lebih",
+            "40000": "$40,000 setahun atau lebih",
+            "50000": "$50,000 setahun atau lebih",
+            "60000": "$60,000 setahun atau lebih",
+            "70000": "$70,000 setahun atau lebih",
+            "80000": "$80,000 setahun atau lebih",
+            "90000": "$90,000 setahun atau lebih",
+            "100000": "$100,000 setahun atau lebih",
+            "125000": "$125,000 setahun atau lebih",
+            "150000": "$150,000 setahun atau lebih",
+            "175000": "$175,000 setahun atau lebih",
+            "200000": "$200,000 setahun atau lebih",
+            "250000": "$250,000 setahun atau lebih",
+            "300000": "$300,000 setahun atau lebih",
+            "400000": "$400,000 setahun atau lebih",
+            "500000": "$500,000 setahun atau lebih",
+            "750000": "$750,000 setahun atau lebih",
+            "1000000": "$1,000,000 setahun atau lebih"
+          }
+        },
+        "minEdu": {
+          "label": "Pendidikan minimum",
+          "options": {
+            "0": "Mana-mana tahap pendidikan",
+            "1": "Sekolah menengah atau lebih tinggi",
+            "2": "Sebahagian kolej atau lebih tinggi",
+            "3": "Ijazah sarjana muda atau lebih tinggi",
+            "4": "Ijazah lanjutan"
+          }
+        },
+        "races": {
+          "label": "Kaum atau etnik (mana-mana jika tiada yang dipilih)",
+          "options": {
+            "white": "Kulit putih",
+            "black": "Kulit hitam",
+            "asian": "Asia",
+            "hispanic": "Hispanik",
+            "other": "Lain-lain atau lebih daripada satu kaum"
+          }
+        },
+        "excludeMarried": {
+          "label": "Kecualikan orang yang sudah berkahwin"
+        },
+        "noKids": {
+          "label": "Kecualikan orang yang mempunyai anak di rumah"
+        },
+        "notObese": {
+          "label": "Kecualikan orang yang mengalami obesiti"
+        },
+        "nonSmoker": {
+          "label": "Bukan perokok sahaja"
+        },
+        "orientation": {
+          "label": "Orientasi seksual",
+          "options": {
+            "any": "Mana-mana orientasi",
+            "straight": "Heteroseksual",
+            "gay": "Gay atau lesbian",
+            "bisexual": "Biseksual"
+          }
+        }
+      },
+      "params": {
+        "people": {
+          "map": {
+            "F": "wanita berumur {lo}–{hi}",
+            "M": "lelaki berumur {lo}–{hi}"
+          },
+          "default": "orang berumur {lo}–{hi}"
+        },
+        "labels": {
+          "single": "Tidak berkahwin",
+          "kids": "Tiada anak di rumah",
+          "body": "Tidak obes",
+          "smoke": "Bukan perokok"
+        },
+        "or": " atau ",
+        "without": "Tanpa “{standard}”",
+        "allOfThem": "Semua syarat anda",
+        "barsTitle": "Apa yang paling mengehadkan anda",
+        "tiers": [
+          [
+            null,
+            "Mudah dicari"
+          ],
+          [
+            null,
+            "Ada jika anda mencari"
+          ],
+          [
+            null,
+            "Jarang"
+          ],
+          [
+            null,
+            "Sangat jarang"
+          ],
+          [
+            null,
+            "Bagai mencari jarum dalam jerami"
+          ]
+        ],
+        "noPeople": "Tiada sesiapa dalam tinjauan yang sepadan dengan julat umur itu.",
+        "tooFew": "Terlalu sedikit orang dalam tinjauan yang sepadan dengan semua itu untuk memberikan angka yang adil. Cuba julat umur yang lebih luas atau kurangkan syarat.",
+        "stats": [
+          [
+            "Iaitu",
+            null
+          ],
+          [
+            "Orang yang sepadan",
+            "kira-kira {match}"
+          ],
+          [
+            "Kejarangan",
+            "{tier} ({score} daripada {scoreMax})"
+          ]
+        ],
+        "caveats": [
+          {
+            "text": "Sesetengah gabungan ini terlalu jarang dalam tinjauan untuk dikira secara terus, jadi pendapatan digabungkan dengan yang lain seolah-olah tidak berkaitan."
+          },
+          {
+            "text": "Ketinggian, obesiti, merokok dan orientasi diambil daripada tinjauan lain dan digabungkan seolah-olah tidak berkaitan dengan yang lain."
+          },
+          {
+            "text": "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu."
+          },
+          {
+            "text": "Anak bermaksud anak mereka sendiri yang tinggal bersama mereka."
+          },
+          "Tidak berkahwin bermaksud belum pernah berkahwin, bercerai, berpisah atau kematian pasangan; sesetengah mereka mempunyai pasangan."
+        ]
+      },
+      "text": {
+        "sentence": "Peluang seorang daripada {everyone} {people} di AS memenuhi semua syarat anda ialah {share}: kira-kira {oneIn}.",
+        "odds": "Pilih seorang daripada mereka secara rawak: ada {share} peluang dia memenuhi semua syarat anda, kira-kira {oneIn}."
+      }
+    },
+    "us-how-rare": {
+      "title": "Sejarang mana anda?",
+      "question": "Berapa ramai orang seusia anda yang setinggi anda, berpendapatan sebanyak anda dan berpendidikan setinggi anda?",
+      "inputs": {
+        "sex": {
+          "label": "Anda seorang",
+          "options": {
+            "M": "Lelaki",
+            "F": "Wanita"
+          }
+        },
+        "age": {
+          "label": "Umur anda"
+        },
+        "height": {
+          "label": "Ketinggian anda"
+        },
+        "income": {
+          "label": "Pendapatan anda setahun"
+        },
+        "edu": {
+          "label": "Pendidikan anda",
+          "options": {
+            "0": "Tidak tamat sekolah menengah",
+            "1": "Sekolah menengah",
+            "2": "Sebahagian kolej",
+            "3": "Ijazah sarjana muda",
+            "4": "Ijazah lanjutan"
+          }
+        }
+      },
+      "params": {
+        "or": " atau ",
+        "without": "Tanpa “{standard}”",
+        "allOfThem": "Semuanya",
+        "tiers": [
+          [
+            null,
+            "Biasa"
+          ],
+          [
+            null,
+            "Kurang biasa"
+          ],
+          [
+            null,
+            "Jarang"
+          ],
+          [
+            null,
+            "Sangat jarang"
+          ],
+          [
+            null,
+            "Menyerlah dalam orang ramai"
+          ]
+        ],
+        "noPeople": "Tiada sesiapa dalam tinjauan yang sepadan dengan umur itu.",
+        "tooFew": "Terlalu sedikit orang dalam tinjauan yang sepadan dengan semua itu untuk memberikan angka yang adil.",
+        "people": {
+          "map": {
+            "F": "wanita berumur {lo}–{hi}",
+            "M": "lelaki berumur {lo}–{hi}"
+          },
+          "default": "orang berumur {lo}–{hi}"
+        },
+        "labels": {
+          "height": "Sekurang-kurangnya {heightText}",
+          "edu": "Sekurang-kurangnya {label.edu}"
+        },
+        "barsTitle": "Tanpa salah satu daripadanya",
+        "stats": [
+          [
+            "Iaitu",
+            null
+          ],
+          [
+            "Orang seperti anda",
+            "kira-kira {match}"
+          ],
+          [
+            "Kejarangan",
+            "{tier} ({score} daripada {scoreMax})"
+          ]
+        ],
+        "caveats": [
+          {
+            "text": "Sesetengah gabungan ini terlalu jarang dalam tinjauan untuk dikira secara terus, jadi pendapatan digabungkan dengan yang lain seolah-olah tidak berkaitan."
+          },
+          {
+            "text": "Ketinggian diambil daripada tinjauan lain dan digabungkan seolah-olah tidak berkaitan dengan pendapatan dan pendidikan."
+          },
+          {
+            "text": "Pendapatan anda dibundarkan ke bawah kepada {incomeUsed}, langkah terdekat dalam angka yang diterbitkan."
+          },
+          "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu."
+        ]
+      },
+      "text": {
+        "sentence": "Hanya {share} daripada {everyone} {people} di AS yang sekurang-kurangnya setinggi anda, berpendapatan sekurang-kurangnya sebanyak anda dan berpendidikan sekurang-kurangnya setinggi anda.",
+        "odds": "Pilih seorang yang sama jantina dan umur dengan anda secara rawak: ada {share} peluang dia menyamai atau mengatasi anda dalam ketiga-tiga perkara itu."
+      }
+    },
+    "us-earning-odds": {
+      "title": "Peluang mencapai sesuatu pendapatan",
+      "question": "Apakah peluang orang seperti anda berpendapatan sebanyak jumlah tertentu?",
+      "inputs": {
+        "sex": {
+          "label": "Anda seorang",
+          "options": {
+            "M": "Lelaki",
+            "F": "Wanita"
+          }
+        },
+        "age": {
+          "label": "Umur anda"
+        },
+        "edu": {
+          "label": "Pendidikan",
+          "options": {
+            "0": "Tidak tamat sekolah menengah",
+            "1": "Sekolah menengah",
+            "2": "Sebahagian kolej",
+            "3": "Ijazah sarjana muda",
+            "4": "Ijazah lanjutan"
+          }
+        },
+        "race": {
+          "label": "Kaum atau etnik",
+          "options": {
+            "*": "Mana-mana",
+            "white": "Kulit putih",
+            "black": "Kulit hitam",
+            "asian": "Asia",
+            "hispanic": "Hispanik",
+            "other": "Lain-lain atau lebih daripada satu kaum"
+          }
+        },
+        "target": {
+          "label": "Berpendapatan sekurang-kurangnya",
+          "options": {
+            "10000": "$10,000 setahun atau lebih",
+            "20000": "$20,000 setahun atau lebih",
+            "30000": "$30,000 setahun atau lebih",
+            "40000": "$40,000 setahun atau lebih",
+            "50000": "$50,000 setahun atau lebih",
+            "60000": "$60,000 setahun atau lebih",
+            "70000": "$70,000 setahun atau lebih",
+            "80000": "$80,000 setahun atau lebih",
+            "90000": "$90,000 setahun atau lebih",
+            "100000": "$100,000 setahun atau lebih",
+            "125000": "$125,000 setahun atau lebih",
+            "150000": "$150,000 setahun atau lebih",
+            "175000": "$175,000 setahun atau lebih",
+            "200000": "$200,000 setahun atau lebih",
+            "250000": "$250,000 setahun atau lebih",
+            "300000": "$300,000 setahun atau lebih",
+            "400000": "$400,000 setahun atau lebih",
+            "500000": "$500,000 setahun atau lebih",
+            "750000": "$750,000 setahun atau lebih",
+            "1000000": "$1,000,000 setahun atau lebih"
+          }
+        }
+      },
+      "params": {
+        "or": " atau ",
+        "without": "Tanpa “{standard}”",
+        "allOfThem": "Semuanya",
+        "tiers": [
+          [
+            null,
+            "Biasa"
+          ],
+          [
+            null,
+            "Kurang biasa"
+          ],
+          [
+            null,
+            "Jarang"
+          ],
+          [
+            null,
+            "Sangat jarang"
+          ],
+          [
+            null,
+            "Menyerlah dalam orang ramai"
+          ]
+        ],
+        "noPeople": "Tiada sesiapa dalam tinjauan yang sepadan dengan umur itu.",
+        "tooFew": "Terlalu sedikit orang dalam tinjauan yang sepadan dengan semua itu untuk memberikan angka yang adil.",
+        "people": {
+          "map": {
+            "F": "wanita {background}berumur {lo}–{hi}",
+            "M": "lelaki {background}berumur {lo}–{hi}"
+          },
+          "default": "orang berumur {lo}–{hi}"
+        },
+        "labels": {
+          "edu": "{label.edu} atau lebih tinggi"
+        },
+        "barsTitle": "Tanpa salah satu daripadanya",
+        "stats": [
+          [
+            "Iaitu",
+            null
+          ],
+          [
+            "Orang yang mencapainya",
+            "kira-kira {match}"
+          ]
+        ],
+        "caveats": [
+          {
+            "text": "Sesetengah gabungan ini terlalu jarang dalam tinjauan untuk dikira secara terus, jadi pendapatan digabungkan dengan yang lain seolah-olah tidak berkaitan."
+          },
+          "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu.",
+          "Pendidikan mengira orang yang sekurang-kurangnya mencapai tahap yang anda pilih."
+        ],
+        "phrases": {
+          "background": {
+            "map": {
+              "white": "kulit putih ",
+              "black": "kulit hitam ",
+              "asian": "Asia ",
+              "hispanic": "Hispanik "
+            }
+          },
+          "eduWords": {
+            "map": {
+              "0": "sebarang tahap pendidikan",
+              "1": "sekurang-kurangnya diploma sekolah menengah",
+              "2": "sekurang-kurangnya sebahagian pengajian kolej",
+              "3": "sekurang-kurangnya ijazah sarjana muda",
+              "4": "ijazah lanjutan"
+            },
+            "default": "pendidikan itu"
+          }
+        }
+      },
+      "text": {
+        "sentence": "{share} daripada {everyone} {people} di AS dengan {eduWords} berpendapatan {incomeUsed} setahun atau lebih.",
+        "odds": "Pilih orang seperti itu secara rawak: kira-kira {oneIn} berpendapatan {incomeUsed} atau lebih."
+      }
+    },
     "us-singles-near-you": {
       "title": "Bujang di sekitar anda",
       "question": "Berapa ramai orang bujang dalam julat umur pilihan anda di tempat anda tinggal?",
@@ -543,6 +979,7 @@
         "empty": "Tiada sesiapa yang sepadan dengan julat umur dan tempat itu."
       },
       "text": {
+        "odds": "Pilih seorang daripada {seeking} berumur {lo}–{hi} {state} secara rawak: ada {share} peluang dia bujang ({odds}).",
         "sentence": "Kira-kira {count} {seeking} bujang berumur {lo}–{hi} tinggal {state}, iaitu {share} daripada semua orang seusia itu di sana.",
         "caveats": [
           "Bujang bermaksud belum pernah berkahwin, bercerai, berpisah atau kematian pasangan; sesetengah mereka mempunyai pasangan."
@@ -573,6 +1010,7 @@
       },
       "text": {
         "headline": "Jurang {value} tahun",
+        "odds": "Pilih satu pasangan yang tinggal bersama secara rawak: ada {chanceAbove} peluang jurang umur mereka sebesar ini atau lebih ({oddsAbove}).",
         "sentence": "{pctAbove} pasangan yang tinggal bersama mempunyai jurang umur sebesar ini atau lebih.",
         "stats": [
           [
@@ -636,6 +1074,7 @@
         "missing": "Belum ada angka untuk umur itu."
       },
       "text": {
+        "odds": "Pilih seorang daripada {sex} berumur {age} {state} secara rawak: ada {share} peluang dia pernah berkahwin ({odds}).",
         "sentence": "{share} {sex} berumur {age} {state} pernah berkahwin sekurang-kurangnya sekali.",
         "stats": [
           [
@@ -672,6 +1111,7 @@
         "missing": "Belum ada angka untuk kumpulan itu."
       },
       "text": {
+        "odds": "Berdasarkan perkahwinan pertama seperti anda, peluang perkahwinan anda masih kekal selepas 10 tahun ialah {share} ({odds}).",
         "sentence": "{share} perkahwinan pertama seperti anda masih bersama selepas 10 tahun.",
         "stats": [
           [
@@ -757,6 +1197,7 @@
         "missing": "Belum ada angka untuk kumpulan umur itu."
       },
       "text": {
+        "odds": "Pilih satu isi rumah daripada {group} secara rawak: ada {chanceAbove} peluang nilai isi rumah itu lebih tinggi daripada isi rumah anda ({oddsAbove}).",
         "sentence": "Nilai isi rumah anda lebih tinggi daripada {pct} {group}.",
         "stats": [
           [
@@ -798,6 +1239,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih satu isi rumah daripada {group} secara rawak: ada {chanceAbove} peluang isi rumah itu bernilai $1 juta atau lebih ({oddsAbove}).",
         "sentence": "{pctAbove} {group} bernilai $1 juta atau lebih."
       }
     },
@@ -825,6 +1267,7 @@
         "missing": "Belum ada angka untuk kumpulan umur itu."
       },
       "text": {
+        "odds": "Pilih satu isi rumah daripada {group} secara rawak: ada {chanceAbove} peluang simpanan persaraannya lebih banyak daripada anda ({oddsAbove}).",
         "sentence": "Simpanan persaraan anda lebih banyak daripada {pct} {group}.",
         "stats": [
           [
@@ -877,6 +1320,7 @@
         }
       },
       "text": {
+        "odds": "Pilih satu isi rumah berumur {age} yang berhutang secara rawak: ada {chanceAbove} peluang hutangnya lebih tinggi daripada hutang anda ({oddsAbove}).",
         "sentence": "Jumlah hutang anda sebanyak {total} lebih tinggi daripada {pct} isi rumah berumur {age} yang berhutang.",
         "stats": [
           [
@@ -921,6 +1365,7 @@
         "missing": "Belum ada angka gaji untuk pekerjaan itu."
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang gajinya lebih tinggi daripada anda ({oddsAbove}).",
         "sentence": "Gaji anda lebih tinggi daripada kira-kira {pct} {group}.",
         "stats": [
           [
@@ -964,6 +1409,7 @@
       },
       "text": {
         "headline": "{value}% daripada pendapatan",
+        "odds": "Pilih seorang penyewa {group} secara rawak: ada {chanceAbove} peluang dia membelanjakan bahagian pendapatan yang lebih besar untuk sewa berbanding anda ({oddsAbove}).",
         "sentence": "{pctAbove} penyewa {group} membelanjakan bahagian pendapatan yang lebih besar untuk sewa berbanding anda.",
         "stats": [
           [
@@ -1011,6 +1457,7 @@
         "missing": "Belum ada angka untuk jenis rumah itu."
       },
       "text": {
+        "odds": "Pilih satu daripada {group} secara rawak: ada {chanceAbove} peluang rumah itu lebih besar daripada rumah anda ({oddsAbove}).",
         "sentence": "Rumah anda lebih besar daripada kira-kira {pct} {group}.",
         "stats": [
           [
@@ -1059,6 +1506,7 @@
         "missing": "Belum ada angka untuk kumpulan itu."
       },
       "text": {
+        "odds": "Pilih satu isi rumah yang diketuai seseorang berumur {band} {state} secara rawak: ada {share} peluang isi rumah itu memiliki rumah sendiri ({odds}).",
         "sentence": "{share} isi rumah yang diketuai seseorang berumur {band} {state} memiliki rumah sendiri.",
         "caveats": [
           "Mengira orang yang namanya tertera pada pemilikan atau sewaan rumah itu."
@@ -1103,6 +1551,7 @@
         }
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang dia lebih berat daripada anda ({oddsAbove}).",
         "sentence": "{pct} {group} lebih ringan daripada anda.",
         "caveats": [
           "Sekadar perbandingan; tiada nilai ideal di sini."
@@ -1147,6 +1596,7 @@
         }
       },
       "text": {
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang ukur lilit pinggangnya lebih besar daripada anda ({oddsAbove}).",
         "sentence": "{pct} {group} mempunyai ukur lilit pinggang yang lebih kecil daripada anda.",
         "caveats": [
           "Sekadar perbandingan; tiada nilai ideal di sini."
@@ -1168,6 +1618,7 @@
         }
       },
       "text": {
+        "odds": "Pilih seorang bayi yang lahir di AS secara rawak: ada {chanceBelow} peluang bayi itu lebih ringan daripada anda semasa lahir ({oddsBelow}).",
         "sentence": "{pct} bayi yang lahir di AS lebih ringan.",
         "stats": [
           [
@@ -1192,6 +1643,7 @@
         }
       },
       "text": {
+        "odds": "Pilih seorang bayi di AS secara rawak: ada {chanceBelow} peluang ibunya lebih muda ({oddsBelow}).",
         "sentence": "{pct} bayi di AS dilahirkan oleh ibu yang lebih muda.",
         "stats": [
           [
@@ -1230,6 +1682,7 @@
       },
       "text": {
         "headline": "Lebih daripada {pct}",
+        "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang dia tidur lebih lama daripada anda ({oddsAbove}).",
         "sentence": "Anda tidur lebih lama daripada {pct} {group}.",
         "stats": [
           [
@@ -1262,6 +1715,7 @@
         "missing": "Belum ada angka untuk kumpulan umur itu."
       },
       "text": {
+        "odds": "Pilih seorang ketua isi rumah atau pasangannya yang berumur {age} secara rawak: ada {chanceAbove} peluang dia mempunyai lebih ramai anak di rumah berbanding anda ({oddsAbove}).",
         "sentence": "Anda mempunyai lebih ramai anak di rumah berbanding kira-kira {pct} ketua isi rumah dan pasangan mereka yang berumur {age}, dengan separuh daripada mereka yang sama bilangan anaknya turut dikira.",
         "stats": [
           [
@@ -1290,6 +1744,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {pct}",
+        "odds": "Pilih seorang ibu di AS yang melahirkan anak pertama secara rawak: ada {chanceAbove} peluang dia lebih tua daripada anda ketika itu ({oddsAbove}).",
         "sentence": "Anda lebih tua daripada {pct} ibu di AS yang melahirkan anak pertama.",
         "stats": [
           [
@@ -1333,6 +1788,7 @@
         "missing": "Belum ada angka untuk umur itu."
       },
       "text": {
+        "odds": "Pilih seorang daripada {sex} berumur {age} di AS secara rawak: ada {share} peluang dia tinggal di rumah ibu atau bapanya ({odds}).",
         "sentence": "{share} {sex} berumur {age} di AS tinggal di rumah ibu atau bapa mereka.",
         "caveats": [
           "Mengira orang dewasa yang tinggal di rumah yang dimiliki atau disewa oleh ibu atau bapa mereka."
@@ -1369,6 +1825,7 @@
         "missing": "Belum ada angka untuk kumpulan umur itu."
       },
       "text": {
+        "odds": "Pilih seorang rakyat Amerika berumur {age} secara rawak: ada {chanceAbove} peluang pendidikannya lebih tinggi daripada anda ({oddsAbove}).",
         "sentence": "Pendidikan anda lebih tinggi daripada kira-kira {pct} rakyat Amerika berumur {age}, dengan separuh daripada mereka yang setahap dengan anda turut dikira.",
         "stats": [
           [
@@ -1405,6 +1862,7 @@
         }
       },
       "text": {
+        "odds": "Pilih satu isi rumah berumur {age} yang mempunyai hutang pelajaran secara rawak: ada {chanceAbove} peluang hutangnya lebih tinggi daripada anda ({oddsAbove}).",
         "sentence": "Hutang anda lebih tinggi daripada {pct} isi rumah berumur {age} yang mempunyai hutang pelajaran.",
         "stats": [
           [
@@ -1933,6 +2391,7 @@
         "barsTitle": "Setiap bintang"
       },
       "text": {
+        "odds": "Pilih seorang daripada {people} yang lahir dari {first} hingga {last} secara rawak: ada {share} peluang dia berbintang {sign} ({odds}).",
         "sentence": "{share} {people} yang lahir dari {first} hingga {last} berbintang {sign}, berbanding {even} jika kelahiran tersebar sama rata."
       }
     },
@@ -1960,6 +2419,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {younger}",
+        "odds": "Pilih seorang penduduk yang tinggal {place} secara rawak: ada {chanceBelow} peluang dia lebih muda daripada anda ({oddsBelow}).",
         "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
       }
     },
@@ -2032,6 +2492,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih seorang penduduk dunia secara rawak: ada {chanceAbove} peluang pendapatan isi rumahnya lebih tinggi daripada isi rumah anda ({oddsAbove}).",
         "sentence": "Pendapatan isi rumah anda bersamaan kira-kira {perDay} seorang sehari pada harga AS 2021, lebih tinggi daripada pendapatan {pct}% penduduk dunia.",
         "caveats": [
           "Angka setiap negara datang daripada tinjauan isi rumah terkininya; sesetengahnya mengukur perbelanjaan, yang lebih rendah daripada pendapatan."
@@ -2369,6 +2830,7 @@
         "barsTitle": "Setiap haiwan"
       },
       "text": {
+        "odds": "Pilih seorang yang hidup {place} hari ini secara rawak: ada {share} peluang dia lahir pada Tahun {animal} ({odds}).",
         "sentence": "{share} orang yang hidup {place} hari ini lahir pada Tahun {animal}, berbanding {even} jika kelahiran tersebar sama rata.",
         "caveats": [
           "Tahun dikira mulai Januari; tahun zodiak bermula pada Tahun Baru Cina pada Januari atau Februari, jadi orang yang lahir awal tahun mungkin tergolong dalam haiwan tahun sebelumnya."
@@ -2418,6 +2880,7 @@
       },
       "text": {
         "headline": "Lebih kaya daripada {pct}%",
+        "odds": "Pilih seorang bayi yang lahir pada {year} secara rawak: ada {chanceBelow} peluang bayi itu lahir di negara yang lebih miskin daripada {name} ({oddsBelow}).",
         "sentence": "Daripada {allBirths} bayi yang lahir pada {year}, kira-kira {pct}% lahir di negara yang lebih miskin daripada {name}, berdasarkan pendapatan per kapita."
       }
     },
@@ -2485,6 +2948,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih seorang daripada mereka secara rawak: ada {share} peluang dia memenuhi syarat pendapatan anda ({odds}).",
         "sentence": "Kira-kira {total} {people} di seluruh dunia tinggal dalam isi rumah dengan sekurang-kurangnya {threshold} seorang sehari pada harga AS 2021."
       }
     },
@@ -2789,6 +3253,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih satu isi rumah {group} secara rawak: ada {chanceAbove} peluang pendapatannya lebih tinggi daripada isi rumah anda ({oddsAbove}).",
         "sentence": "Pendapatan isi rumah anda lebih tinggi daripada {pct} isi rumah {group}.",
         "stats": [
           [
@@ -2906,6 +3371,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {younger}",
+        "odds": "Pilih seorang daripada {who} yang tinggal {place} secara rawak: ada {chanceBelow} peluang dia lebih muda daripada anda ({oddsBelow}).",
         "sentence": "Anda lebih tua daripada {younger} {who} yang tinggal {place}, dan lebih muda daripada {older}."
       }
     },
@@ -2936,6 +3402,7 @@
         ]
       },
       "text": {
+        "odds": "Pilih satu isi rumah di Malaysia secara rawak: ada {chanceAbove} peluang pendapatannya lebih tinggi daripada isi rumah anda ({oddsAbove}).",
         "sentence": "Isi rumah anda dalam kumpulan {tier}, berpendapatan lebih tinggi daripada {pct} isi rumah di Malaysia. Kumpulan {tier} meliputi pendapatan isi rumah {range} sebulan.",
         "stats": [
           [
@@ -3214,6 +3681,7 @@
         "barsTitle": "Setiap bintang"
       },
       "text": {
+        "odds": "Pilih seorang daripada {people} yang lahir dari {first} hingga {last} secara rawak: ada {share} peluang dia berbintang {sign} ({odds}).",
         "sentence": "{share} {people} yang lahir dari {first} hingga {last} berbintang {sign}, berbanding {even} jika kelahiran tersebar sama rata."
       }
     },
@@ -3316,6 +3784,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {younger}",
+        "odds": "Pilih seorang penduduk yang tinggal {place} secara rawak: ada {chanceBelow} peluang dia lebih muda daripada anda ({oddsBelow}).",
         "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
       }
     },
@@ -3386,6 +3855,7 @@
         "missing": "Belum ada angka perbelanjaan."
       },
       "text": {
+        "odds": "Pilih seorang penduduk di {province} secara rawak: ada {chanceAbove} peluang dia berbelanja lebih banyak seorang daripada anda ({oddsAbove}).",
         "sentence": "Anda berbelanja lebih banyak seorang daripada kira-kira {pct} penduduk di {province}. Kurungan anda, {range} sebulan, merangkumi {bracketShare} daripada mereka.",
         "caveats": [
           "Dalam setiap kurungan, perbelanjaan dianggap tersebar sama rata."

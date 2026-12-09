@@ -43,6 +43,7 @@ KINDS = {
     "global_income": 1,
     "birth_lottery": 1,
     "world_partner": 1,
+    "stacked_odds": 1,
     "years_to_home": 1,
     "life_hours": 1,
 }
