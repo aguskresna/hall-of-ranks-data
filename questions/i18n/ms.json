@@ -1156,6 +1156,10 @@
           {
             "name": "Pendapatan tinggi"
           }
+        ],
+        "nextStat": [
+          "Untuk mencapai jalur seterusnya ({next})",
+          "{toNext} lagi setahun"
         ]
       },
       "text": {
@@ -1736,7 +1740,8 @@
             null
           ]
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang tidur paling lama."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang tidur paling lama.",
+        "climb": "Untuk tidur lebih lama daripada semua kecuali {climbTop} {group}, anda perlukan {climbValue} semalam: {climbGap} lagi, memintas kira-kira {climbPlaces} orang."
       }
     },
     "us-family-size": {
@@ -1882,7 +1887,8 @@
             null
           ]
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} rakyat Amerika berumur {age}, dikira dari yang berpendidikan paling tinggi."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} rakyat Amerika berumur {age}, dikira dari yang berpendidikan paling tinggi.",
+        "climb": "Dengan tahap seterusnya ({climbNext}), pendidikan anda akan lebih tinggi daripada kira-kira {climbPct} rakyat Amerika berumur {age}, memintas kira-kira {climbPlaces} orang."
       }
     },
     "us-student-debt": {
@@ -2549,7 +2555,8 @@
         "caveats": [
           "Angka setiap negara datang daripada tinjauan isi rumah terkininya; sesetengahnya mengukur perbelanjaan, yang lebih rendah daripada pendapatan."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} penduduk dunia, dikira dari yang paling kaya."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} penduduk dunia, dikira dari yang paling kaya.",
+        "climb": "Untuk masuk {climbTop} teratas dunia, isi rumah anda perlukan kira-kira {climbValue} seorang sehari: {climbGap} lagi, memintas kira-kira {climbPlaces} orang."
       }
     },
     "world-100-people": {
@@ -2742,10 +2749,21 @@
               "Terendah",
               null
             ]
+          },
+          {
+            "stat": [
+              "Berbanding tahun {thenYear}, {tfrThen} anak bagi setiap wanita",
+              null
+            ]
           }
         ],
         "projection": {
           "caveat": "Angka selepas 2023 ialah unjuran PBB."
+        },
+        "compareThen": {
+          "same": "Tepat pada purata",
+          "more": "{diff} melebihi purata",
+          "less": "{diff} di bawah purata"
         }
       },
       "text": {
@@ -3480,7 +3498,8 @@
         "caveats": [
           "Dibahagikan pada persentil ke-40 dan ke-80 pendapatan isi rumah di Malaysia; had rasmi diterbitkan bersama setiap tinjauan."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} isi rumah di Malaysia, dikira dari yang berpendapatan tertinggi."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} isi rumah di Malaysia, dikira dari yang berpendapatan tertinggi.",
+        "climb": "Untuk masuk {climbTop} teratas, isi rumah anda perlukan {climbValue} sebulan: {climbGap} lagi, memintas kira-kira {climbPlaces} isi rumah."
       }
     },
     "my-pay-median": {

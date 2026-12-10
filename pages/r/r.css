@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; --paper: #f4f3ef; --ink: #1d2a2e; --soft: #5b676b; --figure: #c9cdc9; --match: #1c5f66; --you: #d98a1c; }
+@media (prefers-color-scheme: dark) { :root { --paper: #141a1c; --ink: #e9ece9; --soft: #a3adab; --figure: #3a4346; --match: #5fb3b8; --you: #f0a93a; } }
+html { background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+.place { color: var(--soft); margin: 0; }
+h1 { font-size: 1.15rem; margin: .1rem 0 1rem; font-weight: 600; }
+.headline { font-size: 2.2rem; font-weight: 700; margin: 0; line-height: 1.15; }
+.rank, .credit, .about, .missing { color: var(--soft); }
+.grid { margin: 1.25rem 0; max-width: 18rem; }
+.grid svg { width: 100%; height: auto; display: block; }
+.sentence { font-size: 1.05rem; }
+hr { border: 0; border-top: 1px solid var(--figure); margin: 2rem 0 1rem; }
+.about { font-size: .9rem; }
+.grid .m { fill: var(--match); } .grid .y { fill: var(--you); } .grid .f { fill: var(--figure); }

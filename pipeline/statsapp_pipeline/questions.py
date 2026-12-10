@@ -126,6 +126,14 @@ def validate(catalog: dict, contract: dict) -> list[str]:
                 bad(f"input {key} has unknown type {field.get('type')}")
             if not field.get("label"):
                 bad(f"input {key} has no label")
+            # A money amount's period and whose it is, so "where you'd rank elsewhere" carries it
+            # only into a twin question that means the same thing.
+            if "per" in field and field["per"] not in ("year", "month"):
+                bad(f"input {key}: per must be year or month")
+            if "who" in field and field["who"] not in ("person", "household"):
+                bad(f"input {key}: who must be person or household")
+            if ("per" in field or "who" in field) and field.get("type") != "money":
+                bad(f"input {key}: per and who are for money inputs")
             if "default" not in field:
                 bad(f"input {key} has no default")
             opts = field.get("options")

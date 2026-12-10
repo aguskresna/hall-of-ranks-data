@@ -1156,6 +1156,10 @@
           {
             "name": "Pendapatan atas"
           }
+        ],
+        "nextStat": [
+          "Untuk mencapai golongan berikutnya ({next})",
+          "{toNext} lagi per tahun"
         ]
       },
       "text": {
@@ -1736,7 +1740,8 @@
             null
           ]
         ],
-        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang tidur paling lama."
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang tidur paling lama.",
+        "climb": "Untuk tidur lebih lama daripada semua kecuali {climbTop} {group}, Anda perlu {climbValue} per malam: {climbGap} lagi, melewati sekitar {climbPlaces} orang."
       }
     },
     "us-family-size": {
@@ -1882,7 +1887,8 @@
             null
           ]
         ],
-        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang Amerika berusia {age}, dihitung dari yang berpendidikan paling tinggi."
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang Amerika berusia {age}, dihitung dari yang berpendidikan paling tinggi.",
+        "climb": "Dengan jenjang berikutnya ({climbNext}), pendidikan Anda akan lebih tinggi daripada sekitar {climbPct} orang Amerika berusia {age}, melewati sekitar {climbPlaces} orang."
       }
     },
     "us-student-debt": {
@@ -2549,7 +2555,8 @@
         "caveats": [
           "Angka tiap negara berasal dari survei rumah tangga terbarunya; sebagian mengukur pengeluaran, yang biasanya lebih rendah daripada pendapatan."
         ],
-        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang di dunia, dihitung dari yang paling kaya."
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang di dunia, dihitung dari yang paling kaya.",
+        "climb": "Untuk masuk {climbTop} teratas dunia, rumah tangga Anda perlu sekitar {climbValue} per orang per hari: {climbGap} lagi, melewati sekitar {climbPlaces} orang."
       }
     },
     "world-100-people": {
@@ -2742,10 +2749,21 @@
               "Terendah",
               null
             ]
+          },
+          {
+            "stat": [
+              "Dibanding tahun {thenYear}, {tfrThen} anak per perempuan",
+              null
+            ]
           }
         ],
         "projection": {
           "caveat": "Angka setelah 2023 adalah proyeksi PBB."
+        },
+        "compareThen": {
+          "same": "Pas di rata-rata",
+          "more": "{diff} di atas rata-rata",
+          "less": "{diff} di bawah rata-rata"
         }
       },
       "text": {
@@ -3480,7 +3498,8 @@
         "caveats": [
           "Batasnya di persentil ke-40 dan ke-80 pendapatan rumah tangga di Malaysia; batas resmi diterbitkan bersama setiap survei."
         ],
-        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga di Malaysia, dihitung dari yang berpenghasilan tertinggi."
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga di Malaysia, dihitung dari yang berpenghasilan tertinggi.",
+        "climb": "Untuk masuk {climbTop} teratas, rumah tangga Anda perlu {climbValue} per bulan: {climbGap} lagi, melewati sekitar {climbPlaces} rumah tangga."
       }
     },
     "my-pay-median": {

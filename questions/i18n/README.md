@@ -19,3 +19,8 @@ languages, fields of study, causes of death, ...) are translated once each in `d
 (`en`, `ms`, `id`, `datasets`). `python -m statsapp_pipeline data-terms` rewrites it from the built
 data and keeps every translation already there; `questions` reports how many are missing. Where
 each dataset keeps its names is `TEXT_PATHS` in `pipeline/statsapp_pipeline/data_i18n.py`.
+
+**The owner's Indonesian sheet (APP_RULES §5.2):** `data_terms_id_owner.csv` lists every name with
+where it appears and its current Indonesian; `data-terms` rewrites it. Put corrections in the
+Indonesian column (leave the English alone), then `python -m statsapp_pipeline data-terms-import
+<file>` checks them (unknown English, emptied cells, lost full stops) and `--write` saves them.

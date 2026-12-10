@@ -40,7 +40,7 @@ SCHEMA = 1
 # Params keys whose strings are never shown to a person: data locations, input keys, codes,
 # expressions and switches. Their strings can't be translated.
 STRUCTURAL = {
-    "dataset", "datasets", "path", "table", "fallback", "labelsPath", "positions", "shard", "keys",
+    "per", "who", "dataset", "datasets", "path", "table", "fallback", "labelsPath", "positions", "shard", "keys",
     "input", "value", "amount", "divideBy", "birthDate", "birthYear", "age", "sex", "size", "saved",
     "monthly", "down", "income", "minIncome", "seeking", "ages", "markInput", "weights", "country",
     "type", "field", "key", "currency", "bands", "layout", "series", "when", "valueExpr", "mode",
@@ -51,7 +51,7 @@ STRUCTURAL = {
     "with", "if", "world", "first", "last", "mean", "index", "share", "exclude", "top", "groups",
     "unit", "product", "fallbackOrder", "all", "labels", "online", "from", "to", "year", "years",
     "group", "state", "sexKeys", "spreadFormat", "valueFormat", "round", "clamp", "at", "upTo",
-    "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts", "part", "climb", "labelCase",
+    "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts", "part", "climb", "climbMax", "yearsBack", "thenYears", "labelCase",
     "countScale", "flags",
 }
 # Strings under these keys are text even when they look like a code ("US").

@@ -24,7 +24,10 @@ def citation(ctx, name: str) -> dict:
     c = cites.get(name)
     if not c or not all(c.get(k) for k in ("title", "accessed", "url")):
         raise PipelineError(f"BPS requires a citation for {name}: add its title, access date and link to {path}")
-    return {k: c[k] for k in ("title", "accessed", "url")}
+    out = {k: c[k] for k in ("title", "accessed", "url")}
+    if c.get("tables"):  # a file copied from several BPS tables cites each one too
+        out["tables"] = [{"title": t["title"], "url": t["url"]} for t in c["tables"]]
+    return out
 
 
 def poverty_line(ctx) -> None:

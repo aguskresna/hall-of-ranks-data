@@ -21,6 +21,7 @@
       }
     ],
     "params": {
+      "climb": true,
       "counts": ["households", "Malaysia"],
       "dataset": "my.hies.percentile",
       "mode": "percentile",
@@ -71,6 +72,7 @@
       ]
     },
     "text": {
+      "climb": "To reach the top {climbTop}, your household would need {climbValue} a month: {climbGap} more, passing about {climbPlaces} households.",
       "headline": "{tier}, {sub}",
       "odds": "Pick a random Malaysian household: there's a {chanceAbove} chance it earns more than yours ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households in Malaysia, counting from the highest income.",

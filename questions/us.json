@@ -12,6 +12,8 @@
     "inputs": [
       {
         "key": "income",
+        "per": "year",
+        "who": "person",
         "type": "money",
         "label": "Your yearly income",
         "currency": "USD",

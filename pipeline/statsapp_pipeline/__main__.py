@@ -153,6 +153,26 @@ def cmd_data_terms(_args) -> int:
 
     rows, left = data_i18n.write_terms(data_i18n.collect())
     print(f"{rows} names -> {data_i18n.TERMS_FILE}; untranslated: " + ", ".join(f"{k} {v}" for k, v in left.items()))
+    print(f"{data_i18n.export_owner()} rows -> {data_i18n.OWNER_SHEET}")
+    return 0
+
+
+def cmd_data_terms_import(args) -> int:
+    from pathlib import Path
+
+    from . import data_i18n
+
+    changes, problems = data_i18n.import_owner(Path(args.csv), write=args.write)
+    for p in problems:
+        print(f"PROBLEM {p}")
+    for c in changes:
+        print(f"change {c}")
+    if problems:
+        print("Nothing written: fix the problems first.")
+        return 1
+    print(f"{len(changes)} changes" + (" written to the sheet; run publish" if args.write and changes else " (check only)"))
+    if args.write and changes:
+        data_i18n.export_owner()
     return 0
 
 
@@ -259,6 +279,10 @@ def main(argv=None) -> int:
     sh.add_argument("--out", help="write it somewhere else")
     sh.set_defaults(fn=cmd_sheet)
     sub.add_parser("data-terms", help="rewrite questions/i18n/data_terms.csv, the names from the data to translate").set_defaults(fn=cmd_data_terms)
+    di = sub.add_parser("data-terms-import", help="check the owner's returned Indonesian sheet of data names; --write updates data_terms.csv")
+    di.add_argument("csv")
+    di.add_argument("--write", action="store_true")
+    di.set_defaults(fn=cmd_data_terms_import)
     si = sub.add_parser("sheet-import", help="check a returned translation sheet; --write updates questions/i18n/")
     si.add_argument("csv")
     si.add_argument("--write", action="store_true")

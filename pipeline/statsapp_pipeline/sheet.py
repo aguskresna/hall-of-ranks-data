@@ -94,6 +94,8 @@ EXAMPLES = {
     "background": "Asian ", "eduWords": "at least a bachelor's degree",
     "rankFrom": "6,100,000", "rankTo": "6,300,000", "rankOf": "20,400,000",
     "climbTop": "25%", "climbValue": "$66,000", "climbGap": "$6,000", "climbPlaces": "1,200,000",
+    "climbNext": "Bachelor's degree", "climbPct": "71%",
+    "tfrThen": "2.5", "thenYear": "2006", "compareThen": "0.5 below average",
 }
 # Amounts, in each mode's currency.
 MONEY = {
@@ -170,6 +172,7 @@ QUESTION_EXAMPLES = {
     "world-work-hours": {"total": "38"},
     "my-income-rank": {"label": "Selangor", "group": "in Selangor"},
     "my-b40": {"range": "from RM 5,250 to RM 11,819", "next": "top 20% (T20)"},
+    "us-middle-class": {"next": "Middle income", "toNext": "$4,800"},
     "my-pay-median": {"place": "Selangor", "who": "Women", "ratio": "1.3×", "typical": "RM 3,200"},
     "my-pay-gap": {"state": "Selangor", "where": "in Selangor"},
     "my-education-earns": {"who": "Employees", "median": "RM 3,500"},

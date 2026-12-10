@@ -45,3 +45,25 @@ def test_write_terms_keeps_translations_and_counts_the_rest(tmp_path):
 def test_the_sheet_covers_every_name_in_the_built_data():
     left = data_i18n.missing(data_i18n.collect(), data_i18n.load_terms())
     assert left == {"ms": 0, "id": 0}
+
+
+def test_the_owner_sheet_round_trips_and_checks_corrections(tmp_path):
+    sheet = tmp_path / "terms.csv"
+    data_i18n.write_terms({"Germany": {"world.wpp.indicators"}, "Answer questions.": {"us.aei.tasks"}}, sheet)
+    text = sheet.read_text(encoding="utf-8")
+    text = text.replace("Germany,,,", "Germany,Jerman,Jerman,").replace("Answer questions.,,,", "Answer questions.,Jawab.,Jawab.,")
+    sheet.write_text(text, encoding="utf-8")
+    owner = tmp_path / "owner.csv"
+    assert data_i18n.export_owner(owner, sheet) == 2
+    # The owner corrects one name and drops a full stop on another.
+    back = owner.read_text(encoding="utf-8-sig").replace('"Jawab."', '"Menjawab pertanyaan"').replace('"Jerman"', '"Republik Federal Jerman"')
+    returned = tmp_path / "back.csv"
+    returned.write_text(back, encoding="utf-8-sig")
+    changes, problems = data_i18n.import_owner(returned, write=True, sheet=sheet)
+    assert len(problems) == 1 and "full stop" in problems[0]
+    assert data_i18n.load_terms(sheet)["Germany"]["id"] == "Jerman"  # nothing written while a problem is left
+    back = back.replace('"Menjawab pertanyaan"', '"Menjawab pertanyaan."')
+    returned.write_text(back, encoding="utf-8-sig")
+    changes, problems = data_i18n.import_owner(returned, write=True, sheet=sheet)
+    assert problems == [] and len(changes) == 2
+    assert data_i18n.load_terms(sheet)["Germany"] == {"ms": "Jerman", "id": "Republik Federal Jerman"}

@@ -12,6 +12,8 @@
     "inputs": [
       {
         "key": "income",
+        "per": "month",
+        "who": "household",
         "type": "money",
         "label": "Household income per month",
         "currency": "MYR",

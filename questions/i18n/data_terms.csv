@@ -1,22 +1,37 @@
 en,ms,id,datasets
+Clothing and footwear,Pakaian dan kasut,Pakaian dan alas kaki,id.bps.cpi my.cpi
+Education,Pendidikan,Pendidikan,id.bps.cpi my.cpi
+Food and beverage serving services / restaurants,Perkhidmatan penyediaan makanan dan minuman / restoran,Penyediaan makanan dan minuman / restoran,id.bps.cpi
+"Food, beverages and tobacco","Makanan, minuman dan tembakau","Makanan, minuman, dan tembakau",id.bps.cpi
+"Furnishings, household equipment and routine household maintenance","Perabot, kelengkapan isi rumah dan penyelenggaraan rutin isi rumah","Perlengkapan, peralatan, dan pemeliharaan rutin rumah tangga",id.bps.cpi
+Health,Kesihatan,Kesehatan,id.bps.cpi my.cpi
+"Housing, water, electricity and household fuels","Perumahan, air, elektrik dan bahan api isi rumah","Perumahan, air, listrik, dan bahan bakar rumah tangga",id.bps.cpi
+"Information, communication and financial services","Perkhidmatan maklumat, komunikasi dan kewangan","Informasi, komunikasi, dan jasa keuangan",id.bps.cpi
+Personal care and other services,Penjagaan diri dan perkhidmatan lain,Perawatan pribadi dan jasa lainnya,id.bps.cpi
+"Recreation, sport and culture","Rekreasi, sukan dan kebudayaan","Rekreasi, olahraga, dan budaya",id.bps.cpi my.cpi
+Transport,Pengangkutan,Transportasi,id.bps.cpi my.cpi
 Aspiring middle class (menuju kelas menengah),Menuju kelas menengah,Menuju kelas menengah,id.bps.poverty_line
+March 2026,Mac 2026,Maret 2026,id.bps.poverty_line
 Middle class (kelas menengah),Kelas menengah,Kelas menengah,id.bps.poverty_line
 Poor (miskin),Miskin,Miskin,id.bps.poverty_line
 Upper class (kelas atas),Kelas atas,Kelas atas,id.bps.poverty_line
 Vulnerable (rentan miskin),Rentan miskin,Rentan miskin,id.bps.poverty_line
+Administrative and managerial workers,Pekerja pentadbiran dan pengurusan,Tenaga kepemimpinan dan ketatalaksanaan,id.bps.wages
+"Agricultural, forestry, hunting and fishery workers","Pekerja pertanian, perhutanan, pemburuan dan perikanan","Tenaga usaha pertanian, kehutanan, perburuan, dan perikanan",id.bps.wages
+Clerical and related workers,Pekerja perkeranian dan yang berkaitan,Tenaga tata usaha dan yang sejenis,id.bps.wages
+Other,lain-lain,lainnya,id.bps.wages world.factbook.religion
+Production and transport equipment operators and labourers,Pengendali peralatan pengeluaran dan pengangkutan serta buruh,"Tenaga produksi, operator alat angkutan, dan pekerja kasar",id.bps.wages
+"Professional, technical and related workers","Pekerja profesional, teknikal dan yang berkaitan","Tenaga profesional, teknisi, dan yang sejenis",id.bps.wages
+Sales workers,Pekerja jualan,Tenaga usaha penjualan,id.bps.wages
+Service workers,Pekerja perkhidmatan,Tenaga usaha jasa,id.bps.wages
 Alcohol and tobacco,Alkohol dan tembakau,Alkohol dan tembakau,my.cpi
-Clothing and footwear,Pakaian dan kasut,Pakaian dan alas kaki,my.cpi
-Education,Pendidikan,Pendidikan,my.cpi
 Food and drinks,Makanan dan minuman,Makanan dan minuman,my.cpi
 Furnishings and household upkeep,Perabot dan penyelenggaraan rumah,Perabot dan pemeliharaan rumah tangga,my.cpi
-Health,Kesihatan,Kesehatan,my.cpi
 Housing and utilities,Perumahan dan utiliti,Perumahan dan utilitas,my.cpi
 Information and communication,Maklumat dan komunikasi,Informasi dan komunikasi,my.cpi
 Insurance and financial services,Insurans dan perkhidmatan kewangan,Asuransi dan jasa keuangan,my.cpi
 Personal care and other,Penjagaan diri dan lain-lain,Perawatan pribadi dan lainnya,my.cpi
-"Recreation, sport and culture","Rekreasi, sukan dan kebudayaan","Rekreasi, olahraga, dan budaya",my.cpi
 Restaurants and accommodation,Restoran dan penginapan,Restoran dan akomodasi,my.cpi
-Transport,Pengangkutan,Transportasi,my.cpi
 Chinese,Cina,Tionghoa,my.population us.acs.languages
 Everyone,Semua orang,Semua orang,my.population
 Indian,India,India,my.population
@@ -5365,7 +5380,6 @@ objected to answering,enggan menjawab,keberatan menjawab,world.factbook.religion
 Old Believer,Penganut Lama,Penganut Lama,world.factbook.religion
 Orthodox,Ortodoks,Ortodoks,world.factbook.religion
 other,lain-lain,lainnya,world.factbook.religion
-Other,lain-lain,lainnya,world.factbook.religion
 "other (Confucianism, Taoism, other traditional Chinese religions)","lain-lain (Konfusianisme, Taoisme, agama tradisional Cina lain)","lainnya (Konghucu, Taoisme, agama tradisional Tionghoa lainnya)",world.factbook.religion
 "other (includes Buddhist, folk religions, Hindu, Jewish)","lain-lain (termasuk Buddha, agama rakyat, Hindu, Yahudi)","lainnya (termasuk Buddha, agama rakyat, Hindu, Yahudi)",world.factbook.religion
 "other (includes Maronite Catholic, Armenian Apostolic, Hindu)","lain-lain (termasuk Katolik Maronit, Apostolik Armenia, Hindu)","lainnya (termasuk Katolik Maronit, Apostolik Armenia, Hindu)",world.factbook.religion

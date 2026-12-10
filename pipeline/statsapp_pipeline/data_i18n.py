@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from pathlib import Path
 
 from .common import DATA_DIR, QUESTIONS_DIR, load_contract, load_json
@@ -42,7 +43,7 @@ TEXT_PATHS: dict[str, list[str]] = {
     "us.fed.scf": ["debt/types/*/label"],
     "my.cpi": ["groups/*/label"],
     "my.population": ["ethnicities/*/1"],
-    "id.bps.poverty_line": ["bands/*/0"],
+    "id.bps.poverty_line": ["bands/*/0", "period"],
     "id.bps.cpi": ["groups/*/label"],
     "id.bps.wages": ["jobs/*"],
 }
@@ -136,3 +137,80 @@ def published(lang: str, published_ids: set[str], data_dir: Path = DATA_DIR) -> 
         if tr and tr != en and ids & set(paths):
             out[en] = tr
     return {"paths": paths, "terms": dict(sorted(out.items()))}
+
+
+# APP_RULES §5.2: the extra Indonesian sheet for the owner, in the layout of
+# translations_id_owner.csv. Corrections come back through `data-terms-import`.
+OWNER_SHEET = QUESTIONS_DIR / "i18n" / "data_terms_id_owner.csv"
+
+WHERE = {
+    "world.wpp.indicators": "Country pickers and results (You vs the world)",
+    "world.aei.country": "Country picker: AI use by country",
+    "world.oecd.hours": "Country names: hours worked",
+    "world.oecd.time_use": "Country picker: your life in hours",
+    "world.oecd.housing": "Country picker: years to buy a home",
+    "world.factbook.religion": "Country picker and religion names: religions by country",
+    "us.acs.diaspora": "Country of birth picker: your diaspora in the US",
+    "us.acs.languages": "Language picker: your language community",
+    "us.acs.degree_earnings": "Field of study picker: what your degree earns",
+    "us.acs.occ_pay_gap": "Job picker: pay gap in your job",
+    "us.acs.education": "Education levels: your education rank",
+    "us.aei.tasks": "Job picker and job tasks: which of your tasks people do with AI",
+    "us.bls.oews": "Job and area pickers: pay in your job",
+    "us.bls.projections": "Job picker: your job's outlook",
+    "us.bls.cpi": "Spending groups: your personal inflation (US)",
+    "us.cdc.causes": "Risk pickers: odds of dying from",
+    "us.fed.scf": "Debt types: your debt check",
+    "my.cpi": "Spending groups: your personal inflation (Malaysia)",
+    "my.population": "Ethnic group picker: your age rank in Malaysia",
+    "id.bps.poverty_line": "Class names: your class in Indonesia",
+    "id.bps.cpi": "Spending groups: your personal inflation (Indonesia)",
+    "id.bps.wages": "Job picker: average pay in Indonesia",
+}
+
+
+def export_owner(path: Path = OWNER_SHEET, sheet: Path = TERMS_FILE) -> int:
+    """Writes the owner's Indonesian sheet of the names from the data; returns its row count."""
+    with sheet.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    buf = io.StringIO()
+    w = csv.writer(buf, quoting=csv.QUOTE_ALL, lineterminator="\n")
+    w.writerow(["#", "English (do not change)", "Where", "Indonesian (id) - current", "Comment"])
+    for i, r in enumerate(rows, 1):
+        where = "; ".join(WHERE.get(d, d) for d in r["datasets"].split())
+        w.writerow([i, r["en"], where, r.get("id", ""), ""])
+    Path(path).write_bytes(buf.getvalue().encode("utf-8-sig"))
+    return len(rows)
+
+
+def import_owner(returned: Path, write: bool = False, sheet: Path = TERMS_FILE) -> tuple[list[str], list[str]]:
+    """Checks a returned owner sheet: every English name must be one the sheet has, and an
+    Indonesian cell may not be emptied. Returns (changes, problems); with [write] and no problems,
+    the changes go into the main sheet."""
+    with sheet.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    by_en = {r["en"]: r for r in rows}
+    changes, problems = [], []
+    with returned.open(encoding="utf-8-sig", newline="") as f:
+        for n, r in enumerate(csv.DictReader(f), 2):
+            en = r.get("English (do not change)", "")
+            new = (r.get("Indonesian (id) - current") or "").strip()
+            if en not in by_en:
+                problems.append(f"line {n}: English changed or unknown: {en[:60]!r}")
+                continue
+            if not new:
+                problems.append(f"line {n}: Indonesian left empty for {en[:60]!r}")
+                continue
+            if re.search(r"[a-z)]\.$", en) and not new.endswith("."):  # a sentence, not "N.E.C."
+                problems.append(f"line {n}: the English ends with a full stop and the Indonesian doesn't: {en[:60]!r}")
+                continue
+            if new != by_en[en].get("id", ""):
+                changes.append(f"{en[:50]!r}: {by_en[en].get('id', '')[:50]!r} -> {new[:50]!r}")
+                by_en[en]["id"] = new
+    if write and not problems and changes:
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=["en", *LANGUAGES, "datasets"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+        sheet.write_text(buf.getvalue(), encoding="utf-8", newline="")
+    return changes, problems

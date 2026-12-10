@@ -1213,6 +1213,7 @@
       }
     ],
     "params": {
+      "nextStat": ["To reach the next band ({next})", "{toNext} more a year"],
       "counts": ["counts"],
       "dataset": "us.acs.hh_income",
       "mode": "ratio",
@@ -2313,6 +2314,8 @@
       }
     ],
     "params": {
+      "climb": true,
+      "climbMax": 9,
       "counts": ["sleep", "counts"],
       "dataset": "us.bls.atus",
       "path": [
@@ -2340,6 +2343,7 @@
       }
     },
     "text": {
+      "climb": "To sleep more than all but {climbTop} of {group}, you'd need {climbValue} a night: {climbGap} more, passing about {climbPlaces} people.",
       "headline": "More than {pct}",
       "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they sleep more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the longest sleeper.",
@@ -2597,6 +2601,7 @@
       }
     ],
     "params": {
+      "climb": true,
       "counts": ["counts"],
       "dataset": "us.acs.education",
       "path": [
@@ -2616,6 +2621,7 @@
       "missing": "There are no figures for that age group yet."
     },
     "text": {
+      "climb": "With the next level ({climbNext}) you'd have more education than about {climbPct} of Americans aged {age}, passing about {climbPlaces} people.",
       "headline": "{rank}",
       "odds": "Pick a random American aged {age}: there's a {chanceAbove} chance they have more education than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} Americans aged {age}, counting from the most educated.",
