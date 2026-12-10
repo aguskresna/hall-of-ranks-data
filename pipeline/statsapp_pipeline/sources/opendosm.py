@@ -26,6 +26,7 @@ CATALOGUE = "https://open.dosm.gov.my/data-catalogue/{id}"
 FILES = {
     "hies_malaysia_percentile": ["hies/hies_malaysia_percentile.parquet"],
     "hies_state_percentile": ["hies/hies_state_percentile.parquet"],
+    "hh_profile_state": ["demography/hh_lq_state.parquet"],
     "wages_state": ["labour/wages_state.parquet", "labour/salaries_state.parquet"],
     "wages_age": ["labour/wages_age.parquet", "labour/salaries_age.parquet"],
     "wages_education": ["labour/wages_education.parquet", "labour/salaries_education.parquet"],
@@ -154,8 +155,20 @@ def hies(ctx) -> None:
     common = sorted(set.intersection(*(set(p) for p in positions.values())))
     for g, p in positions.items():
         groups[g] = [v for k, v in zip(p, groups[g]) if k in common]
-    ctx.write("my.hies.percentile", {"unit": "RM/month", "p": common, "groups": groups, "years": years}, year=years["Malaysia"],
-              note="Cut points between percentiles of monthly gross household income. DOSM leaves the open ends blank, so the lowest and highest 1% have no cut point.")
+    # Households in each state at the latest census: the app turns a percentile into a rank out of this many.
+    hh = latest(frame(ctx, "hh_profile_state"))
+    hh_state = pick_column(hh, ["state"], "state")
+    hh_count = pick_column(hh, ["households"], "households")
+    households = {str(st): int(v) for st, v in zip(hh[hh_state], hh[hh_count]) if pd.notna(v)}
+    if "Malaysia" not in households:
+        households["Malaysia"] = sum(v for k, v in households.items() if k in groups)
+    households = {k: v for k, v in households.items() if k in groups}
+    ctx.write("my.hies.percentile", {
+        "unit": "RM/month", "p": common, "groups": groups, "years": years,
+        "households": households, "householdsYear": year_of(hh),
+    }, year=years["Malaysia"],
+              note="Cut points between percentiles of monthly gross household income. DOSM leaves the open ends blank, so the lowest and highest 1% have no cut point. "
+                   "Household counts are from the latest population census.")
 
 
 def wage_table(df: pd.DataFrame, dim_candidates: list[str], what: str, norm=str) -> tuple[dict, list[str]]:

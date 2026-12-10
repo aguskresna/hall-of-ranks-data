@@ -180,7 +180,9 @@ def natality_from(ctx, c: dict) -> None:
         "first_birth_age": quantiles_from_counts(first, 1),
     }
     births = int(age.sum())
-    ctx.write("us.cdc.natality", {"measures": measures}, year=c["year"],
+    # Births each measure covers (a full count, not a sample): a rank out of this many.
+    counts = {"birth_weight_g": int(weight.sum()), "mother_age": int(age.sum()), "first_birth_age": int(first.sum())}
+    ctx.write("us.cdc.natality", {"measures": measures, "counts": counts}, year=c["year"],
               note=(f"All {births:,} births to US residents in {c['year']} (NCHS natality public-use file). "
                     f"Birth weight leaves out {not_stated:,} births with no weight stated. Mother's age is in completed years; "
                     "12 stands for 10-12 and 50 for 50 and over. First births are first live births. "

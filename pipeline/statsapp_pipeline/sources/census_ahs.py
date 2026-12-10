@@ -75,7 +75,7 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> None:
     d = d[(d["INTSTATUS"] == "1") & (d["w"] > 0)]
     d = d[d["UNITSIZE"].isin([str(i) for i in range(1, 10)])]
     d["cls"] = d["UNITSIZE"].astype(int)
-    groups = {}
+    groups, counts = {}, {}
     for key, rows in (("all", d), ("owner", d[d["TENURE"] == "1"]), ("renter", d[d["TENURE"].isin(["2", "3"])])):
         if len(rows) < ctx.min_records:
             continue
@@ -84,8 +84,10 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> None:
         lows = [0, *EDGES]
         highs = [*EDGES, None]
         groups[key] = [[lo, hi, round_to(v, 4)] for lo, hi, v in zip(lows, highs, shares)]
+        # Homes each group stands for: a rank out of this many.
+        counts[key] = round_to(float(by_cls.sum()), -3)
     if "all" not in groups:
         raise PipelineError("Too few AHS records with a reported unit size")
-    ctx.write("us.ahs.size", {"unit": "sq ft", "groups": groups}, year=year,
+    ctx.write("us.ahs.size", {"unit": "sq ft", "groups": groups, "counts": counts}, year=year,
               note="Occupied homes. The public file gives size classes only, so this is the share of homes in each class; "
                    "homes whose size wasn't reported are left out.")

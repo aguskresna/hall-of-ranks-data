@@ -18,7 +18,7 @@
       "year": "2000-2022"
     },
     "my.cpi": {
-      "built": "2026-11-19T10:30:13+00:00",
+      "built": "2026-12-10T08:35:27+00:00",
       "file": "my/cpi.json",
       "sources": [
         "opendosm"
@@ -26,7 +26,7 @@
       "year": 2026
     },
     "my.hies.percentile": {
-      "built": "2026-11-10T15:33:55+00:00",
+      "built": "2026-12-10T08:35:26+00:00",
       "file": "my/hies_percentile.json",
       "sources": [
         "opendosm"
@@ -58,7 +58,7 @@
       "year": 2025
     },
     "us.acs.children": {
-      "built": "2026-11-10T15:43:26+00:00",
+      "built": "2026-12-10T08:34:51+00:00",
       "file": "us/acs_children.json",
       "sources": [
         "census_acs_pums"
@@ -66,7 +66,7 @@
       "year": 2024
     },
     "us.acs.commute_q": {
-      "built": "2026-11-10T15:43:17+00:00",
+      "built": "2026-12-10T08:34:43+00:00",
       "file": "us/acs_commute.json",
       "sources": [
         "census_acs_pums"
@@ -74,7 +74,7 @@
       "year": 2024
     },
     "us.acs.couples": {
-      "built": "2026-11-10T15:43:36+00:00",
+      "built": "2026-12-10T08:34:59+00:00",
       "file": "us/acs_couples.json",
       "sources": [
         "census_acs_pums"
@@ -98,7 +98,7 @@
       "year": 2024
     },
     "us.acs.education": {
-      "built": "2026-11-10T15:43:29+00:00",
+      "built": "2026-12-10T08:34:54+00:00",
       "file": "us/acs_education.json",
       "sources": [
         "census_acs_pums"
@@ -114,7 +114,7 @@
       "year": 2024
     },
     "us.acs.hh_income": {
-      "built": "2026-11-10T15:42:40+00:00",
+      "built": "2026-12-10T08:33:35+00:00",
       "file": "us/acs_household_income.json",
       "sources": [
         "census_acs_pums"
@@ -130,7 +130,7 @@
       "year": 2024
     },
     "us.acs.income_q": {
-      "built": "2026-11-10T15:42:37+00:00",
+      "built": "2026-12-10T08:33:34+00:00",
       "file": "us/acs_income_quantiles.json",
       "sources": [
         "census_acs_pums"
@@ -170,7 +170,7 @@
       "year": 2024
     },
     "us.acs.rent_burden": {
-      "built": "2026-11-10T15:43:14+00:00",
+      "built": "2026-12-10T08:34:40+00:00",
       "file": "us/acs_rent_burden.json",
       "sources": [
         "census_acs_pums"
@@ -194,7 +194,7 @@
       "year": 2024
     },
     "us.acs.work_hours_q": {
-      "built": "2026-11-10T15:43:23+00:00",
+      "built": "2026-12-10T08:34:49+00:00",
       "file": "us/acs_work_hours.json",
       "sources": [
         "census_acs_pums"
@@ -211,7 +211,7 @@
       "year": "2026-05"
     },
     "us.ahs.size": {
-      "built": "2026-11-12T11:09:02+00:00",
+      "built": "2026-12-10T08:29:14+00:00",
       "file": "us/ahs_home_size.json",
       "sources": [
         "census_ahs"
@@ -235,7 +235,7 @@
       "year": "1994-2014"
     },
     "us.bls.atus": {
-      "built": "2026-11-14T11:57:48+00:00",
+      "built": "2026-12-10T08:29:10+00:00",
       "file": "us/bls_atus.json",
       "sources": [
         "bls_atus"
@@ -251,7 +251,7 @@
       "year": 2026
     },
     "us.bls.oews": {
-      "built": "2026-11-14T11:31:40+00:00",
+      "built": "2026-12-10T08:32:13+00:00",
       "file": "us/bls_oews.json",
       "sources": [
         "bls_oews"
@@ -275,7 +275,7 @@
       "year": 2024
     },
     "us.cdc.natality": {
-      "built": "2026-11-12T11:42:14+00:00",
+      "built": "2026-12-10T08:29:55+00:00",
       "file": "us/cdc_natality.json",
       "sources": [
         "cdc_wonder"
@@ -291,7 +291,7 @@
       "year": 2025
     },
     "us.fed.scf": {
-      "built": "2026-11-12T11:08:52+00:00",
+      "built": "2026-12-10T08:29:04+00:00",
       "file": "us/fed_scf.json",
       "sources": [
         "fed_scf"
@@ -331,7 +331,7 @@
       "year": 2022
     },
     "us.nhanes.body": {
-      "built": "2026-11-10T15:36:47+00:00",
+      "built": "2026-12-10T08:29:03+00:00",
       "file": "us/nhanes_body.json",
       "sources": [
         "nchs_nhanes"

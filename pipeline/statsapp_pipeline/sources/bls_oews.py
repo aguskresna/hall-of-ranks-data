@@ -27,7 +27,7 @@ HOW = (f"Open {PAGE} in a browser, download 'All data' for May {YEAR} (XLSX in a
        f"and save it unchanged as pipeline/manual/bls_oews/{FILE}.")
 P = [10, 25, 50, 75, 90]
 WAGES = ["A_PCT10", "A_PCT25", "A_MEDIAN", "A_PCT75", "A_PCT90"]
-COLUMNS = ["AREA_TYPE", "PRIM_STATE", "AREA_TITLE", "I_GROUP", "OWN_CODE", "OCC_CODE", "OCC_TITLE", "O_GROUP", *WAGES]
+COLUMNS = ["AREA_TYPE", "PRIM_STATE", "AREA_TITLE", "I_GROUP", "OWN_CODE", "OCC_CODE", "OCC_TITLE", "O_GROUP", "TOT_EMP", *WAGES]
 AREA_TYPES = {"1", "2", "3"}  # the US, states (and DC), territories
 
 
@@ -54,7 +54,7 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> dict:
         raise PipelineError("No cross-industry detailed-occupation rows for the US or states in the OEWS file")
     wages = df[WAGES].apply(pd.to_numeric, errors="coerce")  # '*' and '#' become NaN
     complete = wages.notna().all(axis=1)
-    occupations, areas, groups = {}, {}, {}
+    occupations, areas, groups, counts = {}, {}, {}, {}
     for (_, row), ok, values in zip(df.iterrows(), complete, wages.itertuples(index=False)):
         area = "US" if row["AREA_TYPE"] == "1" else row["PRIM_STATE"]
         if not re.fullmatch(r"[A-Z]{2}", area or ""):
@@ -64,10 +64,14 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> dict:
             continue
         occupations[row["OCC_CODE"]] = row["OCC_TITLE"]
         groups[f"{row['OCC_CODE']}|{area}"] = [int(round(v)) for v in values]
+        # Jobs in the occupation there (BLS rounds to tens; '**' where it doesn't publish): a rank out of this many.
+        emp = pd.to_numeric(row["TOT_EMP"], errors="coerce")
+        if pd.notna(emp) and emp > 0:
+            counts[f"{row['OCC_CODE']}|{area}"] = int(emp)
     if "US" not in areas:
         raise PipelineError("The OEWS file has no national (AREA_TYPE 1) rows")
     ctx.write("us.bls.oews", {"p": P, "occupations": dict(sorted(occupations.items())), "areas": dict(sorted(areas.items())),
-                              "groups": dict(sorted(groups.items()))}, year=year,
+                              "groups": dict(sorted(groups.items())), "counts": dict(sorted(counts.items()))}, year=year,
               note=f"OEWS May {year}, cross-industry. Occupations whose wages BLS doesn't publish or top-codes are left out for that area.")
     return {"kept": len(groups), "left_out": int((~complete).sum())}
 

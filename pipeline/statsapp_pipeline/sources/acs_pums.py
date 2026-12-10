@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..common import AGE_BANDS, EDU_BANDS, HOUSEHOLDER_BANDS, PipelineError, band_of, by_groups, round_to, weighted_median, weighted_quantiles, weighted_share
+from ..common import AGE_BANDS, EDU_BANDS, HOUSEHOLDER_BANDS, PipelineError, band_of, by_groups, counts_by_groups, round_to, weighted_median, weighted_quantiles, weighted_share
 from ..regions import FIPS_TO_USPS, USPS
 
 SOURCE = "census_acs_pums"
@@ -198,6 +198,7 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
     ctx.write("us.acs.income_q", {
         "unit": "USD/year",
         "groups": by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, q("income", -2), n),
+        "counts": counts_by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, n),
     }, year=year)
 
     hh = h[h["income"].notna()]
@@ -205,6 +206,7 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
         "unit": "USD/year",
         "median_adj3": round_to(weighted_median(hh["adj3"], hh["w"]), -2),
         "groups": by_groups(hh, {"state": states}, q("adj3", -2), n),
+        "counts": counts_by_groups(hh, {"state": states}, n),
     }, year=year, note="Household income adjusted to a three-person household (income × √(3 / size)).")
 
     married = share(lambda r: r["marital"] != "never")
@@ -232,7 +234,11 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
     }, year=year)
 
     renters = h[h["renter"] & h["GRPIP"].fillna(0).gt(0)]
-    ctx.write("us.acs.rent_burden", {"unit": "% of income", "groups": by_groups(renters, {"state": states}, q("GRPIP"), n)}, year=year)
+    ctx.write("us.acs.rent_burden", {
+        "unit": "% of income",
+        "groups": by_groups(renters, {"state": states}, q("GRPIP"), n),
+        "counts": counts_by_groups(renters, {"state": states}, n),
+    }, year=year)
 
     owners = h[h["owner"] & h["VALP"].fillna(0).gt(0)]
     values = by_groups(owners, {"state": states}, lambda r: weighted_median(r["VALP"], r["w"]), n)
@@ -242,22 +248,32 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
     }, year=year)
 
     commuters = p[p["JWMNP"].fillna(0).gt(0)]
-    ctx.write("us.acs.commute_q", {"unit": "minutes", "groups": by_groups(commuters, {"state": states}, q("JWMNP"), n)}, year=year)
+    ctx.write("us.acs.commute_q", {
+        "unit": "minutes",
+        "groups": by_groups(commuters, {"state": states}, q("JWMNP"), n),
+        "counts": counts_by_groups(commuters, {"state": states}, n),
+    }, year=year)
 
     workers = adults[adults["WKHP"].fillna(0).gt(0)]
-    ctx.write("us.acs.work_hours_q", {"unit": "hours/week", "groups": by_groups(workers, {"sex": ["M", "F"], "band": AGE_BANDS}, q("WKHP"), n)}, year=year)
+    ctx.write("us.acs.work_hours_q", {
+        "unit": "hours/week",
+        "groups": by_groups(workers, {"sex": ["M", "F"], "band": AGE_BANDS}, q("WKHP"), n),
+        "counts": counts_by_groups(workers, {"sex": ["M", "F"], "band": AGE_BANDS}, n),
+    }, year=year)
 
     parents = adults[adults["RELSHIPP"].isin([HOUSEHOLDER, *PARTNERS])].copy()
     parents["kidcat"] = parents["noc"].clip(upper=4).astype(int)
     ctx.write("us.acs.children", {
         "categories": ["0", "1", "2", "3", "4+"],
         "groups": by_groups(parents, {"band": AGE_BANDS}, lambda r: [round(weighted_share(r["kidcat"] == k, r["w"]), 4) for k in range(5)], n),
+        "counts": counts_by_groups(parents, {"band": AGE_BANDS}, n),
     }, year=year)
 
     grown = p[p["age"] >= 25]
     ctx.write("us.acs.education", {
         "levels": EDU_LEVELS,
         "groups": by_groups(grown, {"eband": EDU_BANDS}, lambda r: [round(weighted_share(r["edu"] == k, r["w"]), 4) for k in range(5)], n),
+        "counts": counts_by_groups(grown, {"eband": EDU_BANDS}, n),
     }, year=year)
 
     graduates = p[(p["age"].between(25, 64)) & p["fulltime"] & p["FOD1P"].notna() & (p["earn"] > 0)]
@@ -338,6 +354,8 @@ def couples(p: pd.DataFrame, h: pd.DataFrame) -> dict:
                 earns[f"{x}|{y}"] = round(weighted_share(np.nan_to_num(earn_m[m].astype(float)) > np.nan_to_num(earn_w[m].astype(float)), w[m]), 3)
     return {
         "gap": weighted_quantiles(np.abs(age_m - age_w), w),
+        # Couples the gap figures stand for, to the nearest thousand (a rank out of this many).
+        "count": round_to(float(w.sum()), -3),
         "manOlder": round(weighted_share(age_m > age_w, w), 4),
         "womanOlder": round(weighted_share(age_w > age_m, w), 4),
         "sameAge": round(weighted_share(age_m == age_w, w), 4),

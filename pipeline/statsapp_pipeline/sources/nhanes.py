@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from ..common import AGE_BANDS, band_of, by_groups, weighted_quantiles, weighted_share
+from ..common import AGE_BANDS, band_of, by_groups, counts_by_groups, weighted_quantiles, weighted_share
 
 SOURCE = "nchs_nhanes"
 BASE = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/"
@@ -38,7 +38,12 @@ def build_from(ctx, demo: pd.DataFrame, exam: pd.DataFrame) -> None:
     measures = {}
     for col, key, unit in MEASURES:
         rows = d[d[col].notna()]
-        measures[key] = {"unit": unit, "groups": by_groups(rows, dims, lambda r, c=col: weighted_quantiles(r[c], r["w"], digits=1), ctx.min_records)}
+        measures[key] = {
+            "unit": unit,
+            "groups": by_groups(rows, dims, lambda r, c=col: weighted_quantiles(r[c], r["w"], digits=1), ctx.min_records),
+            # People each group stands for (exam weights sum to the US population): a rank out of this many.
+            "counts": counts_by_groups(rows, dims, ctx.min_records),
+        }
     with_bmi = d[d["BMXBMI"].notna()]
     obese = by_groups(with_bmi, dims, lambda r: round(weighted_share(r["BMXBMI"] >= 30, r["w"]), 4), ctx.min_records)
     ctx.write("us.nhanes.body", {"measures": measures, "shares": {"obese": {"groups": obese}}}, year="2021-2023",

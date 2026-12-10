@@ -89,6 +89,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random person in the world: there's a {chanceAbove} chance their household lives on more than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} people in the world, counting from the richest.",
       "sentence": "Your household's income comes to about {perDay} per person a day at 2021 US prices, more than {pct}% of the world's people live on.",
       "caveats": [
         "Each country's figures come from its latest household survey; some measure spending, which runs lower than income."
@@ -909,6 +910,7 @@
     "text": {
       "headline": "Richer than {pct}%",
       "odds": "Pick a random baby born in {year}: there's a {chanceBelow} chance they were born in a poorer country than {name} ({oddsBelow}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} babies born in {year}, counting from those born in the richest country.",
       "sentence": "Of the {allBirths} babies born in {year}, about {pct}% were born in countries poorer than {name}, going by income per person."
     }
   },

@@ -28,6 +28,7 @@
       }
     ],
     "params": {
+      "counts": ["households"],
       "dataset": "my.hies.percentile",
       "path": [
         "groups"
@@ -57,6 +58,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random household {group}: there's a {chanceAbove} chance it earns more than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households {group}, counting from the highest income.",
       "sentence": "Your household earns more than {pct} of households {group}.",
       "stats": [
         [
@@ -223,6 +225,7 @@
       }
     ],
     "params": {
+      "countScale": 1000,
       "dataset": "my.population",
       "layout": "grouped",
       "path": [
@@ -258,6 +261,7 @@
     "text": {
       "headline": "Older than {younger}",
       "odds": "Pick a random one of {who} living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {who} living {place}, counting from the oldest.",
       "sentence": "You're older than {younger} of {who} living {place}, and younger than {older}."
     }
   }

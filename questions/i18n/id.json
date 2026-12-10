@@ -152,7 +152,8 @@
         ],
         "caveats": [
           "Menghitung orang dewasa yang punya pendapatan apa pun dalam 12 bulan terakhir, sebelum pajak."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang berpenghasilan tertinggi."
       }
     },
     "us-height-rank": {
@@ -195,7 +196,8 @@
             "Rata-rata tinggi kelompok ini",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang paling tinggi."
       }
     },
     "us-commute-rank": {
@@ -235,7 +237,8 @@
         ],
         "caveats": [
           "Menghitung orang yang berangkat ke tempat kerja; yang bekerja dari rumah tidak dihitung."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} perjalanan kerja {group}, dihitung dari yang paling lama."
       }
     },
     "us-work-hours-rank": {
@@ -281,7 +284,8 @@
             "Median kelompok ini",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group} yang bekerja, dihitung dari yang bekerja paling lama."
       }
     },
     "us-birthday-rank": {
@@ -358,7 +362,8 @@
       "text": {
         "headline": "Lebih tua dari {younger}",
         "odds": "Ambil satu orang yang tinggal {place} secara acak: ada peluang {chanceBelow} dia lebih muda daripada Anda ({oddsBelow}).",
-        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
+        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang yang tinggal {place}, dihitung dari yang paling tua."
       }
     },
     "us-your-generation": {
@@ -1025,7 +1030,8 @@
             "Seumuran",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} pasangan yang tinggal bersama, dihitung dari selisih umur terbesar."
       }
     },
     "us-marriage-timing": {
@@ -1170,7 +1176,8 @@
         ],
         "caveats": [
           "Memakai aturan umum dua pertiga hingga dua kali median pendapatan rumah tangga, disesuaikan dengan jumlah anggota rumah tangga."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga {state}, dihitung dari yang berpenghasilan tertinggi."
       }
     },
     "us-net-worth": {
@@ -1207,7 +1214,8 @@
         ],
         "caveats": [
           "Kekayaan bersih adalah semua yang dimiliki dikurangi semua utang, untuk seluruh rumah tangga."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang paling kaya."
       }
     },
     "us-millionaire-odds": {
@@ -1240,7 +1248,8 @@
       },
       "text": {
         "odds": "Ambil satu rumah tangga secara acak dari {group}: ada peluang {chanceAbove} kekayaannya $1 juta atau lebih ({oddsAbove}).",
-        "sentence": "{pctAbove} {group} punya kekayaan $1 juta atau lebih."
+        "sentence": "{pctAbove} {group} punya kekayaan $1 juta atau lebih.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang paling kaya."
       }
     },
     "us-retirement-savings": {
@@ -1277,7 +1286,8 @@
         ],
         "caveats": [
           "Menghitung semua rumah tangga, termasuk yang tidak punya rekening pensiun."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari tabungan pensiun terbesar."
       }
     },
     "us-debt-check": {
@@ -1327,7 +1337,8 @@
             "Rumah tangga seusia Anda yang punya utang",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga berusia {age} yang punya utang, dihitung dari yang utangnya paling banyak."
       }
     },
     "us-pay-in-job": {
@@ -1376,7 +1387,8 @@
             "Separuh di tengah bergaji",
             "{p25} sampai {p75}"
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang bergaji paling tinggi."
       }
     },
     "us-rent-burden": {
@@ -1416,7 +1428,8 @@
             "Penyewa yang membayar lebih dari 30%",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} penyewa {group}, dihitung dari yang porsi pendapatannya untuk sewa paling besar."
       }
     },
     "us-home-size": {
@@ -1468,7 +1481,8 @@
         "caveats": [
           "Survei mencatat luas lantai per kelas luas, jadi di dalam satu kelas rumah dianggap tersebar merata.",
           "Menghitung rumah berpenghuni yang luasnya dilaporkan."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari rumah paling besar."
       }
     },
     "us-own-home-age": {
@@ -1555,7 +1569,8 @@
         "sentence": "{pct} {group} memiliki berat badan lebih rendah daripada Anda.",
         "caveats": [
           "Ini hanya perbandingan; tidak ada nilai ideal di sini."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang paling berat."
       }
     },
     "us-waist-rank": {
@@ -1600,7 +1615,8 @@
         "sentence": "{pct} {group} memiliki lingkar pinggang lebih kecil daripada Anda.",
         "caveats": [
           "Ini hanya perbandingan; tidak ada nilai ideal di sini."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari lingkar pinggang terbesar."
       }
     },
     "us-birth-weight-rank": {
@@ -1625,7 +1641,8 @@
             "Median",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} bayi yang lahir di AS dalam setahun, dihitung dari yang paling berat."
       }
     },
     "us-mother-age-rank": {
@@ -1650,7 +1667,8 @@
             "Median",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} bayi yang lahir di AS dalam setahun, dihitung dari bayi yang ibunya paling tua."
       }
     },
     "us-sleep-rank": {
@@ -1689,7 +1707,8 @@
             "Median kelompok umur Anda",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari yang tidur paling lama."
       }
     },
     "us-family-size": {
@@ -1725,7 +1744,8 @@
         ],
         "caveats": [
           "Menghitung anak kandung Anda yang tinggal di rumah Anda, berapa pun umurnya."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} kepala rumah tangga dan pasangan berusia {age}, dihitung dari yang anaknya paling banyak di rumah."
       }
     },
     "us-age-first-child": {
@@ -1754,7 +1774,8 @@
         ],
         "caveats": [
           "Akta kelahiran mencatat kelahiran pertama ibu; kelahiran pertama ayah tidak dicatat dengan cara yang sama."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} ibu di AS yang melahirkan anak pertama dalam setahun, dihitung dari yang paling tua."
       }
     },
     "us-living-with-parents": {
@@ -1832,7 +1853,8 @@
             "Setingkat dengan Anda",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang Amerika berusia {age}, dihitung dari yang berpendidikan paling tinggi."
       }
     },
     "us-student-debt": {
@@ -1873,7 +1895,8 @@
             "Median sisa utang",
             null
           ]
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga berusia {age} yang punya utang pendidikan, dihitung dari yang utangnya paling banyak."
       }
     },
     "us-pay-gap-job": {
@@ -2420,7 +2443,8 @@
       "text": {
         "headline": "Lebih tua dari {younger}",
         "odds": "Ambil satu orang yang tinggal {place} secara acak: ada peluang {chanceBelow} dia lebih muda daripada Anda ({oddsBelow}).",
-        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
+        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang yang tinggal {place}, dihitung dari yang paling tua."
       }
     },
     "world-time-left": {
@@ -2496,7 +2520,8 @@
         "sentence": "Pendapatan rumah tangga Anda setara sekitar {perDay} per orang per hari dengan harga AS tahun 2021, lebih tinggi daripada biaya hidup {pct}% penduduk dunia.",
         "caveats": [
           "Angka tiap negara berasal dari survei rumah tangga terbarunya; sebagian mengukur pengeluaran, yang biasanya lebih rendah daripada pendapatan."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang di dunia, dihitung dari yang paling kaya."
       }
     },
     "world-100-people": {
@@ -2881,7 +2906,8 @@
       "text": {
         "headline": "Lebih kaya dari {pct}%",
         "odds": "Ambil satu bayi yang lahir pada {year} secara acak: ada peluang {chanceBelow} bayi itu lahir di negara yang lebih miskin daripada {name} ({oddsBelow}).",
-        "sentence": "Dari {allBirths} bayi yang lahir pada {year}, sekitar {pct}% lahir di negara yang lebih miskin daripada {name}, menurut pendapatan per orang."
+        "sentence": "Dari {allBirths} bayi yang lahir pada {year}, sekitar {pct}% lahir di negara yang lebih miskin daripada {name}, menurut pendapatan per orang.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} bayi yang lahir pada {year}, dihitung dari bayi yang lahir di negara terkaya."
       }
     },
     "world-dream-partner": {
@@ -3263,7 +3289,8 @@
         ],
         "caveats": [
           "Pendapatan kotor rumah tangga: seluruh penghasilan semua anggota rumah tangga, sebelum pajak."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga {group}, dihitung dari yang berpenghasilan tertinggi."
       }
     },
     "my-birthday-rank": {
@@ -3372,7 +3399,8 @@
       "text": {
         "headline": "Lebih tua dari {younger}",
         "odds": "Ambil satu orang secara acak dari {who} yang tinggal {place}: ada peluang {chanceBelow} dia lebih muda daripada Anda ({oddsBelow}).",
-        "sentence": "Anda lebih tua daripada {younger} {who} yang tinggal {place}, dan lebih muda daripada {older}."
+        "sentence": "Anda lebih tua daripada {younger} {who} yang tinggal {place}, dan lebih muda daripada {older}.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {who} yang tinggal {place}, dihitung dari yang paling tua."
       }
     },
     "my-b40": {
@@ -3416,7 +3444,8 @@
         ],
         "caveats": [
           "Batasnya di persentil ke-40 dan ke-80 pendapatan rumah tangga di Malaysia; batas resmi diterbitkan bersama setiap survei."
-        ]
+        ],
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} rumah tangga di Malaysia, dihitung dari yang berpenghasilan tertinggi."
       }
     },
     "my-pay-median": {
@@ -3785,7 +3814,8 @@
       "text": {
         "headline": "Lebih tua dari {younger}",
         "odds": "Ambil satu orang yang tinggal {place} secara acak: ada peluang {chanceBelow} dia lebih muda daripada Anda ({oddsBelow}).",
-        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}."
+        "sentence": "Anda lebih tua daripada {younger} penduduk yang tinggal {place}, dan lebih muda daripada {older}.",
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} orang yang tinggal {place}, dihitung dari yang paling tua."
       }
     },
     "id-family-size": {

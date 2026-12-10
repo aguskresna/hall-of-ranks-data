@@ -15,7 +15,7 @@ import zipfile
 
 import pandas as pd
 
-from ..common import SCF_BANDS, PipelineError, band_of, by_groups, round_to, weighted_quantiles, weighted_share
+from ..common import SCF_BANDS, PipelineError, band_of, by_groups, counts_by_groups, round_to, weighted_quantiles, weighted_share
 
 SOURCE = "fed_scf"
 FILES = "https://www.federalreserve.gov/econres/files/"
@@ -85,6 +85,10 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> None:
     def groups(rows, col):
         return _drop_none(by_groups(rows, dims, lambda r: quantiles(r, col), ctx.min_records))
 
+    def counts(rows):
+        # Families each group stands for (the stacked weights sum to the population once).
+        return _drop_none(by_groups(rows, dims, lambda r: round_to(float(r["w"].sum()), -3) if families(r) else None, ctx.min_records))
+
     def holding(mask):
         rows = d.assign(_has=mask)
         return _drop_none(by_groups(rows, dims, lambda r: round_to(weighted_share(r["_has"], r["w"]), 4) if families(r) else None, ctx.min_records))
@@ -93,13 +97,13 @@ def build_from(ctx, df: pd.DataFrame, year: int) -> None:
     for key, (label, cols) in TYPES.items():
         amount = sum(d[c] for c in cols)
         holders = d.assign(_amt=amount)[amount > 0]
-        types[key] = {"label": label, "holding": holding(amount > 0), "groups": groups(holders, "_amt")}
+        types[key] = {"label": label, "holding": holding(amount > 0), "groups": groups(holders, "_amt"), "counts": counts(holders)}
     data = {
         "bands": SCF_BANDS,
-        "networth": {"groups": groups(d, "NETWORTH")},
-        "retirement": {"groups": groups(d, "RETQLIQ")},
+        "networth": {"groups": groups(d, "NETWORTH"), "counts": counts(d)},
+        "retirement": {"groups": groups(d, "RETQLIQ"), "counts": counts(d)},
         "debt": {
-            "total": {"holding": holding(d["DEBT"] > 0), "groups": groups(d[d["DEBT"] > 0], "DEBT")},
+            "total": {"holding": holding(d["DEBT"] > 0), "groups": groups(d[d["DEBT"] > 0], "DEBT"), "counts": counts(d[d["DEBT"] > 0])},
             "types": types,
         },
     }

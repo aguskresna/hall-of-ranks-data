@@ -1018,6 +1018,7 @@
       }
     ],
     "params": {
+      "counts": ["count"],
       "dataset": "us.acs.couples",
       "path": [
         "gap"
@@ -1066,6 +1067,7 @@
     "text": {
       "headline": "{value}-year gap",
       "odds": "Pick a random couple living together: there's a {chanceAbove} chance their age gap is this big or bigger ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} couples living together, counting from the biggest age gap.",
       "sentence": "{pctAbove} of couples living together have an age gap this big or bigger.",
       "stats": [
         [
@@ -1355,6 +1357,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.hh_income",
       "mode": "ratio",
       "value": "income",
@@ -1400,6 +1403,7 @@
     "text": {
       "headline": "{tier}",
       "sentence": "For a household of {n.size}, middle income runs from {cut1} to {cut2} a year. You're at {ratio} times the national median.",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households {state}, counting from the highest income.",
       "stats": [
         [
           "Your rank {group}",
@@ -1442,6 +1446,7 @@
       }
     ],
     "params": {
+      "counts": ["networth", "counts"],
       "dataset": "us.fed.scf",
       "path": [
         "networth",
@@ -1468,6 +1473,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth more than your household ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the wealthiest.",
       "sentence": "Your household is worth more than {pct} of {group}.",
       "stats": [
         [
@@ -1502,6 +1508,7 @@
       }
     ],
     "params": {
+      "counts": ["networth", "counts"],
       "dataset": "us.fed.scf",
       "path": [
         "networth",
@@ -1538,6 +1545,7 @@
     "text": {
       "headline": "{pctAbove}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth $1 million or more ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the wealthiest.",
       "sentence": "{pctAbove} of {group} are worth $1 million or more."
     }
   },
@@ -1572,6 +1580,7 @@
       }
     ],
     "params": {
+      "counts": ["retirement", "counts"],
       "dataset": "us.fed.scf",
       "path": [
         "retirement",
@@ -1598,6 +1607,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they have more saved for retirement than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the most saved.",
       "sentence": "You have more saved for retirement than {pct} of {group}.",
       "stats": [
         [
@@ -1677,6 +1687,7 @@
       }
     ],
     "params": {
+      "counts": ["debt", "total", "counts"],
       "dataset": "us.fed.scf",
       "parts": [
         {
@@ -1718,6 +1729,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random household aged {age} that owes anything: there's a {chanceAbove} chance it owes more than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households aged {age} that owe anything, counting from the one that owes the most.",
       "sentence": "Your total debt of {total} is more than {pct} of households aged {age} that owe anything.",
       "stats": [
         [
@@ -1782,6 +1794,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.bls.oews",
       "path": [
         "groups"
@@ -1819,6 +1832,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're paid more than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the best paid.",
       "sentence": "You're paid more than about {pct} of {group}.",
       "stats": [
         [
@@ -1870,6 +1884,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.rent_burden",
       "path": [
         "groups"
@@ -1911,6 +1926,7 @@
     "text": {
       "headline": "{value}% of income",
       "odds": "Pick a random renter {group}: there's a {chanceAbove} chance they spend a bigger share of their income on rent ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} renters {group}, counting from the biggest share of income on rent.",
       "sentence": "{pctAbove} of renters {group} spend a bigger share of their income on rent than you.",
       "stats": [
         [
@@ -1963,6 +1979,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.ahs.size",
       "mode": "brackets",
       "path": [
@@ -1998,6 +2015,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their home is bigger than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the biggest home.",
       "sentence": "Your home is bigger than about {pct} of {group}.",
       "stats": [
         [
@@ -2130,6 +2148,7 @@
       }
     ],
     "params": {
+      "counts": ["measures", "weight_kg", "counts"],
       "dataset": "us.nhanes.body",
       "path": [
         "measures",
@@ -2171,6 +2190,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they weigh more than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the heaviest.",
       "sentence": "{pct} of {group} have a lower weight than you.",
       "caveats": [
         "A comparison only; there is no ideal value here."
@@ -2216,6 +2236,7 @@
       }
     ],
     "params": {
+      "counts": ["measures", "waist_cm", "counts"],
       "dataset": "us.nhanes.body",
       "path": [
         "measures",
@@ -2257,6 +2278,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their waist is bigger than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the biggest waist.",
       "sentence": "{pct} of {group} have a lower waist measurement than you.",
       "caveats": [
         "A comparison only; there is no ideal value here."
@@ -2286,6 +2308,7 @@
       }
     ],
     "params": {
+      "counts": ["counts", "birth_weight_g"],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2301,6 +2324,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random baby born in the US: there's a {chanceBelow} chance they weighed less than you did ({oddsBelow}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} babies born in the US in a year, counting from the heaviest.",
       "sentence": "{pct} of babies born in the US weighed less.",
       "stats": [
         [
@@ -2334,6 +2358,7 @@
       }
     ],
     "params": {
+      "counts": ["counts", "mother_age"],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2349,6 +2374,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random US baby: there's a {chanceBelow} chance their mother was younger ({oddsBelow}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} babies born in the US in a year, counting from the one with the oldest mother.",
       "sentence": "{pct} of US babies were born to younger mothers.",
       "stats": [
         [
@@ -2391,6 +2417,7 @@
       }
     ],
     "params": {
+      "counts": ["sleep", "counts"],
       "dataset": "us.bls.atus",
       "path": [
         "sleep",
@@ -2419,6 +2446,7 @@
     "text": {
       "headline": "More than {pct}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they sleep more than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the longest sleeper.",
       "sentence": "You sleep more than {pct} of {group}.",
       "stats": [
         [
@@ -2459,6 +2487,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.children",
       "path": [
         "groups"
@@ -2479,6 +2508,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random householder or partner aged {age}: there's a {chanceAbove} chance they have more children at home than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} householders and partners aged {age}, counting from the most children at home.",
       "sentence": "You have more children at home than about {pct} of householders and their partners aged {age}, counting half of those with the same number.",
       "stats": [
         [
@@ -2514,6 +2544,7 @@
       }
     ],
     "params": {
+      "counts": ["counts", "first_birth_age"],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2529,6 +2560,7 @@
     "text": {
       "headline": "Older than {pct}",
       "odds": "Pick a random US mother having her first child: there's a {chanceAbove} chance she's older than you were ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} US mothers having their first child in a year, counting from the oldest.",
       "sentence": "You were older than {pct} of US mothers having their first child.",
       "stats": [
         [
@@ -2669,6 +2701,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.education",
       "path": [
         "groups"
@@ -2689,6 +2722,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random American aged {age}: there's a {chanceAbove} chance they have more education than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} Americans aged {age}, counting from the most educated.",
       "sentence": "You have more education than about {pct} of Americans aged {age}, counting half of those at your level.",
       "stats": [
         [
@@ -2729,6 +2763,7 @@
       }
     ],
     "params": {
+      "counts": ["debt", "types", "education", "counts"],
       "dataset": "us.fed.scf",
       "parts": [
         {
@@ -2762,6 +2797,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random household aged {age} with student debt: there's a {chanceAbove} chance it owes more than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households aged {age} with student debt, counting from the one that owes the most.",
       "sentence": "You owe more than {pct} of households aged {age} that have student debt.",
       "stats": [
         [

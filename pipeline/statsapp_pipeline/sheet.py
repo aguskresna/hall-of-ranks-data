@@ -92,6 +92,7 @@ EXAMPLES = {
     "odds": "1 in 5", "match": "408,000", "everyone": "25 million", "score": "2", "scoreMax": "5",
     "incomeUsed": "$100,000", "heightText": "6'0\" (183 cm)", "standard": "Not married",
     "background": "Asian ", "eduWords": "at least a bachelor's degree",
+    "rankFrom": "6,100,000", "rankTo": "6,300,000", "rankOf": "20,400,000",
 }
 # Amounts, in each mode's currency.
 MONEY = {

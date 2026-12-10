@@ -82,7 +82,10 @@ def build_from(ctx, df: pd.DataFrame) -> None:
     adults = d[d["age"] >= 18].copy()
     adults["band"] = band_of(adults["age"], AGE_BANDS)
     sleep = by_groups(adults, {"band": AGE_BANDS}, lambda r: weighted_quantiles(r["sleep"], r["w"], digits=2), ctx.min_records)
-    data = {"sleep": {"groups": sleep}, "averages": {k: avg(k) for k in ("sleep", "work", "screens", "travel")}}
+    # The final weights sum to person-days over the year: divided by its days, people in each group.
+    days = 366 if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else 365
+    counts = by_groups(adults, {"band": AGE_BANDS}, lambda r: round_to(float(r["w"].sum()) / days, -3), ctx.min_records)
+    data = {"sleep": {"groups": sleep, "counts": counts}, "averages": {k: avg(k) for k in ("sleep", "work", "screens", "travel")}}
     ctx.write("us.bls.atus", data, year=year,
               note="Hours on one diary day. Averages are for everyone 15 and over (work counts paid work only; screens are TV, "
                    "games and leisure computer use); sleep percentiles are for adults by age band.")

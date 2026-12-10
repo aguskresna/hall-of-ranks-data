@@ -138,6 +138,17 @@ def by_groups(df, dims: dict[str, list], fn: Callable, min_records: int = MIN_RE
     return out
 
 
+def weighted_count(rows, col: str = "w") -> int | None:
+    """How many people (or households) rows stand for: the sum of their weights, to the nearest
+    thousand. The app turns a percentile into a rank out of this many ("#6.1M to #6.3M of 20M")."""
+    return round_to(float(rows[col].sum()), -3)
+
+
+def counts_by_groups(df, dims: dict[str, list], min_records: int = MIN_RECORDS, col: str = "w") -> dict[str, Any]:
+    """weighted_count for the same groups as by_groups(df, dims, ...): a "counts" beside "groups"."""
+    return by_groups(df, dims, lambda r: weighted_count(r, col), min_records)
+
+
 def clean(obj):
     """JSON-safe copy: numpy scalars to Python, NaN and infinity to None."""
     if isinstance(obj, dict):

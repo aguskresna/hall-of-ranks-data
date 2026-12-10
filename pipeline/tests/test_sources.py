@@ -208,6 +208,8 @@ def test_opendosm_tables(make_ctx, read):
                                       for p in range(1, 101) for v in ("minimum", "maximum", "mean")])
     write_csv(m, "hies_malaysia_percentile.csv", pct({}))
     write_csv(m, "hies_state_percentile.csv", pd.concat([pct({"state": "Selangor"}), pct({"state": "Johor"})]))
+    write_csv(m, "hh_profile_state.csv", pd.DataFrame([{"date": "2024-01-01", "state": st, "households": n, "living_quarters": n}
+                                                       for st, n in (("Selangor", 2073199), ("Johor", 1130600))]))
     wages = lambda dim, vals: pd.DataFrame([{"date": "2024-01-01", dim: v, "sex": s, "variable": var, "salary": 3000 + i * 100}
                                             for i, v in enumerate(vals) for s in ("both", "male", "female") for var in ("median", "mean")])
     write_csv(m, "wages_state.csv", wages("state", ["Malaysia", "Selangor"]))
@@ -223,6 +225,8 @@ def test_opendosm_tables(make_ctx, read):
     h = read(make_ctx.data, "my.hies.percentile")["data"]
     assert h["groups"]["Malaysia"][0] == 100 and h["groups"]["Malaysia"][100] == 10099 and h["years"]["Selangor"] == 2024
     assert h["p"] == list(range(101))
+    # Households per state for the rank line; Malaysia is their sum when the table has no total.
+    assert h["households"] == {"Selangor": 2073199, "Johor": 1130600, "Malaysia": 3203799} and h["householdsYear"] == 2024
     w = read(make_ctx.data, "my.wages")["data"]
     assert w["byAge"]["60+|both"]["median"] == 3200 and w["educationLevels"] == ["SPM", "Degree"]
     pop = read(make_ctx.data, "my.population")["data"]

@@ -44,6 +44,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.income_q",
       "path": [
         "groups"
@@ -87,6 +88,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the highest earner.",
       "sentence": "You earn more than {pct} of {group}.",
       "stats": [
         [
@@ -134,6 +136,7 @@
       }
     ],
     "params": {
+      "counts": ["measures", "height_cm", "counts"],
       "dataset": "us.nhanes.body",
       "path": [
         "measures",
@@ -171,6 +174,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're taller than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the tallest.",
       "sentence": "You're taller than {pct} of {group}.",
       "stats": [
         [
@@ -209,6 +213,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.commute_q",
       "path": [
         "groups"
@@ -235,6 +240,7 @@
     "text": {
       "headline": "Longer than {pct}",
       "odds": "Pick a random commute {group}: there's a {chanceAbove} chance it's longer than yours ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} commutes {group}, counting from the longest.",
       "sentence": "Your commute is longer than {pct} of commutes {group}.",
       "stats": [
         [
@@ -284,6 +290,7 @@
       }
     ],
     "params": {
+      "counts": ["counts"],
       "dataset": "us.acs.work_hours_q",
       "path": [
         "groups"
@@ -321,6 +328,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random working {group}: there's a {chanceAbove} chance they work more hours than you ({oddsAbove}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} working {group}, counting from the longest hours.",
       "sentence": "You work more hours than {pct} of working {group}.",
       "stats": [
         [
@@ -463,6 +471,7 @@
     "text": {
       "headline": "Older than {younger}",
       "odds": "Pick a random person living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
+      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} people living {place}, counting from the oldest.",
       "sentence": "You're older than {younger} of the people living {place}, and younger than {older}."
     }
   }
