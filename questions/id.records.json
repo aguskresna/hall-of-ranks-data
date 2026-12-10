@@ -24,6 +24,7 @@
         "type": "select",
         "label": "Province",
         "options": "@id_provinces_any",
+        "flags": "id",
         "default": "Indonesia"
       },
       {

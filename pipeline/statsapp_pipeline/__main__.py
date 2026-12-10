@@ -140,7 +140,20 @@ def cmd_questions(_args) -> int:
         left = i18n.missing(catalog, overlays.get(lang, {}))
         untranslated = [k for k in left.get("questions", {})]
         print(f"{lang}: {len(untranslated)} questions with untranslated text" + (f" ({', '.join(untranslated[:5])}...)" if untranslated else ""))
+    from . import data_i18n
+
+    left = data_i18n.missing(data_i18n.collect(), data_i18n.load_terms())
+    for lang, n in left.items():
+        print(f"{lang}: {n} names from the data untranslated (questions/i18n/data_terms.csv)")
     return 1 if problems else 0
+
+
+def cmd_data_terms(_args) -> int:
+    from . import data_i18n
+
+    rows, left = data_i18n.write_terms(data_i18n.collect())
+    print(f"{rows} names -> {data_i18n.TERMS_FILE}; untranslated: " + ", ".join(f"{k} {v}" for k, v in left.items()))
+    return 0
 
 
 def cmd_i18n(args) -> int:
@@ -245,6 +258,7 @@ def main(argv=None) -> int:
     sh = sub.add_parser("sheet", help="write the catalog's translation sheet, questions/i18n/translations.csv")
     sh.add_argument("--out", help="write it somewhere else")
     sh.set_defaults(fn=cmd_sheet)
+    sub.add_parser("data-terms", help="rewrite questions/i18n/data_terms.csv, the names from the data to translate").set_defaults(fn=cmd_data_terms)
     si = sub.add_parser("sheet-import", help="check a returned translation sheet; --write updates questions/i18n/")
     si.add_argument("csv")
     si.add_argument("--write", action="store_true")

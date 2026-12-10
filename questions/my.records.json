@@ -40,6 +40,7 @@
         "type": "select",
         "label": "State",
         "options": "@my_states_any",
+        "flags": "my",
         "default": "Malaysia"
       },
       {
@@ -184,6 +185,7 @@
         "type": "select",
         "label": "State",
         "options": "@my_states_any",
+        "flags": "my",
         "default": "Malaysia",
         "showIf": {
           "by": "state"

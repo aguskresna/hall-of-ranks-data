@@ -11,3 +11,11 @@
 
 The steps for a review, and the prompt to send with this sheet and the app's own sheet, are in
 `app/docs/TRANSLATIONS.md` ("Native-speaker review") in the app repository.
+
+## Names from the data
+
+Names that come from the publishers' files (occupations and their tasks, countries, religions,
+languages, fields of study, causes of death, ...) are translated once each in `data_terms.csv`
+(`en`, `ms`, `id`, `datasets`). `python -m statsapp_pipeline data-terms` rewrites it from the built
+data and keeps every translation already there; `questions` reports how many are missing. Where
+each dataset keeps its names is `TEXT_PATHS` in `pipeline/statsapp_pipeline/data_i18n.py`.

@@ -40,13 +40,27 @@
       "male": "Laki-laki"
     },
     "us_states_any": {
-      "*": "Seluruh AS"
+      "*": "Seluruh AS",
+      "DC": "Distrik Columbia",
+      "NC": "Carolina Utara",
+      "ND": "Dakota Utara",
+      "SC": "Carolina Selatan",
+      "SD": "Dakota Selatan",
+      "WV": "Virginia Barat"
     },
     "my_states_any": {
       "Malaysia": "Seluruh Malaysia"
     },
     "id_provinces_any": {
       "Indonesia": "Seluruh Indonesia"
+    },
+    "us_states": {
+      "DC": "Distrik Columbia",
+      "NC": "Carolina Utara",
+      "ND": "Dakota Utara",
+      "SC": "Carolina Selatan",
+      "SD": "Dakota Selatan",
+      "WV": "Virginia Barat"
     }
   },
   "messages": {

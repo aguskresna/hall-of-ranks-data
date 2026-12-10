@@ -55,18 +55,27 @@ def iso_codes(page: str) -> dict[str, str]:
 
 
 def split_top(text: str) -> list[str]:
-    """Splits on commas that aren't inside brackets."""
+    """Splits on commas that aren't inside brackets, and where the Factbook left the comma out:
+    after a figure ("58.6%", or "98% (Sunni 95%, Shia 3%)") when a new name follows."""
     parts, depth, cur = [], 0, ""
-    for ch in text:
+    for i, ch in enumerate(text):
         depth += ch == "("
         depth -= ch == ")"
         if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        elif ch == " " and depth == 0 and i + 1 < len(text) and text[i + 1].isalpha() and _ends_with_figure(cur):
             parts.append(cur)
             cur = ""
         else:
             cur += ch
     parts.append(cur)
     return [p.strip() for p in parts if p.strip()]
+
+
+def _ends_with_figure(text: str) -> bool:
+    t = text.rstrip()
+    return bool(re.search(r"\d%$", t) or re.search(r"\d%\s*\([^()]*\)$", t))
 
 
 ITEM = re.compile(r"^(?P<label>.*?\S)\s+(?P<lt><\s*)?(?P<pct>\d*\.?\d+)\s*%?(?:\s*\(.*\))?$")

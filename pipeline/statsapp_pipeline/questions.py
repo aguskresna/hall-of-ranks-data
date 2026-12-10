@@ -137,10 +137,10 @@ def validate(catalog: dict, contract: dict) -> list[str]:
             if field.get("type") in ("choice", "select", "multi") and not opts and not src:
                 bad(f"input {key} has no options")
             flags = field.get("flags")
-            if flags is not None and flags not in ("iso3", "us") and not (
+            if flags is not None and flags not in ("iso3", "us", "my", "id") and not (
                 isinstance(flags, dict) and all(isinstance(v, str) and len(v) == 3 for v in flags.values())
             ):
-                bad(f"input {key} flags must be \"iso3\", \"us\" or a map of values to ISO3 codes")
+                bad(f"input {key} flags must be \"iso3\", \"us\", \"my\", \"id\" or a map of values to ISO3 codes")
             if flags is not None and field.get("type") not in ("select", "multi"):
                 bad(f"input {key} has flags but isn't a select or multi")
             wsrc = field.get("weightsFrom")

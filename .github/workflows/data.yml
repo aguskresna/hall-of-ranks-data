@@ -58,12 +58,20 @@ jobs:
       - name: Publish the site
         run: python -m statsapp_pipeline publish --out ../site
 
+      # New names in the publishers' files (a new occupation, a renamed country) go into the
+      # translation sheet; until they're translated the app shows them in English.
+      - name: List new names from the data to translate
+        run: |
+          out=$(python -m statsapp_pipeline data-terms)
+          echo "$out"
+          if ! echo "$out" | grep -q "ms 0, id 0"; then echo "::warning::$out"; fi
+
       - name: Save built data and fingerprints
         working-directory: .
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data state
+          git add data state questions/i18n/data_terms.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update data $(date -u +%Y-%m-%d)"
             git push

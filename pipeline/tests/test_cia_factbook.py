@@ -71,3 +71,13 @@ def test_too_few_countries_is_refused(make_ctx):
 def test_codes_page_layout_change_is_refused():
     with pytest.raises(PipelineError, match="layout"):
         cia_factbook.iso_codes("<table></table>")
+
+
+def test_a_missing_comma_after_a_figure_still_splits_the_groups():
+    from statsapp_pipeline.sources.cia_factbook import parse
+
+    groups, year = parse("Evangelical Lutheran Church of Iceland (official) 58.6% Roman Catholic 3.9%, other 20% (2019 est.)")
+    assert groups == [["Evangelical Lutheran Church of Iceland (official)", 58.6], ["Roman Catholic", 3.9], ["other", 20.0]]
+    assert year == "2019 est."
+    groups, _ = parse("Muslim 98% (Sunni 95%, Shia 3%) other 2% (2014 est.)")
+    assert groups == [["Muslim", 98.0], ["other", 2.0]]

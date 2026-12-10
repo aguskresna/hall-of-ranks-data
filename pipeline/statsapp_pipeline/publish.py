@@ -23,7 +23,7 @@ import json
 import shutil
 from pathlib import Path
 
-from . import i18n
+from . import data_i18n, i18n
 from . import questions as qmod
 from .common import DATA_DIR, QUESTIONS_DIR, PipelineError, load_contract, load_json, load_sources, write_json_atomic
 
@@ -95,7 +95,11 @@ def publish(out: Path, *, data_dir: Path = DATA_DIR, qdir: Path = QUESTIONS_DIR,
     index["catalog"] = _put(out, "catalog", _json_bytes(shown))
     # One overlay per language, so a phone downloads only the language it shows.
     index["catalogI18n"] = {
-        lang: _put(out, f"catalog.{lang}", _json_bytes(i18n.published(overlay, shown)))
+        lang: _put(out, f"catalog.{lang}", _json_bytes({
+            **i18n.published(overlay, shown),
+            # Names from the source data (jobs, countries, religions, ...): see data_i18n.py.
+            "data": data_i18n.published(lang, set(needed), data_dir),
+        }))
         for lang, overlay in sorted(i18n.load_overlays(qdir).items())
     }
     index["sources"] = _put(out, "sources", _json_bytes(sources))
