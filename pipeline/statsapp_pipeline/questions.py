@@ -136,6 +136,13 @@ def validate(catalog: dict, contract: dict) -> list[str]:
                 bad(f"input {key} takes options from {src.get('dataset')}, which isn't in datasets")
             if field.get("type") in ("choice", "select", "multi") and not opts and not src:
                 bad(f"input {key} has no options")
+            flags = field.get("flags")
+            if flags is not None and flags != "iso3" and not (
+                isinstance(flags, dict) and all(isinstance(v, str) and len(v) == 3 for v in flags.values())
+            ):
+                bad(f"input {key} flags must be \"iso3\" or a map of values to ISO3 codes")
+            if flags is not None and field.get("type") not in ("select", "multi"):
+                bad(f"input {key} has flags but isn't a select or multi")
             wsrc = field.get("weightsFrom")
             if field.get("type") == "weights" and (not wsrc or wsrc.get("dataset") not in q.get("datasets", [])):
                 bad(f"weights input {key} needs weightsFrom with a dataset the question reads")

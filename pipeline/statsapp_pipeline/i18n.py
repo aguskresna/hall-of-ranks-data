@@ -52,12 +52,12 @@ STRUCTURAL = {
     "unit", "product", "fallbackOrder", "all", "labels", "online", "from", "to", "year", "years",
     "group", "state", "sexKeys", "spreadFormat", "valueFormat", "round", "clamp", "at", "upTo",
     "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts", "part", "climb", "labelCase",
-    "countScale",
+    "countScale", "flags",
 }
 # Strings under these keys are text even when they look like a code ("US").
 TEXT_KEYS = {"place", "people", "prefix"}
 # Nothing under these keys is text: they build data paths and lookup keys.
-STRUCTURAL_TREES = {"path", "table", "fallback", "labelsPath", "keys", "sexKeys", "positions", "counts"}
+STRUCTURAL_TREES = {"path", "table", "fallback", "labelsPath", "keys", "sexKeys", "positions", "counts", "flags"}
 # Strings directly under these keys are text whatever their own key (phrase maps by input value,
 # messages by input, templates by state, and the text of a result variant such as whenBelow).
 TEXT_PARENTS = {"phrase", "map", "requirePositive", "when", "whenZero", "whenBelow", "whenAbove"}

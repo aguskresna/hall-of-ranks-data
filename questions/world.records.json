@@ -23,6 +23,7 @@
             "WLD"
           ]
         },
+        "flags": "iso3",
         "default": [
           "IDN",
           "MYS",
@@ -124,6 +125,7 @@
             "WLD"
           ]
         },
+        "flags": "iso3",
         "default": "USA"
       },
       {
@@ -148,6 +150,7 @@
             "WLD"
           ]
         },
+        "flags": "iso3",
         "default": [
           "IDN",
           "MYS",
@@ -247,6 +250,7 @@
             "countries"
           ]
         },
+        "flags": "iso3",
         "default": "USA"
       }
     ],
@@ -338,6 +342,7 @@
             "countries"
           ]
         },
+        "flags": "iso3",
         "default": "USA"
       }
     ],

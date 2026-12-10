@@ -37,7 +37,8 @@
               "The whole world"
             ]
           ]
-        }
+        },
+        "flags": "iso3"
       }
     ],
     "params": {
@@ -105,7 +106,8 @@
           "exclude": [
             "WLD"
           ]
-        }
+        },
+        "flags": "iso3"
       }
     ],
     "params": {
