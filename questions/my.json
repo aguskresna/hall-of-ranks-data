@@ -261,7 +261,7 @@
     "text": {
       "headline": "Older than {younger}",
       "odds": "Pick a random one of {who} living {place}: there's a {chanceBelow} chance they're younger than you ({oddsBelow}).",
-      "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {who} living {place}, counting from the oldest.",
+      "rank": "Your rank among {who} living {place}: somewhere between #{rankFrom} and #{rankTo} of {rankOf}, counting from the oldest.",
       "sentence": "You're older than {younger} of {who} living {place}, and younger than {older}."
     }
   }

@@ -3400,7 +3400,7 @@
         "headline": "Lebih tua daripada {younger}",
         "odds": "Pilih seorang daripada {who} yang tinggal {place} secara rawak: ada {chanceBelow} peluang dia lebih muda daripada anda ({oddsBelow}).",
         "sentence": "Anda lebih tua daripada {younger} {who} yang tinggal {place}, dan lebih muda daripada {older}.",
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {who} yang tinggal {place}, dikira dari yang paling tua."
+        "rank": "Kedudukan anda dalam kalangan {who} yang tinggal {place}: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf}, dikira dari yang paling tua."
       }
     },
     "my-b40": {
