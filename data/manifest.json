@@ -130,7 +130,7 @@
       "year": 2024
     },
     "us.acs.income_q": {
-      "built": "2026-12-10T08:33:34+00:00",
+      "built": "2026-12-10T09:41:42+00:00",
       "file": "us/acs_income_quantiles.json",
       "sources": [
         "census_acs_pums"

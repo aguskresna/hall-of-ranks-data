@@ -93,6 +93,7 @@ EXAMPLES = {
     "incomeUsed": "$100,000", "heightText": "6'0\" (183 cm)", "standard": "Not married",
     "background": "Asian ", "eduWords": "at least a bachelor's degree",
     "rankFrom": "6,100,000", "rankTo": "6,300,000", "rankOf": "20,400,000",
+    "climbTop": "25%", "climbValue": "$66,000", "climbGap": "$6,000", "climbPlaces": "1,200,000",
 }
 # Amounts, in each mode's currency.
 MONEY = {

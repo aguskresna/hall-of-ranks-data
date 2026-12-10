@@ -28,6 +28,8 @@
       }
     ],
     "params": {
+      "across": [{"part": "state", "sort": "value", "title": "The same income in each state"}],
+      "climb": true,
       "counts": ["households"],
       "dataset": "my.hies.percentile",
       "path": [
@@ -59,6 +61,7 @@
       "headline": "{rank}",
       "odds": "Pick a random household {group}: there's a {chanceAbove} chance it earns more than yours ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} households {group}, counting from the highest income.",
+      "climb": "To reach the top {climbTop} your household would need {climbValue} a month: {climbGap} more, passing about {climbPlaces} households.",
       "sentence": "Your household earns more than {pct} of households {group}.",
       "stats": [
         [

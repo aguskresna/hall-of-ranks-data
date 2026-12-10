@@ -139,6 +139,14 @@
               "_": "di {label}"
             }
           }
+        ],
+        "across": [
+          {
+            "title": "Pendapatan yang sama di setiap negeri"
+          },
+          {
+            "title": "Pendapatan yang sama pada setiap peringkat umur"
+          }
         ]
       },
       "text": {
@@ -153,7 +161,8 @@
         "caveats": [
           "Mengira orang dewasa yang mempunyai apa-apa pendapatan dalam 12 bulan lalu, sebelum cukai."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang berpendapatan tertinggi."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang berpendapatan tertinggi.",
+        "climb": "Untuk masuk {climbTop} teratas, anda perlukan {climbValue} setahun: {climbGap} lagi, memintas kira-kira {climbPlaces} orang."
       }
     },
     "us-height-rank": {
@@ -768,7 +777,8 @@
         },
         "labels": {
           "height": "Sekurang-kurangnya {heightText}",
-          "edu": "Sekurang-kurangnya {label.edu}"
+          "edu": "Sekurang-kurangnya {label.edu}",
+          "income": "Berpendapatan {incomeUsed} atau lebih"
         },
         "barsTitle": "Tanpa salah satu daripadanya",
         "stats": [
@@ -900,7 +910,8 @@
           "default": "orang berumur {lo}–{hi}"
         },
         "labels": {
-          "edu": "{label.edu} atau lebih tinggi"
+          "edu": "{label.edu} atau lebih tinggi",
+          "income": "Berpendapatan {incomeUsed} atau lebih"
         },
         "barsTitle": "Tanpa salah satu daripadanya",
         "stats": [
@@ -1201,7 +1212,12 @@
             }
           }
         ],
-        "missing": "Belum ada angka untuk kumpulan umur itu."
+        "missing": "Belum ada angka untuk kumpulan umur itu.",
+        "across": [
+          {
+            "title": "Nilai bersih yang sama pada setiap peringkat umur"
+          }
+        ]
       },
       "text": {
         "odds": "Pilih satu isi rumah daripada {group} secara rawak: ada {chanceAbove} peluang nilai isi rumah itu lebih tinggi daripada isi rumah anda ({oddsAbove}).",
@@ -1215,7 +1231,8 @@
         "caveats": [
           "Nilai bersih ialah semua yang dimiliki tolak semua hutang, bagi seluruh isi rumah."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang paling kaya."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang paling kaya.",
+        "climb": "Untuk masuk {climbTop} teratas, anda perlukan nilai bersih {climbValue}: {climbGap} lagi, memintas kira-kira {climbPlaces} isi rumah."
       }
     },
     "us-millionaire-odds": {
@@ -1273,7 +1290,12 @@
             }
           }
         ],
-        "missing": "Belum ada angka untuk kumpulan umur itu."
+        "missing": "Belum ada angka untuk kumpulan umur itu.",
+        "across": [
+          {
+            "title": "Simpanan yang sama pada setiap peringkat umur"
+          }
+        ]
       },
       "text": {
         "odds": "Pilih satu isi rumah daripada {group} secara rawak: ada {chanceAbove} peluang simpanan persaraannya lebih banyak daripada anda ({oddsAbove}).",
@@ -1287,7 +1309,8 @@
         "caveats": [
           "Mengira setiap isi rumah, termasuk yang tiada akaun persaraan."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari simpanan persaraan paling banyak."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari simpanan persaraan paling banyak.",
+        "climb": "Untuk masuk {climbTop} teratas, anda perlukan simpanan {climbValue}: {climbGap} lagi, memintas kira-kira {climbPlaces} isi rumah."
       }
     },
     "us-debt-check": {
@@ -1373,7 +1396,12 @@
           }
         ],
         "fallbackCaveat": "Tiada angka untuk kawasan itu, jadi ini menggunakan seluruh AS.",
-        "missing": "Belum ada angka gaji untuk pekerjaan itu."
+        "missing": "Belum ada angka gaji untuk pekerjaan itu.",
+        "across": [
+          {
+            "title": "Gaji yang sama di setiap negeri"
+          }
+        ]
       },
       "text": {
         "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang gajinya lebih tinggi daripada anda ({oddsAbove}).",
@@ -1388,7 +1416,8 @@
             "{p25} hingga {p75}"
           ]
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang bergaji paling tinggi."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang bergaji paling tinggi.",
+        "climb": "Untuk masuk {climbTop} teratas, anda perlukan {climbValue} setahun: {climbGap} lagi, memintas kira-kira {climbPlaces} orang dalam pekerjaan anda."
       }
     },
     "us-rent-burden": {
@@ -3276,6 +3305,11 @@
               "_": "di {label}"
             }
           }
+        ],
+        "across": [
+          {
+            "title": "Pendapatan yang sama di setiap negeri"
+          }
         ]
       },
       "text": {
@@ -3290,7 +3324,8 @@
         "caveats": [
           "Pendapatan kasar isi rumah: semua pendapatan setiap ahli isi rumah, sebelum cukai."
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} isi rumah {group}, dikira dari yang berpendapatan tertinggi."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} isi rumah {group}, dikira dari yang berpendapatan tertinggi.",
+        "climb": "Untuk masuk {climbTop} teratas, isi rumah anda perlukan {climbValue} sebulan: {climbGap} lagi, memintas kira-kira {climbPlaces} isi rumah."
       }
     },
     "my-birthday-rank": {
@@ -3964,6 +3999,202 @@
         "caveats": [
           "Pemberat anda diskalakan supaya jumlahnya 100%."
         ]
+      }
+    },
+    "us-your-equal": {
+      "title": "Setaraf anda",
+      "question": "Apakah peluang seseorang berpendapatan sekurang-kurangnya sebanyak anda dan berpendidikan sekurang-kurangnya setinggi anda?",
+      "inputs": {
+        "seeking": {
+          "label": "Mencari",
+          "options": {
+            "M": "Lelaki",
+            "F": "Wanita"
+          }
+        },
+        "ages": {
+          "label": "Julat umur"
+        },
+        "income": {
+          "label": "Pendapatan anda setahun"
+        },
+        "edu": {
+          "label": "Pendidikan anda",
+          "options": {
+            "0": "Tidak tamat sekolah menengah",
+            "1": "Sekolah menengah",
+            "2": "Sebahagian kolej",
+            "3": "Ijazah sarjana muda",
+            "4": "Ijazah lanjutan"
+          }
+        },
+        "single": {
+          "label": "Hanya orang yang belum berkahwin"
+        }
+      },
+      "params": {
+        "or": " atau ",
+        "without": "Tanpa “{standard}”",
+        "allOfThem": "Semuanya",
+        "barsTitle": "Apa yang paling mengehadkan",
+        "tiers": [
+          [
+            null,
+            "Mudah dicari"
+          ],
+          [
+            null,
+            "Ada jika dicari"
+          ],
+          [
+            null,
+            "Jarang"
+          ],
+          [
+            null,
+            "Sangat jarang"
+          ],
+          [
+            null,
+            "Bagai mencari jarum dalam jerami"
+          ]
+        ],
+        "noPeople": "Tiada sesiapa dalam tinjauan yang sepadan dengan julat umur itu.",
+        "tooFew": "Terlalu sedikit orang dalam tinjauan yang sepadan dengan semua itu untuk memberikan angka yang adil. Cuba julat umur yang lebih luas.",
+        "people": {
+          "map": {
+            "F": "wanita berumur {lo}–{hi}",
+            "M": "lelaki berumur {lo}–{hi}"
+          },
+          "default": "orang berumur {lo}–{hi}"
+        },
+        "labels": {
+          "single": "Belum berkahwin",
+          "income": "Berpendapatan {incomeUsed} atau lebih",
+          "edu": "Sekurang-kurangnya {label.edu}"
+        },
+        "stats": [
+          [
+            "Iaitu",
+            null
+          ],
+          [
+            "Orang yang setaraf anda",
+            "kira-kira {match}"
+          ],
+          [
+            "Kejarangan",
+            "{tier} ({score} daripada {scoreMax})"
+          ]
+        ],
+        "caveats": [
+          {
+            "text": "Sesetengah gabungan ini terlalu jarang dalam tinjauan untuk dikira secara terus, jadi pendapatan digabungkan dengan yang lain seolah-olah tidak berkaitan."
+          },
+          {
+            "text": "Pendapatan anda dibundarkan ke bawah kepada {incomeUsed}, langkah terdekat dalam angka yang diterbitkan."
+          },
+          "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu.",
+          "Belum berkahwin bermaksud tidak pernah berkahwin, bercerai, berpisah atau balu/duda; sesetengah mereka mempunyai pasangan."
+        ]
+      },
+      "text": {
+        "sentence": "Daripada {everyone} {people} di AS yang anda pertimbangkan, {share} berpendapatan sekurang-kurangnya {incomeUsed} setahun dan berpendidikan sekurang-kurangnya setinggi anda: kira-kira {oneIn}.",
+        "odds": "Pilih seorang daripada mereka secara rawak: ada {share} peluang dia setaraf anda dalam kedua-duanya, kira-kira {oneIn}."
+      }
+    },
+    "us-healthy-odds": {
+      "title": "Peluang gaya hidup sihat",
+      "question": "Berapa ramai orang seusia anda yang tidak merokok dan tidak obes?",
+      "inputs": {
+        "sex": {
+          "label": "Anda seorang",
+          "options": {
+            "M": "Lelaki",
+            "F": "Wanita"
+          }
+        },
+        "age": {
+          "label": "Umur anda"
+        },
+        "nonSmoker": {
+          "label": "Tidak merokok"
+        },
+        "notObese": {
+          "label": "Tidak obes"
+        },
+        "edu": {
+          "label": "Dengan sekurang-kurangnya pendidikan ini",
+          "options": {
+            "0": "Apa-apa pendidikan",
+            "1": "Sekolah menengah",
+            "2": "Sebahagian kolej",
+            "3": "Ijazah sarjana muda",
+            "4": "Ijazah lanjutan"
+          }
+        }
+      },
+      "params": {
+        "or": " atau ",
+        "without": "Tanpa “{standard}”",
+        "allOfThem": "Semuanya",
+        "barsTitle": "Tanpa salah satu daripadanya",
+        "tiers": [
+          [
+            null,
+            "Biasa"
+          ],
+          [
+            null,
+            "Kurang biasa"
+          ],
+          [
+            null,
+            "Jarang"
+          ],
+          [
+            null,
+            "Sangat jarang"
+          ],
+          [
+            null,
+            "Menyerlah dalam orang ramai"
+          ]
+        ],
+        "noPeople": "Tiada sesiapa dalam tinjauan yang sepadan dengan umur itu.",
+        "tooFew": "Terlalu sedikit orang dalam tinjauan yang sepadan dengan semua itu untuk memberikan angka yang adil.",
+        "people": {
+          "map": {
+            "F": "wanita berumur {lo}–{hi}",
+            "M": "lelaki berumur {lo}–{hi}"
+          },
+          "default": "orang berumur {lo}–{hi}"
+        },
+        "labels": {
+          "smoke": "Tidak merokok",
+          "body": "Tidak obes",
+          "edu": "Sekurang-kurangnya {label.edu}"
+        },
+        "stats": [
+          [
+            "Iaitu",
+            null
+          ],
+          [
+            "Orang yang begitu",
+            "kira-kira {match}"
+          ]
+        ],
+        "caveats": [
+          {
+            "text": "Obesiti dan merokok diambil daripada tinjauan lain dan digabungkan seolah-olah tidak berkaitan dengan pendidikan."
+          },
+          "Obes bermaksud indeks jisim badan 30 atau lebih, diukur oleh pemeriksa tinjauan. Merokok bermaksud merokok sekarang, setiap hari atau kadang-kadang."
+        ]
+      },
+      "text": {
+        "sentence": "{share} daripada {everyone} {people} di AS memenuhi semua yang anda pilih: kira-kira {oneIn}.",
+        "odds": "Pilih seorang yang sama jantina dan umur dengan anda secara rawak: ada {share} peluang dia memenuhi semua yang anda pilih, kira-kira {oneIn}."
       }
     }
   }

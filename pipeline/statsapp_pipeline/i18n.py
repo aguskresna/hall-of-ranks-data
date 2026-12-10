@@ -51,7 +51,7 @@ STRUCTURAL = {
     "with", "if", "world", "first", "last", "mean", "index", "share", "exclude", "top", "groups",
     "unit", "product", "fallbackOrder", "all", "labels", "online", "from", "to", "year", "years",
     "group", "state", "sexKeys", "spreadFormat", "valueFormat", "round", "clamp", "at", "upTo",
-    "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts",
+    "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts", "part", "climb",
     "countScale",
 }
 # Strings under these keys are text even when they look like a code ("US").
@@ -154,6 +154,10 @@ def translatable(catalog: dict) -> dict:
                 return False
             if STRUCTURAL_TREES.intersection(keys[:-1]) or ("parts" in keys[:-1] and last == "name"):
                 return False
+            # A standard's label by its id ("labels": {"income": "Earns {incomeUsed} or more"}) is text,
+            # but a "labels" lookup ({"dataset": ..., "path": ..., "field": ...}) is not.
+            if parent == "labels" and last not in {"dataset", "path", "field"}:
+                return True
             return parent in TEXT_PARENTS or last not in STRUCTURAL
 
         params = _mirror(q.get("params", {}), keep_param)

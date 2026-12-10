@@ -1446,6 +1446,8 @@
       }
     ],
     "params": {
+      "across": [{"part": "age", "sort": "natural", "title": "The same net worth at every age"}],
+      "climb": true,
       "counts": ["networth", "counts"],
       "dataset": "us.fed.scf",
       "path": [
@@ -1474,6 +1476,7 @@
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth more than your household ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the wealthiest.",
+      "climb": "To reach the top {climbTop} you'd need a net worth of {climbValue}: {climbGap} more, passing about {climbPlaces} households.",
       "sentence": "Your household is worth more than {pct} of {group}.",
       "stats": [
         [
@@ -1580,6 +1583,8 @@
       }
     ],
     "params": {
+      "across": [{"part": "age", "sort": "natural", "title": "The same savings at every age"}],
+      "climb": true,
       "counts": ["retirement", "counts"],
       "dataset": "us.fed.scf",
       "path": [
@@ -1608,6 +1613,7 @@
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they have more saved for retirement than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the most saved.",
+      "climb": "To reach the top {climbTop} you'd need {climbValue} saved: {climbGap} more, passing about {climbPlaces} households.",
       "sentence": "You have more saved for retirement than {pct} of {group}.",
       "stats": [
         [
@@ -1794,6 +1800,8 @@
       }
     ],
     "params": {
+      "across": [{"part": "area", "sort": "value", "title": "The same pay in each state"}],
+      "climb": true,
       "counts": ["counts"],
       "dataset": "us.bls.oews",
       "path": [
@@ -1833,6 +1841,7 @@
       "headline": "{rank}",
       "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're paid more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the best paid.",
+      "climb": "To reach the top {climbTop} you'd need {climbValue} a year: {climbGap} more, passing about {climbPlaces} people in your job.",
       "sentence": "You're paid more than about {pct} of {group}.",
       "stats": [
         [
@@ -2809,6 +2818,333 @@
           "{median}"
         ]
       ]
+    }
+  },
+  {
+    "id": "us-your-equal",
+    "mode": "us",
+    "topic": "dating",
+    "title": "Your equal",
+    "question": "What are the odds someone earns at least as much as you and is at least as educated?",
+    "kind": "stacked_odds",
+    "datasets": [
+      "us.acs.partner_pool",
+      "us.acs.singles"
+    ],
+    "inputs": [
+      {
+        "key": "seeking",
+        "type": "choice",
+        "label": "Looking for",
+        "options": [
+          [
+            "M",
+            "Men"
+          ],
+          [
+            "F",
+            "Women"
+          ]
+        ],
+        "default": "M"
+      },
+      {
+        "key": "ages",
+        "type": "range",
+        "label": "Age range",
+        "min": 18,
+        "max": 80,
+        "step": 1,
+        "default": [
+          25,
+          35
+        ]
+      },
+      {
+        "key": "income",
+        "type": "money",
+        "label": "Your income per year",
+        "currency": "USD",
+        "default": 60000,
+        "min": 0,
+        "step": 1000
+      },
+      {
+        "key": "edu",
+        "type": "select",
+        "label": "Your education",
+        "options": [
+          [
+            "0",
+            "Less than high school"
+          ],
+          [
+            "1",
+            "High school"
+          ],
+          [
+            "2",
+            "Some college"
+          ],
+          [
+            "3",
+            "Bachelor's degree"
+          ],
+          [
+            "4",
+            "Graduate degree"
+          ]
+        ],
+        "default": "3"
+      },
+      {
+        "key": "single",
+        "type": "toggle",
+        "label": "Only people who aren't married",
+        "default": true
+      }
+    ],
+    "params": {
+      "pool": "us.acs.partner_pool",
+      "singles": "us.acs.singles",
+      "body": "us.nhanes.body",
+      "traits": "us.nhis.traits",
+      "limit": 6,
+      "or": " or ",
+      "without": "Without “{standard}”",
+      "sex": "seeking",
+      "ages": "ages",
+      "minIncome": "income",
+      "minEdu": "edu",
+      "excludeMarried": "single",
+      "people": {
+        "input": "seeking",
+        "map": {
+          "F": "women aged {lo}–{hi}",
+          "M": "men aged {lo}–{hi}"
+        },
+        "default": "people aged {lo}–{hi}"
+      },
+      "labels": {
+        "single": "Not married",
+        "income": "Earns {incomeUsed} or more",
+        "edu": "At least {label.edu}"
+      },
+      "allOfThem": "All of it",
+      "barsTitle": "What limits it most",
+      "tiers": [
+        [
+          0.3,
+          "Easy to find"
+        ],
+        [
+          0.1,
+          "Around if you look"
+        ],
+        [
+          0.025,
+          "Rare"
+        ],
+        [
+          0.005,
+          "Very rare"
+        ],
+        [
+          0,
+          "Needle in a haystack"
+        ]
+      ],
+      "noPeople": "No one in the survey matches that age range.",
+      "tooFew": "Too few people in the survey match all of that to give a fair figure. Try a wider age range.",
+      "stats": [
+        [
+          "That's",
+          "{oneIn}"
+        ],
+        [
+          "People who match you",
+          "about {match}"
+        ],
+        [
+          "Rarity",
+          "{tier} ({score} of {scoreMax})"
+        ]
+      ],
+      "caveats": [
+        {
+          "text": "Some of these combinations are too rare in the survey to count directly, so income is combined with the rest as if unrelated.",
+          "when": "approx"
+        },
+        {
+          "text": "Your income is rounded down to {incomeUsed}, the nearest step the figures are published at.",
+          "when": "rounded"
+        },
+        "Income is personal income before tax, from all sources, in the past 12 months.",
+        "Not married means never married, divorced, separated or widowed; some of them have partners."
+      ]
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "Of the {everyone} {people} in the US you'd look at, {share} earn at least {incomeUsed} a year and have at least as much education as you: about {oneIn}.",
+      "odds": "Pick a random one of them: there's a {share} chance they match you on both, about {oneIn}."
+    }
+  },
+  {
+    "id": "us-healthy-odds",
+    "mode": "us",
+    "topic": "body",
+    "title": "Healthy habits odds",
+    "question": "How many people your age don't smoke and don't have obesity?",
+    "kind": "stacked_odds",
+    "datasets": [
+      "us.acs.partner_pool",
+      "us.acs.singles"
+    ],
+    "uses": [
+      "us.nhanes.body",
+      "us.nhis.traits"
+    ],
+    "inputs": [
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "You are",
+        "options": [
+          [
+            "M",
+            "A man"
+          ],
+          [
+            "F",
+            "A woman"
+          ]
+        ],
+        "default": "M"
+      },
+      {
+        "key": "age",
+        "type": "number",
+        "label": "Your age",
+        "min": 18,
+        "max": 80,
+        "step": 1,
+        "default": 30
+      },
+      {
+        "key": "nonSmoker",
+        "type": "toggle",
+        "label": "Doesn't smoke",
+        "default": true
+      },
+      {
+        "key": "notObese",
+        "type": "toggle",
+        "label": "No obesity",
+        "default": true
+      },
+      {
+        "key": "edu",
+        "type": "select",
+        "label": "With at least this education",
+        "options": [
+          [
+            "0",
+            "Any education"
+          ],
+          [
+            "1",
+            "High school"
+          ],
+          [
+            "2",
+            "Some college"
+          ],
+          [
+            "3",
+            "Bachelor's degree"
+          ],
+          [
+            "4",
+            "Graduate degree"
+          ]
+        ],
+        "default": "0"
+      }
+    ],
+    "params": {
+      "pool": "us.acs.partner_pool",
+      "singles": "us.acs.singles",
+      "body": "us.nhanes.body",
+      "traits": "us.nhis.traits",
+      "limit": 6,
+      "or": " or ",
+      "without": "Without “{standard}”",
+      "sex": "sex",
+      "age": "age",
+      "nonSmoker": "nonSmoker",
+      "notObese": "notObese",
+      "minEdu": "edu",
+      "people": {
+        "input": "sex",
+        "map": {
+          "F": "women aged {lo}–{hi}",
+          "M": "men aged {lo}–{hi}"
+        },
+        "default": "people aged {lo}–{hi}"
+      },
+      "labels": {
+        "smoke": "Doesn't smoke",
+        "body": "No obesity",
+        "edu": "At least {label.edu}"
+      },
+      "allOfThem": "All of them",
+      "barsTitle": "Without one of them",
+      "tiers": [
+        [
+          0.3,
+          "Common"
+        ],
+        [
+          0.1,
+          "Uncommon"
+        ],
+        [
+          0.025,
+          "Rare"
+        ],
+        [
+          0.005,
+          "Very rare"
+        ],
+        [
+          0,
+          "One in a crowd"
+        ]
+      ],
+      "noPeople": "No one in the survey matches that age.",
+      "tooFew": "Too few people in the survey match all of that to give a fair figure.",
+      "stats": [
+        [
+          "That's",
+          "{oneIn}"
+        ],
+        [
+          "People who do",
+          "about {match}"
+        ]
+      ],
+      "caveats": [
+        {
+          "text": "Obesity and smoking come from other surveys and are combined as if unrelated to education.",
+          "when": "otherSurveys"
+        },
+        "Obesity means a body mass index of 30 or more, measured by the survey's examiners. Smoking means smoking now, every day or some days."
+      ]
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "{share} of the {everyone} {people} in the US meet everything you picked: about {oneIn}.",
+      "odds": "Pick a random person your sex and age: there's a {share} chance they meet everything you picked, about {oneIn}."
     }
   }
 ]

@@ -195,10 +195,21 @@ def build_all(ctx, p: pd.DataFrame, h: pd.DataFrame, labels: dict, year: int) ->
     states = USPS
 
     earners = adults[adults["income"] > 0]
+    # Each single year of age nationwide as well ("M|30|*"): about 15,000 earners each, so the app
+    # ranks a 30-year-old among 30-year-olds, not the 25-34 band (owner 2026-12-10). States keep bands.
+    single = {"sex": ["M", "F"], "age": list(range(18, 81))}
+    def by_single_age(groups):
+        return {f"{k}|*": v for k, v in groups.items() if k.split("|")[1] != "*"}
     ctx.write("us.acs.income_q", {
         "unit": "USD/year",
-        "groups": by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, q("income", -2), n),
-        "counts": counts_by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, n),
+        "groups": {
+            **by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, q("income", -2), n),
+            **by_single_age(by_groups(earners, single, q("income", -2), n)),
+        },
+        "counts": {
+            **counts_by_groups(earners, {"sex": ["M", "F"], "band": AGE_BANDS, "state": states}, n),
+            **by_single_age(counts_by_groups(earners, single, n)),
+        },
     }, year=year)
 
     hh = h[h["income"].notna()]
