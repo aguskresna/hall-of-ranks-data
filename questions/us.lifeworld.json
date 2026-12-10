@@ -69,6 +69,7 @@
         "type": "select",
         "label": "Where you want to buy",
         "options": "@us_states_any",
+        "flags": "us",
         "default": "*"
       },
       {

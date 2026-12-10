@@ -1118,6 +1118,7 @@
         "type": "select",
         "label": "Where you live now",
         "options": "@us_states_any",
+        "flags": "us",
         "default": "*"
       }
     ],
@@ -1256,6 +1257,7 @@
         "type": "multi",
         "label": "States",
         "options": "@us_states",
+        "flags": "us",
         "default": [
           "CA",
           "TX",
