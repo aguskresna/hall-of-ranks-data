@@ -188,7 +188,8 @@
       },
       "format": {
         "type": "money",
-        "currencyOfItem": true
+        "currencyOfItem": true,
+        "sig": 3
       },
       "allowEmpty": true,
       "shown": {
@@ -358,7 +359,11 @@
         },
         "largest": {
           "top": "c.groups",
-          "take": 0
+          "take": 0,
+          "format": {
+            "type": "text",
+            "case": "sentence"
+          }
         },
         "largestPct": {
           "top": "c.groups",
@@ -374,7 +379,8 @@
         "list": "c.groups",
         "sort": "desc",
         "scale": 0.01,
-        "unit": "share"
+        "unit": "share",
+        "labelCase": "sentence"
       }
     },
     "text": {

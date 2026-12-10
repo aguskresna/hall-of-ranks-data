@@ -38,6 +38,7 @@
         "min": 18,
         "max": 80,
         "step": 1,
+        "unit": "years",
         "default": [
           25,
           35
@@ -137,95 +138,13 @@
       },
       {
         "key": "minIncome",
-        "type": "select",
+        "type": "money",
         "label": "Minimum income",
-        "options": [
-          [
-            "0",
-            "Any income"
-          ],
-          [
-            "10000",
-            "$10,000 a year or more"
-          ],
-          [
-            "20000",
-            "$20,000 a year or more"
-          ],
-          [
-            "30000",
-            "$30,000 a year or more"
-          ],
-          [
-            "40000",
-            "$40,000 a year or more"
-          ],
-          [
-            "50000",
-            "$50,000 a year or more"
-          ],
-          [
-            "60000",
-            "$60,000 a year or more"
-          ],
-          [
-            "70000",
-            "$70,000 a year or more"
-          ],
-          [
-            "80000",
-            "$80,000 a year or more"
-          ],
-          [
-            "90000",
-            "$90,000 a year or more"
-          ],
-          [
-            "100000",
-            "$100,000 a year or more"
-          ],
-          [
-            "125000",
-            "$125,000 a year or more"
-          ],
-          [
-            "150000",
-            "$150,000 a year or more"
-          ],
-          [
-            "175000",
-            "$175,000 a year or more"
-          ],
-          [
-            "200000",
-            "$200,000 a year or more"
-          ],
-          [
-            "250000",
-            "$250,000 a year or more"
-          ],
-          [
-            "300000",
-            "$300,000 a year or more"
-          ],
-          [
-            "400000",
-            "$400,000 a year or more"
-          ],
-          [
-            "500000",
-            "$500,000 a year or more"
-          ],
-          [
-            "750000",
-            "$750,000 a year or more"
-          ],
-          [
-            "1000000",
-            "$1,000,000 a year or more"
-          ]
-        ],
-        "default": "100000"
+        "currency": "USD",
+        "default": 100000,
+        "min": 0,
+        "step": 1000,
+        "help": "A year, before tax. 0 means any income."
       },
       {
         "key": "minEdu",
@@ -360,7 +279,8 @@
         "single": "Not married",
         "kids": "No children at home",
         "body": "No obesity",
-        "smoke": "Non-smoker"
+        "smoke": "Non-smoker",
+        "income": "Earns {incomeUsed} a year or more"
       },
       "or": " or ",
       "without": "Without “{standard}”",
@@ -419,6 +339,10 @@
           "when": "income"
         },
         {
+          "text": "The income is rounded down to {incomeUsed}, the nearest step the figures are published at.",
+          "when": "rounded"
+        },
+        {
           "text": "Children means their own children living with them.",
           "when": "kids"
         },
@@ -469,7 +393,8 @@
         "min": 18,
         "max": 80,
         "step": 1,
-        "default": 30
+        "default": 30,
+        "unit": "years"
       },
       {
         "key": "height",
@@ -638,7 +563,8 @@
         "min": 18,
         "max": 80,
         "step": 1,
-        "default": 30
+        "default": 30,
+        "unit": "years"
       },
       {
         "key": "edu",
@@ -702,91 +628,13 @@
       },
       {
         "key": "target",
-        "type": "select",
+        "type": "money",
         "label": "Earning at least",
-        "options": [
-          [
-            "10000",
-            "$10,000 a year or more"
-          ],
-          [
-            "20000",
-            "$20,000 a year or more"
-          ],
-          [
-            "30000",
-            "$30,000 a year or more"
-          ],
-          [
-            "40000",
-            "$40,000 a year or more"
-          ],
-          [
-            "50000",
-            "$50,000 a year or more"
-          ],
-          [
-            "60000",
-            "$60,000 a year or more"
-          ],
-          [
-            "70000",
-            "$70,000 a year or more"
-          ],
-          [
-            "80000",
-            "$80,000 a year or more"
-          ],
-          [
-            "90000",
-            "$90,000 a year or more"
-          ],
-          [
-            "100000",
-            "$100,000 a year or more"
-          ],
-          [
-            "125000",
-            "$125,000 a year or more"
-          ],
-          [
-            "150000",
-            "$150,000 a year or more"
-          ],
-          [
-            "175000",
-            "$175,000 a year or more"
-          ],
-          [
-            "200000",
-            "$200,000 a year or more"
-          ],
-          [
-            "250000",
-            "$250,000 a year or more"
-          ],
-          [
-            "300000",
-            "$300,000 a year or more"
-          ],
-          [
-            "400000",
-            "$400,000 a year or more"
-          ],
-          [
-            "500000",
-            "$500,000 a year or more"
-          ],
-          [
-            "750000",
-            "$750,000 a year or more"
-          ],
-          [
-            "1000000",
-            "$1,000,000 a year or more"
-          ]
-        ],
-        "default": "100000"
+        "currency": "USD",
+        "default": 100000,
+        "min": 10000,
+        "step": 1000,
+        "help": "A year, before tax, from $10,000"
       }
     ],
     "params": {
@@ -857,7 +705,11 @@
           "when": "approx"
         },
         "Income is personal income before tax, from all sources, in the past 12 months.",
-        "Education counts people with at least the level you pick."
+        "Education counts people with at least the level you pick.",
+        {
+          "text": "The amount is rounded down to {incomeUsed}, the nearest step the figures are published at.",
+          "when": "rounded"
+        }
       ],
       "given": [
         "edu",
@@ -929,6 +781,7 @@
         "min": 18,
         "max": 80,
         "step": 1,
+        "unit": "years",
         "default": [
           25,
           35
@@ -1206,7 +1059,7 @@
     },
     "text": {
       "headline": "{share}",
-      "odds": "Pick a random one of {sex} aged {age} {state}: there's a {share} chance they have been married ({odds}).",
+      "odds": "Pick a random one of the {sex} aged {age} {state}: there's a {share} chance they have been married ({odds}).",
       "sentence": "{share} of {sex} aged {age} {state} have been married at least once.",
       "stats": [
         [
@@ -1384,7 +1237,8 @@
       "missing": "There are no figures for that state yet.",
       "format": {
         "type": "money",
-        "currency": "USD"
+        "currency": "USD",
+        "sig": 3
       },
       "tiers": [
         {
@@ -1474,7 +1328,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth more than your household ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they're worth more than your household ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the wealthiest.",
       "climb": "To reach the top {climbTop} you'd need a net worth of {climbValue}: {climbGap} more, passing about {climbPlaces} households.",
       "sentence": "Your household is worth more than {pct} of {group}.",
@@ -1547,7 +1401,7 @@
     },
     "text": {
       "headline": "{pctAbove}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're worth $1 million or more ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they're worth $1 million or more ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the wealthiest.",
       "sentence": "{pctAbove} of {group} are worth $1 million or more."
     }
@@ -1611,7 +1465,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they have more saved for retirement than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they have more saved for retirement than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the most saved.",
       "climb": "To reach the top {climbTop} you'd need {climbValue} saved: {climbGap} more, passing about {climbPlaces} households.",
       "sentence": "You have more saved for retirement than {pct} of {group}.",
@@ -1832,6 +1686,17 @@
       ],
       "fallbackCaveat": "No figures for that area, so this uses the whole US.",
       "missing": "There are no pay figures for that occupation yet.",
+      "whenBelow": {
+        "sentence": "At least 90% of {group} are paid more than you: the survey publishes pay from the 10th percentile up, {lowest} a year.",
+        "odds": "Pick a random one of the {group}: there's at least a 90% chance they're paid more than you.",
+        "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the best paid.",
+        "climb": "To reach the top {climbTop} you'd need {climbValue} a year: {climbGap} more, passing about {climbPlaces} people in your job."
+      },
+      "whenAbove": {
+        "sentence": "You're paid more than at least 90% of {group}: the survey publishes pay up to the 90th percentile, {highest} a year.",
+        "odds": "Pick a random one of the {group}: there's under a 10% chance they're paid more than you.",
+        "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the best paid."
+      },
       "format": {
         "type": "money",
         "currency": "USD"
@@ -1839,7 +1704,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're paid more than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they're paid more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the best paid.",
       "climb": "To reach the top {climbTop} you'd need {climbValue} a year: {climbGap} more, passing about {climbPlaces} people in your job.",
       "sentence": "You're paid more than about {pct} of {group}.",
@@ -1957,14 +1822,29 @@
     ],
     "inputs": [
       {
+        "key": "areaUnit",
+        "type": "choice",
+        "label": "Measured in",
+        "options": [
+          [
+            "10.7639",
+            "Square metres (m²)"
+          ],
+          [
+            "1",
+            "Square feet (sq ft)"
+          ]
+        ],
+        "default": "10.7639"
+      },
+      {
         "key": "sqft",
         "type": "number",
         "label": "Floor area",
-        "default": 1500,
-        "min": 100,
+        "default": 140,
+        "min": 5,
         "max": 20000,
-        "step": 50,
-        "unit": "sq ft"
+        "step": 1
       },
       {
         "key": "tenure",
@@ -1994,7 +1874,8 @@
       "path": [
         "groups"
       ],
-      "value": "sqft",
+      "valueExpr": "sqft * areaUnit",
+      "invalidValue": "Enter the floor area.",
       "parts": [
         {
           "input": "tenure",
@@ -2023,7 +1904,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their home is bigger than yours ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance their home is bigger than yours ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the biggest home.",
       "sentence": "Your home is bigger than about {pct} of {group}.",
       "stats": [
@@ -2198,7 +2079,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they weigh more than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they weigh more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the heaviest.",
       "sentence": "{pct} of {group} have a lower weight than you.",
       "caveats": [
@@ -2286,7 +2167,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance their waist is bigger than yours ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance their waist is bigger than yours ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the biggest waist.",
       "sentence": "{pct} of {group} have a lower waist measurement than you.",
       "caveats": [
@@ -2454,7 +2335,7 @@
     },
     "text": {
       "headline": "More than {pct}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they sleep more than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they sleep more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the longest sleeper.",
       "sentence": "You sleep more than {pct} of {group}.",
       "stats": [
@@ -2653,7 +2534,7 @@
     },
     "text": {
       "headline": "{share}",
-      "odds": "Pick a random one of {sex} aged {age} in the US: there's a {share} chance they live in a parent's home ({odds}).",
+      "odds": "Pick a random one of the {sex} aged {age} in the US: there's a {share} chance they live in a parent's home ({odds}).",
       "sentence": "{share} of {sex} aged {age} in the US live in a parent's home.",
       "caveats": [
         "Counts adults living in a home their parent owns or rents."
@@ -2855,6 +2736,7 @@
         "min": 18,
         "max": 80,
         "step": 1,
+        "unit": "years",
         "default": [
           25,
           35
@@ -3028,7 +2910,8 @@
         "min": 18,
         "max": 80,
         "step": 1,
-        "default": 30
+        "default": 30,
+        "unit": "years"
       },
       {
         "key": "nonSmoker",

@@ -89,7 +89,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the highest earner.",
       "climb": "To reach the top {climbTop} you'd need {climbValue} a year: {climbGap} more, passing about {climbPlaces} people.",
       "sentence": "You earn more than {pct} of {group}.",
@@ -176,7 +176,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random one of {group}: there's a {chanceAbove} chance they're taller than you ({oddsAbove}).",
+      "odds": "Pick a random one of the {group}: there's a {chanceAbove} chance they're taller than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} {group}, counting from the tallest.",
       "sentence": "You're taller than {pct} of {group}.",
       "stats": [
@@ -330,7 +330,7 @@
     },
     "text": {
       "headline": "{rank}",
-      "odds": "Pick a random working {group}: there's a {chanceAbove} chance they work more hours than you ({oddsAbove}).",
+      "odds": "Pick a random one of the working {group}: there's a {chanceAbove} chance they work more hours than you ({oddsAbove}).",
       "rank": "Your rank: somewhere between #{rankFrom} and #{rankTo} of {rankOf} working {group}, counting from the longest hours.",
       "sentence": "You work more hours than {pct} of working {group}.",
       "stats": [

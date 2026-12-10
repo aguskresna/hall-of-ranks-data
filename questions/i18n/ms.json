@@ -449,8 +449,7 @@
         "caveats": [
           {
             "text": "Angka kenaikan harga menggunakan purata kenaikan tahunan sepanjang 10 tahun lalu dan menganggap anda terus menyimpan jumlah yang sama."
-          },
-          "Buat masa ini menggunakan negeri; bandar memerlukan binaan kawasan metro dalam saluran data."
+          }
         ]
       },
       "text": {
@@ -536,7 +535,8 @@
           }
         },
         "ages": {
-          "label": "Julat umur"
+          "label": "Julat umur",
+          "unit": "tahun"
         },
         "minHeight": {
           "label": "Ketinggian minimum",
@@ -566,29 +566,7 @@
         },
         "minIncome": {
           "label": "Pendapatan minimum",
-          "options": {
-            "0": "Mana-mana pendapatan",
-            "10000": "$10,000 setahun atau lebih",
-            "20000": "$20,000 setahun atau lebih",
-            "30000": "$30,000 setahun atau lebih",
-            "40000": "$40,000 setahun atau lebih",
-            "50000": "$50,000 setahun atau lebih",
-            "60000": "$60,000 setahun atau lebih",
-            "70000": "$70,000 setahun atau lebih",
-            "80000": "$80,000 setahun atau lebih",
-            "90000": "$90,000 setahun atau lebih",
-            "100000": "$100,000 setahun atau lebih",
-            "125000": "$125,000 setahun atau lebih",
-            "150000": "$150,000 setahun atau lebih",
-            "175000": "$175,000 setahun atau lebih",
-            "200000": "$200,000 setahun atau lebih",
-            "250000": "$250,000 setahun atau lebih",
-            "300000": "$300,000 setahun atau lebih",
-            "400000": "$400,000 setahun atau lebih",
-            "500000": "$500,000 setahun atau lebih",
-            "750000": "$750,000 setahun atau lebih",
-            "1000000": "$1,000,000 setahun atau lebih"
-          }
+          "help": "Setahun, sebelum cukai. 0 bermaksud pendapatan berapa pun."
         },
         "minEdu": {
           "label": "Pendidikan minimum",
@@ -644,7 +622,8 @@
           "single": "Tidak berkahwin",
           "kids": "Tiada anak di rumah",
           "body": "Tidak obes",
-          "smoke": "Bukan perokok"
+          "smoke": "Bukan perokok",
+          "income": "Berpendapatan {incomeUsed} setahun atau lebih"
         },
         "or": " atau ",
         "without": "Tanpa “{standard}”",
@@ -699,6 +678,9 @@
             "text": "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu."
           },
           {
+            "text": "Pendapatan dibundarkan ke bawah kepada {incomeUsed}, langkah terdekat dalam angka yang diterbitkan."
+          },
+          {
             "text": "Anak bermaksud anak mereka sendiri yang tinggal bersama mereka."
           },
           "Tidak berkahwin bermaksud belum pernah berkahwin, bercerai, berpisah atau kematian pasangan; sesetengah mereka mempunyai pasangan."
@@ -721,7 +703,8 @@
           }
         },
         "age": {
-          "label": "Umur anda"
+          "label": "Umur anda",
+          "unit": "tahun"
         },
         "height": {
           "label": "Ketinggian anda"
@@ -825,7 +808,8 @@
           }
         },
         "age": {
-          "label": "Umur anda"
+          "label": "Umur anda",
+          "unit": "tahun"
         },
         "edu": {
           "label": "Pendidikan",
@@ -850,28 +834,7 @@
         },
         "target": {
           "label": "Berpendapatan sekurang-kurangnya",
-          "options": {
-            "10000": "$10,000 setahun atau lebih",
-            "20000": "$20,000 setahun atau lebih",
-            "30000": "$30,000 setahun atau lebih",
-            "40000": "$40,000 setahun atau lebih",
-            "50000": "$50,000 setahun atau lebih",
-            "60000": "$60,000 setahun atau lebih",
-            "70000": "$70,000 setahun atau lebih",
-            "80000": "$80,000 setahun atau lebih",
-            "90000": "$90,000 setahun atau lebih",
-            "100000": "$100,000 setahun atau lebih",
-            "125000": "$125,000 setahun atau lebih",
-            "150000": "$150,000 setahun atau lebih",
-            "175000": "$175,000 setahun atau lebih",
-            "200000": "$200,000 setahun atau lebih",
-            "250000": "$250,000 setahun atau lebih",
-            "300000": "$300,000 setahun atau lebih",
-            "400000": "$400,000 setahun atau lebih",
-            "500000": "$500,000 setahun atau lebih",
-            "750000": "$750,000 setahun atau lebih",
-            "1000000": "$1,000,000 setahun atau lebih"
-          }
+          "help": "Setahun, sebelum cukai, bermula $10,000"
         }
       },
       "params": {
@@ -929,7 +892,10 @@
             "text": "Sesetengah gabungan ini terlalu jarang dalam tinjauan untuk dikira secara terus, jadi pendapatan digabungkan dengan yang lain seolah-olah tidak berkaitan."
           },
           "Pendapatan ialah pendapatan peribadi sebelum cukai, daripada semua sumber, dalam 12 bulan lalu.",
-          "Pendidikan mengira orang yang sekurang-kurangnya mencapai tahap yang anda pilih."
+          "Pendidikan mengira orang yang sekurang-kurangnya mencapai tahap yang anda pilih.",
+          {
+            "text": "Jumlah itu dibundarkan ke bawah kepada {incomeUsed}, langkah terdekat dalam angka yang diterbitkan."
+          }
         ],
         "phrases": {
           "background": {
@@ -969,7 +935,8 @@
           }
         },
         "ages": {
-          "label": "Julat umur"
+          "label": "Julat umur",
+          "unit": "tahun"
         },
         "state": {
           "label": "Negeri"
@@ -1401,7 +1368,18 @@
           {
             "title": "Gaji yang sama di setiap negeri"
           }
-        ]
+        ],
+        "whenBelow": {
+          "sentence": "Sekurang-kurangnya 90% {group} bergaji lebih tinggi daripada anda: tinjauan ini menerbitkan gaji dari persentil ke-10 ke atas, {lowest} setahun.",
+          "odds": "Pilih seorang daripada {group} secara rawak: ada sekurang-kurangnya 90% peluang gajinya lebih tinggi daripada anda.",
+          "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang bergaji paling tinggi.",
+          "climb": "Untuk masuk {climbTop} teratas, anda perlukan {climbValue} setahun: {climbGap} lagi, memintas kira-kira {climbPlaces} orang dalam pekerjaan anda."
+        },
+        "whenAbove": {
+          "sentence": "Gaji anda lebih tinggi daripada sekurang-kurangnya 90% {group}: tinjauan ini menerbitkan gaji hingga persentil ke-90, {highest} setahun.",
+          "odds": "Pilih seorang daripada {group} secara rawak: peluang gajinya lebih tinggi daripada anda kurang daripada 10%.",
+          "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari yang bergaji paling tinggi."
+        }
       },
       "text": {
         "odds": "Pilih seorang daripada {group} secara rawak: ada {chanceAbove} peluang gajinya lebih tinggi daripada anda ({oddsAbove}).",
@@ -1465,9 +1443,15 @@
       "title": "Saiz rumah",
       "question": "Sebesar manakah rumah anda berbanding rumah lain?",
       "inputs": {
+        "areaUnit": {
+          "label": "Diukur dalam",
+          "options": {
+            "10.7639": "Meter persegi (m²)",
+            "1": "Kaki persegi (sq ft)"
+          }
+        },
         "sqft": {
-          "label": "Keluasan lantai",
-          "unit": "kaki persegi"
+          "label": "Keluasan lantai"
         },
         "tenure": {
           "label": "Anda",
@@ -1496,7 +1480,8 @@
           "closed": "{from} hingga {to}",
           "open": "{from} atau lebih"
         },
-        "missing": "Belum ada angka untuk jenis rumah itu."
+        "missing": "Belum ada angka untuk jenis rumah itu.",
+        "invalidValue": "Masukkan keluasan lantai."
       },
       "text": {
         "odds": "Pilih satu daripada {group} secara rawak: ada {chanceAbove} peluang rumah itu lebih besar daripada rumah anda ({oddsAbove}).",
@@ -2809,7 +2794,8 @@
       "question": "Adakah anda lebih tua atau lebih muda daripada kebanyakan ibu di negara anda?",
       "inputs": {
         "age": {
-          "label": "Umur anda semasa anak anda lahir"
+          "label": "Umur anda semasa anak anda lahir",
+          "unit": "tahun"
         },
         "year": {
           "label": "Tahun anak anda lahir"
@@ -2951,10 +2937,11 @@
           }
         },
         "ages": {
-          "label": "Julat umur"
+          "label": "Julat umur",
+          "unit": "tahun"
         },
         "country": {
-          "label": "Negara anda, untuk mata wang"
+          "label": "Tempat anda tinggal"
         },
         "minIncome": {
           "label": "Pendapatan isi rumah minimum seorang, setahun"
@@ -2998,8 +2985,7 @@
           },
           {
             "text": "Tiada siri harga pengguna untuk negara ini, jadi pendapatan anda dianggap seolah-olah diperoleh pada harga 2021."
-          },
-          "Penapis ketinggian, bentuk badan dan status perkahwinan menunggu sehingga datanya dibenarkan untuk kegunaan komersial."
+          }
         ]
       },
       "text": {
@@ -4013,7 +3999,8 @@
           }
         },
         "ages": {
-          "label": "Julat umur"
+          "label": "Julat umur",
+          "unit": "tahun"
         },
         "income": {
           "label": "Pendapatan anda setahun"
@@ -4115,7 +4102,8 @@
           }
         },
         "age": {
-          "label": "Umur anda"
+          "label": "Umur anda",
+          "unit": "tahun"
         },
         "nonSmoker": {
           "label": "Tidak merokok"

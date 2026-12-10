@@ -671,7 +671,8 @@
         "label": "Your age when your child was born",
         "default": 29,
         "min": 12,
-        "max": 60
+        "max": 60,
+        "unit": "years"
       },
       {
         "key": "year",
@@ -951,6 +952,7 @@
         "min": 18,
         "max": 80,
         "step": 1,
+        "unit": "years",
         "default": [
           25,
           35
@@ -959,7 +961,7 @@
       {
         "key": "country",
         "type": "select",
-        "label": "Your country, for the currency",
+        "label": "Where you live",
         "default": "USA",
         "optionsFrom": {
           "dataset": "world.wpp.indicators",
@@ -1052,8 +1054,7 @@
         {
           "text": "There is no consumer price series for this country, so your income is treated as if earned at 2021 prices.",
           "when": "noCpi"
-        },
-        "Height, body type and marital status filters wait until their data is cleared for commercial use."
+        }
       ]
     },
     "text": {

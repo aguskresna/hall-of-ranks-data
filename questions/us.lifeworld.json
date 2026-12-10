@@ -162,8 +162,7 @@
         {
           "text": "The rising-prices figure uses the average yearly rise over the last 10 years and assumes you keep saving the same amount.",
           "when": "growth"
-        },
-        "Uses states for now; cities need a metro-area build in the pipeline."
+        }
       ]
     },
     "text": {

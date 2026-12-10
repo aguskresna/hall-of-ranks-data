@@ -134,6 +134,7 @@ QUESTION_EXAMPLES = {
     "us-age-gap": {"value": "3"},
     "us-risk-odds": {"value": "16"},
     "us-degree-earns": {"label": "economics", "median": "$84,000", "overall": "$70,000"},
+    "us-pay-in-job": {"lowest": "$38,000", "highest": "$129,000"},
     "us-debt-check": {"age": "35–44", "none": "23%", "total": "$48,000"},
     "us-student-debt": {"age": "25–34", "none": "78%", "total": "$28,000"},
     "us-family-size": {"age": "35–44"}, "us-education-rank": {"age": "25–34"},
