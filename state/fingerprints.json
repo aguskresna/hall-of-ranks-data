@@ -8,8 +8,8 @@
     ]
   },
   "bea_rpp": {
-    "fingerprint": "144d081d4c3643740e42151acc3bfdfb204515f06c3676bb984033891dcf5bad",
-    "built": "2026-11-12T09:57:44+00:00",
+    "fingerprint": "396e94431cb88a59d5915dd1bb3327ba9f5b0af897989b9cc68be9b312ed8b3b",
+    "built": "2026-12-10T16:59:24+00:00",
     "datasets": [
       "us.bea.rpp"
     ]
@@ -22,8 +22,8 @@
     ]
   },
   "bls_cpi": {
-    "fingerprint": "976a0b1978bf276c554a4dd5445edbd1b630b2f4d9582f955e1b5dd2cb665dbb",
-    "built": "2026-11-14T13:23:35+00:00",
+    "fingerprint": "f9c841fbbc564d8dffd1cd895523cc0cd7bc65c3159f7d9517fc8f55d4b2e604",
+    "built": "2026-12-10T16:59:22+00:00",
     "datasets": [
       "us.bls.cpi"
     ]
@@ -73,15 +73,15 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "5a03d16b16676efbc6ad2b7fb167fb7285d3001ef4eb5f37b28982d63c16881b",
-    "built": "2026-12-09T15:05:23+00:00",
+    "fingerprint": "7beaa51987f85bffd70031e7ae49bee007b8cbc8262d5b7f5599241fdda4b68a",
+    "built": "2026-12-10T16:59:28+00:00",
     "datasets": [
       "us.ahs.size"
     ]
   },
   "census_popest": {
-    "fingerprint": "1d9fcfa2091ac321cac9de884c69d3be36ada412f8b3fc9c79bb2b303768879c",
-    "built": "2026-12-09T15:05:25+00:00",
+    "fingerprint": "9e7620eee99bd171efefc90525bd860ebd227a4e1e8a658647e24a76e58f90dd",
+    "built": "2026-12-10T16:59:35+00:00",
     "datasets": [
       "us.census.pop_age"
     ]
@@ -159,8 +159,8 @@
     ]
   },
   "opendosm": {
-    "fingerprint": "27f803a906b0efbda6b1ccb2c96a3230368dddeb88999da269abda57c1e1a9e3",
-    "built": "2026-11-19T10:30:13+00:00",
+    "fingerprint": "1128510a5bf2f42dd5ab9e1eef9089eba17922f659077b712efd21e0bc1105d0",
+    "built": "2026-12-10T16:59:19+00:00",
     "datasets": [
       "my.hies.percentile",
       "my.wages",
