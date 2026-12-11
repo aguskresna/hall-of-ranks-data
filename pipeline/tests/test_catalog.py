@@ -181,6 +181,7 @@ def test_hand_saved_sources_keep_their_committed_build_when_the_files_are_absent
         def build(ctx):
             calls.append(ctx.source_id)
             ctx.write("world.pip.percentiles", {"countries": {}}, year=2025)
+            ctx.write("world.pip.percentiles_then", {"countries": {}}, year=2006)
 
     monkeypatch.setitem(update.BUILDERS, "worldbank_pip", HandSaved)
     monkeypatch.setattr(update, "load_contract", lambda: json.loads((make_ctx.data / "contract.json").read_text()))

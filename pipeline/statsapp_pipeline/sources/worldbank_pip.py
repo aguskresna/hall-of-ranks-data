@@ -21,6 +21,11 @@ DEPENDS = ["un_wpp"]
 HOW = "Download the PIP percentiles CSV from https://datacatalog.worldbank.org (search 'Poverty and Inequality Platform percentiles') and save it there."
 
 
+# "Then and now": the world's spread THEN_YEARS ago, each country from its survey nearest that year
+# (at most THEN_WINDOW years away), weighted by its population in the survey year.
+THEN_YEARS = 20
+THEN_WINDOW = 3
+
 P = list(range(1, 100))  # positions of the published cut points: the tops of percentiles 1..99
 
 
@@ -51,10 +56,10 @@ def build(ctx) -> None:
         raise PipelineError("Build un_wpp first: PIP needs its population figures")
     with open(wpp_path, encoding="utf-8") as f:
         wpp = json.load(f)["data"]
-    build_from(ctx, df, wpp)
+    build_from(ctx, df, wpp, then_year=ctx.today.year - THEN_YEARS)
 
 
-def build_from(ctx, df: pd.DataFrame, wpp: dict) -> None:
+def build_from(ctx, df: pd.DataFrame, wpp: dict, then_year: int | None = None) -> None:
     code = pick_column(df, ["country_code", "code"], "country code")
     year = pick_column(df, ["year", "reporting_year"], "year")
     pct = pick_column(df, ["percentile"], "percentile")
@@ -64,16 +69,43 @@ def build_from(ctx, df: pd.DataFrame, wpp: dict) -> None:
     welfare = next((c for c in df.columns if c.lower() == "welfare_type"), None)
     if level:
         df = df[df[level].str.lower() == "national"]
+
+    def pick_latest(years):
+        return max(years)
+
+    def pick_then(years):
+        near = [y for y in years if abs(y - then_year) <= THEN_WINDOW]
+        return min(near, key=lambda y: (abs(y - then_year), -y)) if near else None
+
+    countries = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, pick_latest)
+    if not countries:
+        raise PipelineError("No countries matched between PIP and the UN population data")
+    ctx.write("world.pip.percentiles", {"unit": "2021 PPP $ per person per day", "p": P, "countries": countries},
+              year=max(c["year"] for c in countries.values()), note="Each country's latest survey year. q: cut points at percentiles 1..99; m: the mean of each of the 100 percentiles.")
+    if then_year is None:
+        return
+    then = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, pick_then, pop_year=then_year)
+    if not then:
+        raise PipelineError(f"No PIP surveys within {THEN_WINDOW} years of {then_year}")
+    ctx.write("world.pip.percentiles_then", {"unit": "2021 PPP $ per person per day", "p": P, "year": then_year, "countries": then},
+              year=then_year, note=f"Each country's survey nearest {then_year} (within {THEN_WINDOW} years), weighted by its population that year.")
+
+
+def survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, pick, pop_year: int | None = None) -> dict:
+    """{iso: {year, welfare, pop, q, m}} from the survey year pick(years) chooses for each country, weighted
+    by its population in pop_year (default: the survey year)."""
     countries = {}
     for iso, rows in df.groupby(code):
-        latest_year = rows[year].max()
+        latest_year = pick(sorted(int(y) for y in rows[year].unique()))
+        if latest_year is None:
+            continue
         rows = rows[rows[year] == latest_year]
         if welfare and rows[welfare].nunique() > 1:
             rows = rows[rows[welfare] == "income"] if (rows[welfare] == "income").any() else rows
         series = wpp["series"].get(iso)
         if not series:
             continue
-        i = int(latest_year) - wpp["first"]
+        i = (pop_year or int(latest_year)) - wpp["first"]
         pop = series["pop"][min(max(i, 0), len(series["pop"]) - 1)]
         if not pop:
             continue
@@ -83,7 +115,4 @@ def build_from(ctx, df: pd.DataFrame, wpp: dict) -> None:
             ctx.log(f"  skipped {iso}: {e}")
             continue
         countries[iso] = {"year": int(latest_year), "welfare": str(rows[welfare].iloc[0]) if welfare else "income", "pop": round(pop * 1000), "q": q, "m": means}
-    if not countries:
-        raise PipelineError("No countries matched between PIP and the UN population data")
-    ctx.write("world.pip.percentiles", {"unit": "2021 PPP $ per person per day", "p": P, "countries": countries},
-              year=max(c["year"] for c in countries.values()), note="Each country's latest survey year. q: cut points at percentiles 1..99; m: the mean of each of the 100 percentiles.")
+    return countries

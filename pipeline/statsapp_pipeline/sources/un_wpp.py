@@ -18,10 +18,13 @@ HOW = "Download it from https://population.un.org/wpp/downloads (CSV format) and
 
 INDICATORS = "WPP2024_Demographic_Indicators_Medium.csv.gz"
 POP_AGE = "WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz"
+# Estimates for past years, for "then and now": where the same age stood THEN_YEARS ago.
+POP_AGE_PAST = "WPP2024_PopulationBySingleAgeSex_Medium_1950-2023.csv.gz"
+THEN_YEARS = 20
 LIFE = {"B": "WPP2024_Life_Table_Complete_Medium_Both_2024-2100.csv.gz",
         "F": "WPP2024_Life_Table_Complete_Medium_Female_2024-2100.csv.gz",
         "M": "WPP2024_Life_Table_Complete_Medium_Male_2024-2100.csv.gz"}
-MANUAL = [INDICATORS, POP_AGE, *LIFE.values()]  # the next revision (WPP 2026) has new file names: update these
+MANUAL = [INDICATORS, POP_AGE, POP_AGE_PAST, *LIFE.values()]  # the next revision (WPP 2026) has new file names: update these
 
 
 def read(path, columns, keep) -> pd.DataFrame:
@@ -48,10 +51,24 @@ def build(ctx) -> None:
     ind = read(ctx.manual(INDICATORS, HOW), loc + ["TPopulation1July", "Births", "TFR", "MAC", "LEx"], lambda c: c["Time"].between(FIRST, LAST))
     ages = read(ctx.manual(POP_AGE, HOW), loc + ["AgeGrpStart", "PopMale", "PopFemale"], lambda c: c["Time"] == year)
     tables = {s: read(ctx.manual(name, HOW), loc + ["AgeGrpStart", "lx", "ex"], lambda c: c["Time"] == year) for s, name in LIFE.items()}
-    build_from(ctx, ind, ages, tables, year)
+    then = year - THEN_YEARS
+    ages_then = read(ctx.manual(POP_AGE_PAST if then <= 2023 else POP_AGE, HOW), loc + ["AgeGrpStart", "PopMale", "PopFemale"], lambda c: c["Time"] == then)
+    build_from(ctx, ind, ages, tables, year, ages_then)
 
 
-def build_from(ctx, ind: pd.DataFrame, ages: pd.DataFrame, tables: dict[str, pd.DataFrame], year: int) -> None:
+def age_groups(ages: pd.DataFrame) -> dict:
+    """{code: {m: [101], f: [101]}} in thousands, age 100 = 100 and over."""
+    groups = {}
+    for code, rows in ages.groupby("code"):
+        rows = rows.set_index("AgeGrpStart").reindex(range(101)).fillna(0)
+        groups[code] = {"m": [round(float(v), 3) for v in rows["PopMale"]], "f": [round(float(v), 3) for v in rows["PopFemale"]]}
+    if "WLD" not in groups:
+        raise PipelineError("The population-by-age file has no World rows")
+    return groups
+
+
+def build_from(ctx, ind: pd.DataFrame, ages: pd.DataFrame, tables: dict[str, pd.DataFrame], year: int,
+               ages_then: pd.DataFrame | None = None) -> None:
     names = ind.drop_duplicates("code").set_index("code")["Location"].to_dict()
     names["WLD"] = "World"
     series = {}
@@ -65,13 +82,11 @@ def build_from(ctx, ind: pd.DataFrame, ages: pd.DataFrame, tables: dict[str, pd.
     ctx.write("world.wpp.indicators", {"first": FIRST, "last": LAST, "countries": dict(sorted(names.items())), "series": series},
               year=2024, note="Estimates to 2023, medium-variant projections after.")
 
-    groups = {}
-    for code, rows in ages.groupby("code"):
-        rows = rows.set_index("AgeGrpStart").reindex(range(101)).fillna(0)
-        groups[code] = {"m": [round(float(v), 3) for v in rows["PopMale"]], "f": [round(float(v), 3) for v in rows["PopFemale"]]}
-    if "WLD" not in groups:
-        raise PipelineError("The population-by-age file has no World rows")
-    ctx.write("world.wpp.pop_age", {"year": year, "groups": groups}, year=year, note="Thousands of people at 1 July, by single year of age (100 = 100+).")
+    ctx.write("world.wpp.pop_age", {"year": year, "groups": age_groups(ages)}, year=year, note="Thousands of people at 1 July, by single year of age (100 = 100+).")
+    if ages_then is not None:
+        then = year - THEN_YEARS
+        ctx.write("world.wpp.pop_age_then", {"year": then, "groups": age_groups(ages_then)}, year=then,
+                  note=f"Thousands of people at 1 July {then} ({THEN_YEARS} years before {year}), by single year of age (100 = 100+).")
 
     by_code: dict[str, dict] = {}
     for sex, df in tables.items():

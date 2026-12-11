@@ -8,6 +8,7 @@
     "kind": "global_income",
     "datasets": [
       "world.pip.percentiles",
+      "world.pip.percentiles_then",
       "world.wdi",
       "world.wpp.indicators"
     ],
@@ -60,6 +61,9 @@
     "params": {
       "climb": true,
       "pip": "world.pip.percentiles",
+      "then": {
+        "pip": "world.pip.percentiles_then"
+      },
       "wdi": "world.wdi",
       "wpp": "world.wpp.indicators",
       "country": "country",
@@ -79,6 +83,13 @@
             "{ownRank}"
           ],
           "when": "own"
+        },
+        {
+          "stat": [
+            "Same income in {thenYear}",
+            "{rankThen}"
+          ],
+          "when": "then"
         },
         [
           "World median",

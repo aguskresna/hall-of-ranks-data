@@ -118,7 +118,8 @@
     "question": "How many Indonesians are older than you?",
     "kind": "age_rank",
     "datasets": [
-      "world.wpp.pop_age"
+      "world.wpp.pop_age",
+      "world.wpp.pop_age_then"
     ],
     "inputs": [
       {
@@ -137,6 +138,13 @@
         "groups",
         "IDN"
       ],
+      "then": {
+        "dataset": "world.wpp.pop_age_then",
+        "stat": [
+          "Same age in {thenYear}",
+          "Older than {youngerThen}"
+        ]
+      },
       "birthDate": "birthDate",
       "place": "in Indonesia"
     },

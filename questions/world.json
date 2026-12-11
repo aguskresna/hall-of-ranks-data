@@ -8,6 +8,7 @@
     "kind": "age_rank",
     "datasets": [
       "world.wpp.pop_age",
+      "world.wpp.pop_age_then",
       "world.wpp.indicators"
     ],
     "inputs": [
@@ -49,6 +50,13 @@
         "groups",
         "{place}"
       ],
+      "then": {
+        "dataset": "world.wpp.pop_age_then",
+        "stat": [
+          "Same age in {thenYear}",
+          "Older than {youngerThen}"
+        ]
+      },
       "birthDate": "birthDate",
       "place": {
         "input": "place",

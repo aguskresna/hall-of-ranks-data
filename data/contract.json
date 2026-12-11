@@ -207,6 +207,11 @@
       "description": "Population by single year of age and sex for the current year.",
       "schema": "{year, groups:{'<ISO3|WLD>': {m:[101, thousands], f:[101, thousands]}}}"
     },
+    "world.wpp.pop_age_then": {
+      "sources": ["un_wpp"], "kind": "table", "file": "world/wpp_population_by_age_then.json",
+      "description": "Population by single year of age and sex 20 years before the current year (UN estimates).",
+      "schema": "{year, groups:{'<ISO3|WLD>': {m:[101, thousands], f:[101, thousands]}}}"
+    },
     "world.wpp.lifetable": {
       "sources": ["un_wpp"], "kind": "lifetable", "file": "world/lifetable/{shard}.json", "sharded": true,
       "description": "Complete life tables for the current year. Sharded by ISO3 country code.",
@@ -216,6 +221,11 @@
       "sources": ["worldbank_pip"], "kind": "quantiles", "file": "world/pip_percentiles.json",
       "description": "Income or consumption per person per day (2021 PPP dollars), 100 percentiles per country, latest survey year.",
       "schema": "{unit:'2021 PPP $ per person per day', p:[1..99], countries:{'<ISO3>': {year, welfare:'income'|'consumption', pop, q:[99 cut points at positions p], m:[100 percentile means]}}}"
+    },
+    "world.pip.percentiles_then": {
+      "sources": ["worldbank_pip"], "kind": "quantiles", "file": "world/pip_percentiles_then.json",
+      "description": "The same percentiles 20 years before the current year: each country's survey nearest that year (within 3 years), weighted by its population that year.",
+      "schema": "{unit:'2021 PPP $ per person per day', p:[1..99], year, countries:{'<ISO3>': {year, welfare:'income'|'consumption', pop, q:[99 cut points at positions p], m:[100 percentile means]}}}"
     },
     "world.wdi": {
       "sources": ["worldbank_wdi"], "kind": "table", "file": "world/wdi.json",

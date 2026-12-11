@@ -2472,6 +2472,12 @@
             "WLD": "di dunia"
           },
           "default": "di {label.place}"
+        },
+        "then": {
+          "stat": [
+            "Umur yang sama pada {thenYear}",
+            "Lebih tua daripada {youngerThen}"
+          ]
         }
       },
       "text": {
@@ -2536,6 +2542,12 @@
           {
             "stat": [
               "Kedudukan anda di {name}",
+              null
+            ]
+          },
+          {
+            "stat": [
+              "Pendapatan yang sama pada {thenYear}",
               null
             ]
           },
@@ -3863,7 +3875,13 @@
         }
       },
       "params": {
-        "place": "di Indonesia"
+        "place": "di Indonesia",
+        "then": {
+          "stat": [
+            "Umur yang sama pada {thenYear}",
+            "Lebih tua daripada {youngerThen}"
+          ]
+        }
       },
       "text": {
         "headline": "Lebih tua daripada {younger}",

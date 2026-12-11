@@ -95,7 +95,7 @@ EXAMPLES = {
     "rankFrom": "6,100,000", "rankTo": "6,300,000", "rankOf": "20,400,000",
     "climbTop": "25%", "climbValue": "$66,000", "climbGap": "$6,000", "climbPlaces": "1,200,000",
     "climbNext": "Bachelor's degree", "climbPct": "71%",
-    "tfrThen": "2.5", "thenYear": "2006", "compareThen": "0.5 below average",
+    "tfrThen": "2.5", "thenYear": "2006", "compareThen": "0.5 below average", "youngerThen": "58%", "rankThen": "Top 15%",
 }
 # Amounts, in each mode's currency.
 MONEY = {

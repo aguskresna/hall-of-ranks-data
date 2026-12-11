@@ -161,6 +161,14 @@ def test_un_wpp(make_ctx, read):
     assert set(lt) == {"B", "F", "M"} and lt["B"]["ages"][-1] == 100
 
 
+def test_un_wpp_then_year(make_ctx, read):
+    ind, ages, life = wpp_frames()
+    past = wpp_frames(2006)[1].assign(PopMale=lambda d: d["PopMale"] * 2)
+    un_wpp.build_from(make_ctx("un_wpp"), ind, ages, life, 2026, past)
+    then = read(make_ctx.data, "world.wpp.pop_age_then")["data"]
+    assert then["year"] == 2006 and then["groups"]["IDN"]["m"][0] == 20.0 and len(then["groups"]["WLD"]["f"]) == 101
+
+
 def test_pip_thresholds_and_population(make_ctx, read):
     rows = []
     for iso in ("IDN", "MYS"):
@@ -175,6 +183,25 @@ def test_pip_thresholds_and_population(make_ctx, read):
     c = read(make_ctx.data, "world.pip.percentiles")["data"]["countries"]
     assert c["IDN"]["welfare"] == "consumption" and len(c["IDN"]["q"]) == 99 and ascending(c["IDN"]["q"])
     assert c["IDN"]["q"][49] == pytest.approx(5.0) and len(c["IDN"]["m"]) == 100 and c["IDN"]["pop"] == (3 * 1000 + 2023) * 1000
+
+
+def test_pip_then_picks_the_survey_nearest_the_year(make_ctx, read):
+    rows = []
+    for iso, years in (("IDN", (2004, 2007, 2023)), ("MYS", (1995, 2023))):
+        for y in years:
+            for p in range(1, 101):
+                rows.append({"country_code": iso, "year": y, "reporting_level": "national", "welfare_type": "income",
+                             "percentile": p, "avg_welfare": p * 0.1 + y / 1e4, "quantile": p * 0.1 + y / 1e4})
+    ctx = make_ctx("un_wpp")
+    un_wpp.build_from(ctx, *wpp_frames(), 2026)
+    wpp = read(make_ctx.data, "world.wpp.indicators")["data"]
+    worldbank_pip.build_from(make_ctx("worldbank_pip"), pd.DataFrame(rows), wpp, then_year=2006)
+    now = read(make_ctx.data, "world.pip.percentiles")["data"]["countries"]
+    then = read(make_ctx.data, "world.pip.percentiles_then")["data"]
+    assert now["IDN"]["year"] == 2023 and then["year"] == 2006
+    # 2007 is one year away, 2004 two; Malaysia has no survey within three years of 2006.
+    assert set(then["countries"]) == {"IDN"} and then["countries"]["IDN"]["year"] == 2007
+    assert then["countries"]["IDN"]["pop"] == (3 * 1000 + 2006) * 1000
 
 
 def test_wdi_keeps_only_cc_by_indicators(make_ctx, read, monkeypatch):
