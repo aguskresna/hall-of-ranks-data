@@ -21,6 +21,13 @@
       "us.births.daily"
     ]
   },
+  "bls_ce": {
+    "fingerprint": "a0fc4e8c500c2d064ac5e2d5b369a4431d67637a2de82a243b6331895720a04c",
+    "built": "2026-12-12T03:58:12+00:00",
+    "datasets": [
+      "us.ce.deciles"
+    ]
+  },
   "bls_cpi": {
     "fingerprint": "f9c841fbbc564d8dffd1cd895523cc0cd7bc65c3159f7d9517fc8f55d4b2e604",
     "built": "2026-12-10T16:59:22+00:00",
@@ -36,12 +43,14 @@
     ]
   },
   "bps": {
-    "fingerprint": "27ccbf0c70330374183a8559d6276c8fa37c08cfcc84932ec7384d5a37118ddb",
-    "built": "2026-12-10T19:50:35+00:00",
+    "fingerprint": "d699988b1cf6053fe7b560a97aa46c18e57b7a3d2d52e715339fba48ca2d8b09",
+    "built": "2026-12-12T03:57:49+00:00",
     "datasets": [
       "id.bps.poverty_line",
       "id.bps.wages",
-      "id.bps.cpi"
+      "id.bps.cpi",
+      "id.bps.provinces",
+      "id.bps.unemployment"
     ]
   },
   "cdc_wonder": {
@@ -75,17 +84,25 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "7beaa51987f85bffd70031e7ae49bee007b8cbc8262d5b7f5599241fdda4b68a",
-    "built": "2026-12-10T19:50:40+00:00",
+    "fingerprint": "c4a29a29f64be243b4e7569118b6e469d121d717d8ca9b52d6d3a2b7c4ce661f",
+    "built": "2026-12-12T03:57:52+00:00",
     "datasets": [
       "us.ahs.size"
     ]
   },
   "census_popest": {
-    "fingerprint": "9e7620eee99bd171efefc90525bd860ebd227a4e1e8a658647e24a76e58f90dd",
-    "built": "2026-12-10T19:50:46+00:00",
+    "fingerprint": "6025697b48b6ade1c94e332d0e58d9538bdeb3433d522c6dab4e89186d88e862",
+    "built": "2026-12-12T03:57:58+00:00",
     "datasets": [
       "us.census.pop_age"
+    ]
+  },
+  "census_surnames": {
+    "fingerprint": "9ff3d748606d20d364eae4712d47c6c0af9c783d5279d231357cd7c00114c20a",
+    "built": "2026-12-12T03:58:10+00:00",
+    "datasets": [
+      "us.census.surnames",
+      "us.census.surname_totals"
     ]
   },
   "cia_factbook": {
@@ -95,11 +112,32 @@
       "world.factbook.religion"
     ]
   },
+  "cps_voting": {
+    "fingerprint": "c96a746ea06dcbc1fb6ddd014cc1db2cf5a1bbd47b9f37d131bf30848f405e08",
+    "built": "2026-12-12T03:58:12+00:00",
+    "datasets": [
+      "us.cps.voting"
+    ]
+  },
   "datagovmy_births": {
     "fingerprint": "4d151c131305957a828e0d62b908c5980535d3d74736f61bff049416d61d0229",
     "built": "2026-11-10T15:49:50+00:00",
     "datasets": [
       "my.births.daily"
+    ]
+  },
+  "datagovmy_cars": {
+    "fingerprint": "f904c8258c00c6acfb3401a505a44e95a5f5d39937d2e8ca94455bd60dc4327f",
+    "built": "2026-12-12T03:57:47+00:00",
+    "datasets": [
+      "my.cars"
+    ]
+  },
+  "datagovmy_fuel": {
+    "fingerprint": "0aea0fd327033e919a67f01a88deaca6d8cd4a9ddbf2e44dd664d3f519948a0d",
+    "built": "2026-12-12T03:57:49+00:00",
+    "datasets": [
+      "my.fuel"
     ]
   },
   "fed_scf": {
@@ -114,6 +152,13 @@
     "built": "2026-11-25T11:29:06+00:00",
     "datasets": [
       "us.fhfa.hpi"
+    ]
+  },
+  "ilostat": {
+    "fingerprint": "547fec7aa5b402397460f8cf7130ba4037a9ac9e6bca1b6ffacd9dfb836bfa8d",
+    "built": "2026-12-12T03:58:01+00:00",
+    "datasets": [
+      "world.ilo.earnings"
     ]
   },
   "nchs_births_history": {
@@ -161,14 +206,19 @@
     ]
   },
   "opendosm": {
-    "fingerprint": "1128510a5bf2f42dd5ab9e1eef9089eba17922f659077b712efd21e0bc1105d0",
-    "built": "2026-12-10T16:59:19+00:00",
+    "fingerprint": "fd34f98daad0aa6b106dada256f88400f76191d61d767e51bac6247d033c7ade",
+    "built": "2026-12-12T03:57:42+00:00",
     "datasets": [
       "my.hies.percentile",
       "my.wages",
       "my.population",
       "my.lifetables",
-      "my.cpi"
+      "my.cpi",
+      "my.formal_wages",
+      "my.life_expectancy",
+      "my.hies.district",
+      "my.marriage_age",
+      "my.labour"
     ]
   },
   "un_wpp": {
