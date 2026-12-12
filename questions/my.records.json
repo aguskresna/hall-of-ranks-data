@@ -1425,7 +1425,7 @@
             "nowPrice"
           ]
         ],
-        "unit": "number"
+        "unit": "price"
       },
       "caveats": [
         {
