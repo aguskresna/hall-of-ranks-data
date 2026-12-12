@@ -747,6 +747,14 @@
             "Malaysia": "Malaysia"
           },
           "default": "{label.state}"
+        },
+        "ageWords": {
+          "input": "ageGroup",
+          "map": {
+            "<20": "under 20",
+            "65+": "65 and over"
+          },
+          "default": "{label.ageGroup}"
         }
       },
       "main": {
@@ -761,7 +769,7 @@
           "sectorKey",
           "ageKey"
         ],
-        "label": "Aged {label.ageGroup} {inSector}"
+        "label": "Aged {ageWords} {inSector}"
       },
       "others": [
         {
@@ -778,7 +786,7 @@
     },
     "text": {
       "headline": "{ratio} the median",
-      "sentence": "You earn {ratioNum} times the median monthly pay of formal-sector employees aged {label.ageGroup} {inSector}, which is {typical}.",
+      "sentence": "You earn {ratioNum} times the median monthly pay of formal-sector employees aged {ageWords} {inSector}, which is {typical}.",
       "caveats": [
         "Formal-sector employees are those paying into the EPF; medians are DOSM's for the latest month published.",
         "Wage tables give medians, not full distributions, so this is a ratio rather than a rank.",
@@ -999,8 +1007,8 @@
     "id": "my-district-income",
     "mode": "my",
     "topic": "money",
-    "title": "Income in your district",
-    "question": "How does your household income compare with your district's?",
+    "title": "Income by district",
+    "question": "How does your household income compare with a district's?",
     "kind": "pay_vs_typical",
     "datasets": [
       "my.hies.district"
@@ -1091,8 +1099,8 @@
     "id": "my-district-spending",
     "mode": "my",
     "topic": "home",
-    "title": "Spending in your district",
-    "question": "Does your household spend more than others in your district?",
+    "title": "Spending by district",
+    "question": "Does your household spend more than others in a district?",
     "kind": "pay_vs_typical",
     "datasets": [
       "my.hies.district"
@@ -1418,13 +1426,22 @@
           ]
         ],
         "unit": "number"
-      }
+      },
+      "caveats": [
+        {
+          "text": "Until 30 September 2025 RON95 sold at RM2.05 a litre to everyone; since then eligible Malaysians pay the BUDI95 price and everyone else the RON95 price shown here.",
+          "input": "fuel",
+          "in": [
+            "ron95",
+            "ron95_budi95"
+          ]
+        }
+      ]
     },
     "text": {
       "headline": "{times} the {in.year} price",
       "sentence": "{label.fuel} averaged {thenPrice} a litre in {in.year}; in the week of {date} it cost {nowPrice}.",
       "caveats": [
-        "Until 30 September 2025 RON95 sold at RM2.05 a litre to everyone; since then eligible Malaysians pay the BUDI95 price and everyone else the RON95 price shown here.",
         "Year figures are the average of that year's weekly prices."
       ]
     }

@@ -15,8 +15,8 @@
         "type": "number",
         "label": "Birth year",
         "default": 1990,
-        "min": 1920,
-        "max": 2026
+        "min": 1926,
+        "max": 2024
       }
     ],
     "params": {
@@ -25,9 +25,9 @@
         "total"
       ],
       "layout": "single",
-      "method": "age",
+      "method": "bornIn",
       "birthYear": "birthYear",
-      "rangeError": "Pick a birth year between 100 years ago and this year.",
+      "rangeError": "Pick a birth year between {from} and {to}.",
       "births": {
         "dataset": "us.nchs.births_history",
         "path": [

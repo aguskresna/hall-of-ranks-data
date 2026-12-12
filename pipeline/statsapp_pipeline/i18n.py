@@ -52,7 +52,7 @@ STRUCTURAL = {
     "unit", "product", "fallbackOrder", "all", "labels", "online", "from", "to", "year", "years",
     "group", "state", "sexKeys", "spreadFormat", "valueFormat", "round", "clamp", "at", "upTo",
     "below", "invalid", "allowEmpty", "limit", "after", "home", "grid", "method", "parts", "counts", "part", "climb", "climbMax", "yearsBack", "thenYears", "labelCase",
-    "countScale", "flags",
+    "countScale", "flags", "in",
 }
 # Strings under these keys are text even when they look like a code ("US").
 TEXT_KEYS = {"place", "people", "prefix"}

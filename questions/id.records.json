@@ -79,7 +79,15 @@
         "partPhrases": {
           "job": {
             "all": "",
-            "_": "in {value} "
+            "_": "in {value} ",
+            "Professional, technical and related workers": "in professional and technical jobs ",
+            "Administrative and managerial workers": "in administrative and managerial jobs ",
+            "Clerical and related workers": "in clerical jobs ",
+            "Sales workers": "in sales jobs ",
+            "Service workers": "in service jobs ",
+            "Agricultural, forestry, hunting and fishery workers": "in farming, forestry, hunting and fishing ",
+            "Production and transport equipment operators and labourers": "in production and transport jobs ",
+            "Other": "in other jobs "
           }
         },
         "label": "Employees {jobPhrase}in {place}"
@@ -243,7 +251,7 @@
     "mode": "id",
     "topic": "education",
     "title": "Years of schooling",
-    "question": "How do your years of schooling compare with your province's?",
+    "question": "How do your years of schooling compare with the provinces you pick?",
     "kind": "compare_set",
     "datasets": [
       "id.bps.provinces"
@@ -305,6 +313,16 @@
         "summary": {
           "many": "Adults aged 25 and over average the most years of schooling in {firstLabel} ({first}) and the fewest in {lastLabel} ({last}).",
           "one": "Adults aged 25 and over in {firstLabel} average {first} years of schooling."
+        },
+        "standingHead": {
+          "none": "Below all {total}",
+          "some": "Above {fewer} of {total}",
+          "every": "Above all {total}"
+        },
+        "standing": {
+          "none": "With {you} years of schooling, you've had less than the average adult in every place you picked.",
+          "some": "With {you} years of schooling, you've had more than the average adult in {fewer} of the {total} places you picked.",
+          "every": "With {you} years of schooling, you've had more than the average adult in every place you picked."
         }
       },
       "bars": {
@@ -313,8 +331,8 @@
       }
     },
     "text": {
-      "headline": "Above {fewer} of {total}",
-      "sentence": "With {you} years of schooling, you've had more than the average adult in {fewer} of the {total} places you picked. {summary}",
+      "headline": "{standingHead}",
+      "sentence": "{standing} {summary}",
       "caveats": [
         "Years of schooling count completed school years: six for primary, nine through junior secondary, twelve through senior secondary."
       ]
@@ -366,7 +384,7 @@
       {
         "key": "ageGroup",
         "type": "select",
-        "label": "Age group",
+        "label": "Also show the rate for ages",
         "options": [
           [
             "15-19",
@@ -505,7 +523,7 @@
     "mode": "id",
     "topic": "home",
     "title": "Owning your home",
-    "question": "How many households in your province own their home?",
+    "question": "How many households in a province own their home?",
     "kind": "item_record",
     "datasets": [
       "id.bps.provinces"
@@ -586,8 +604,8 @@
     "id": "id-online",
     "mode": "id",
     "topic": "time",
-    "title": "Online in your province",
-    "question": "How many people in your province use the internet?",
+    "title": "Online by province",
+    "question": "How many people in a province use the internet?",
     "kind": "item_record",
     "datasets": [
       "id.bps.provinces"

@@ -404,7 +404,7 @@
         }
       },
       "params": {
-        "rangeError": "Pilih tahun lahir antara 100 tahun lalu dan tahun ini.",
+        "rangeError": "Pilih tahun lahir antara {from} dan {to}.",
         "birthsLine": " {births} bayi lahir di AS pada tahun itu.",
         "caveats": [
           {
@@ -812,7 +812,7 @@
         ]
       },
       "text": {
-        "sentence": "Hanya {share} daripada {everyone} {people} di AS yang sekurang-kurangnya setinggi anda, berpendapatan sekurang-kurangnya sebanyak anda dan berpendidikan sekurang-kurangnya setinggi anda.",
+        "sentence": "{share} daripada {everyone} {people} di AS sekurang-kurangnya setinggi anda, berpendapatan sekurang-kurangnya sebanyak anda dan berpendidikan sekurang-kurangnya setinggi anda.",
         "odds": "Pilih seorang yang sama jantina dan umur dengan anda secara rawak: ada {share} peluang dia menyamai atau mengatasi anda dalam ketiga-tiga perkara itu."
       }
     },
@@ -834,7 +834,7 @@
         "edu": {
           "label": "Pendidikan",
           "options": {
-            "0": "Tidak tamat sekolah menengah",
+            "0": "Mana-mana pendidikan",
             "1": "Sekolah menengah",
             "2": "Sebahagian kolej",
             "3": "Ijazah sarjana muda",
@@ -923,7 +923,8 @@
               "white": "kulit putih ",
               "black": "kulit hitam ",
               "asian": "Asia ",
-              "hispanic": "Hispanik "
+              "hispanic": "Hispanik ",
+              "other": "kaum lain atau berbilang kaum "
             }
           },
           "eduWords": {
@@ -944,8 +945,8 @@
       }
     },
     "us-singles-near-you": {
-      "title": "Bujang di sekitar anda",
-      "question": "Berapa ramai orang bujang dalam julat umur pilihan anda di tempat anda tinggal?",
+      "title": "Bujang mengikut negeri",
+      "question": "Berapa ramai orang bujang dalam julat umur pilihan anda, di AS atau sesebuah negeri?",
       "inputs": {
         "seeking": {
           "label": "Mencari",
@@ -1029,7 +1030,10 @@
             null
           ]
         ],
-        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} pasangan yang tinggal bersama, dikira dari jurang umur paling besar."
+        "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} pasangan yang tinggal bersama, dikira dari jurang umur paling besar.",
+        "caveats": [
+          "Mengira pasangan berlainan jantina yang tinggal bersama, berkahwin atau tidak."
+        ]
       }
     },
     "us-marriage-timing": {
@@ -1265,7 +1269,8 @@
       "question": "Adakah simpanan persaraan anda mendahului orang seusia anda?",
       "inputs": {
         "savings": {
-          "label": "Simpanan persaraan"
+          "label": "Simpanan persaraan isi rumah",
+          "help": "Bagi seluruh isi rumah anda: tinjauan ini mengira isi rumah."
         },
         "age": {
           "label": "Umur",
@@ -1313,7 +1318,8 @@
           "unit": "tahun"
         },
         "mortgage": {
-          "label": "Baki pinjaman rumah"
+          "label": "Baki pinjaman rumah",
+          "help": "Bagi seluruh isi rumah anda: tinjauan ini mengira isi rumah."
         },
         "education": {
           "label": "Pinjaman pelajaran"
@@ -1518,7 +1524,8 @@
         ],
         "caveats": [
           "Tinjauan ini merekodkan keluasan lantai dalam kelas saiz, jadi rumah dalam satu kelas dianggap tersebar sama rata.",
-          "Mengira rumah berpenghuni yang saiznya dilaporkan."
+          "Mengira rumah berpenghuni yang saiznya dilaporkan.",
+          "Kelas saiz dalam kaki persegi, seperti yang diterbitkan oleh tinjauan."
         ],
         "rank": "Kedudukan anda: antara ke-{rankFrom} hingga ke-{rankTo} daripada {rankOf} {group}, dikira dari rumah paling besar."
       }
@@ -1906,7 +1913,8 @@
           "unit": "tahun"
         },
         "debt": {
-          "label": "Baki pinjaman pelajaran"
+          "label": "Baki pinjaman pelajaran isi rumah",
+          "help": "Bagi seluruh isi rumah anda: tinjauan ini mengira isi rumah."
         }
       },
       "params": {
@@ -2745,7 +2753,7 @@
         }
       },
       "text": {
-        "sentence": "Semasa anda lahir pada {v.birthYear}, {name} mempunyai {then} penduduk. Pada {thisYear} jumlahnya kira-kira {today}, iaitu {ratio} kali ganda.",
+        "sentence": "Semasa anda lahir pada {v.birthYear}, {name} mempunyai {then} penduduk. Pada {thisYear} jumlahnya kira-kira {today}, iaitu {ratio} kali angka {v.birthYear}.",
         "stats": [
           [
             "Bayi yang lahir di sana sejak {v.birthYear}",
@@ -2755,14 +2763,14 @@
       }
     },
     "world-family-size": {
-      "title": "Saiz keluarga berbanding negara anda",
-      "question": "Bagaimana saiz keluarga anda berbanding negara anda?",
+      "title": "Saiz keluarga berbanding sesebuah negara",
+      "question": "Bagaimana saiz keluarga anda berbanding sesebuah negara?",
       "inputs": {
         "kids": {
           "label": "Anak anda"
         },
         "country": {
-          "label": "Negara"
+          "label": "Bandingkan dengan"
         }
       },
       "params": {
@@ -2861,8 +2869,8 @@
       }
     },
     "world-parenthood-age": {
-      "title": "Umur menjadi ibu bapa berbanding negara anda",
-      "question": "Adakah anda lebih tua atau lebih muda daripada kebanyakan ibu di negara anda?",
+      "title": "Umur menjadi ibu bapa berbanding sesebuah negara",
+      "question": "Adakah anda lebih tua atau lebih muda daripada purata ibu di sesebuah negara?",
       "inputs": {
         "age": {
           "label": "Umur anda semasa anak anda lahir",
@@ -2872,7 +2880,7 @@
           "label": "Tahun anak anda lahir"
         },
         "country": {
-          "label": "Negara"
+          "label": "Bandingkan dengan"
         }
       },
       "params": {
@@ -3239,7 +3247,7 @@
       "question": "Berapakah nilai gaji anda di negara lain?",
       "inputs": {
         "home": {
-          "label": "Tempat anda memperolehnya"
+          "label": "Tempat anda tinggal dan berbelanja"
         },
         "salary": {
           "label": "Gaji tahunan"
@@ -3274,8 +3282,8 @@
       }
     },
     "world-ai-use": {
-      "title": "Penggunaan AI di negara anda",
-      "question": "Sejauh manakah negara anda menggunakan AI berbanding negara lain?",
+      "title": "Penggunaan AI mengikut negara",
+      "question": "Sejauh manakah sesebuah negara menggunakan AI berbanding negara lain?",
       "inputs": {
         "country": {
           "label": "Negara"
@@ -3333,11 +3341,17 @@
         },
         "bars": {
           "title": "Jam sebenar bekerja bagi setiap pekerja, setahun"
+        },
+        "phrases": {
+          "standing": {
+            "none": "Itu kurang daripada pekerja biasa di setiap satu daripada {total} negara OECD.",
+            "some": "Itu lebih daripada pekerja biasa di {fewer} daripada {total} negara OECD.",
+            "every": "Itu lebih daripada pekerja biasa di setiap satu daripada {total} negara OECD."
+          }
         }
       },
       "text": {
         "headline": "{you} jam setahun",
-        "sentence": "Itu lebih daripada pekerja biasa di {fewer} daripada {total} negara OECD.",
         "caveats": [
           "Purata negara termasuk pekerja separuh masa dan cuti, jadi ia lebih rendah daripada jadual sepenuh masa."
         ]
@@ -3968,7 +3982,7 @@
     },
     "id-spending-rank": {
       "title": "Kedudukan perbelanjaan mengikut wilayah",
-      "question": "Bagaimana perbelanjaan anda berbanding orang lain di wilayah anda?",
+      "question": "Bagaimana perbelanjaan anda berbanding orang lain di sesebuah wilayah?",
       "inputs": {
         "spending": {
           "label": "Perbelanjaan anda seorang, sebulan"
@@ -4025,7 +4039,15 @@
         "main": {
           "partPhrases": {
             "job": {
-              "_": "dalam {value} "
+              "_": "dalam {value} ",
+              "Professional, technical and related workers": "dalam pekerjaan profesional dan teknikal ",
+              "Administrative and managerial workers": "dalam pekerjaan pentadbiran dan pengurusan ",
+              "Clerical and related workers": "dalam pekerjaan perkeranian ",
+              "Sales workers": "dalam pekerjaan jualan ",
+              "Service workers": "dalam pekerjaan perkhidmatan ",
+              "Agricultural, forestry, hunting and fishery workers": "dalam pertanian, perhutanan, pemburuan dan perikanan ",
+              "Production and transport equipment operators and labourers": "dalam pekerjaan pengeluaran dan pengangkutan ",
+              "Other": "dalam pekerjaan lain "
             }
           },
           "label": "Pekerja {jobPhrase}di {place}"
@@ -4465,8 +4487,8 @@
       }
     },
     "world-born-vs-now": {
-      "title": "Negara anda dahulu dan kini",
-      "question": "Bagaimana negara anda berubah sejak anda lahir?",
+      "title": "Sesebuah negara dahulu dan kini",
+      "question": "Bagaimana sesebuah negara, atau dunia, berubah sejak anda lahir?",
       "inputs": {
         "birthYear": {
           "label": "Tahun lahir"
@@ -4512,17 +4534,17 @@
       }
     },
     "world-pay-vs-average": {
-      "title": "Gaji berbanding purata negara anda",
-      "question": "Bagaimana gaji anda berbanding purata pekerja di tempat anda tinggal?",
+      "title": "Gaji anda berbanding purata sesebuah negara",
+      "question": "Bagaimana gaji anda berbanding purata gaji pekerja di negara yang anda pilih?",
       "inputs": {
         "country": {
-          "label": "Tempat anda bekerja"
+          "label": "Bandingkan dengan purata di"
         },
         "salary": {
-          "label": "Gaji bulanan sebelum cukai"
+          "label": "Gaji bulanan anda sebelum cukai"
         },
         "sex": {
-          "label": "Bandingkan dengan",
+          "label": "Pekerja",
           "options": {
             "T": "Semua orang",
             "F": "Wanita",
@@ -4573,13 +4595,14 @@
         "caveats": [
           "Segelintir orang berpendapatan tinggi menaikkan purata, jadi kebanyakan pekerja berpendapatan di bawahnya.",
           "Purata dalam mata wang tempatan bagi {year}; gaji dan harga mungkin telah berubah sejak itu.",
-          "ILO hanya menerbitkan purata setiap negara, bukan taburan gaji, jadi ini membandingkan anda dengan purata; ia tidak boleh menentukan kedudukan anda."
+          "ILO hanya menerbitkan purata setiap negara, bukan taburan gaji, jadi ini membandingkan anda dengan purata; ia tidak boleh menentukan kedudukan anda.",
+          "Gaji dalam mata wang lain ditukar pada kadar pertukaran yang disertakan dengan aplikasi; harga berbeza antara negara, jadi ini tidak membandingkan apa yang boleh dibeli dengan gaji anda."
         ]
       }
     },
     "world-online-then-now": {
       "title": "Dalam talian dahulu dan kini",
-      "question": "Berapa ramai orang di negara anda dalam talian dahulu, dan kini?",
+      "question": "Berapa ramai orang di sesebuah negara dalam talian dahulu, dan kini?",
       "inputs": {
         "country": {
           "label": "Negara"
@@ -4686,7 +4709,7 @@
       },
       "text": {
         "headline": "Lebih tua daripada {pct}",
-        "odds": "Pilih secara rawak salah seorang {group} pada tahun itu: ada peluang {chanceAbove} dia lebih tua daripada anda semasa berkahwin.",
+        "odds": "Pilih secara rawak salah seorang {group} pada tahun terkini: ada peluang {chanceAbove} dia lebih tua daripada anda semasa berkahwin.",
         "sentence": "Anda berkahwin lebih tua daripada kira-kira {pct} {group} pada tahun terkini, dan lebih muda daripada {pctAbove}.",
         "caveats": [
           "Mengira perkahwinan yang didaftarkan pada tahun itu, sama ada perkahwinan pertama atau perkahwinan semula.",
@@ -4695,8 +4718,8 @@
       }
     },
     "my-jobless-odds": {
-      "title": "Pengangguran di tempat anda",
-      "question": "Berapa ramai orang seperti anda yang mahu bekerja tetapi tidak mendapat kerja?",
+      "title": "Pengangguran mengikut negeri",
+      "question": "Berapa ramai orang yang mahu bekerja tetapi tidak mendapat kerja, mengikut negeri?",
       "inputs": {
         "sex": {
           "label": "Untuk",
@@ -4779,10 +4802,16 @@
             "map": {
               "Malaysia": "Malaysia"
             }
+          },
+          "ageWords": {
+            "map": {
+              "<20": "bawah 20",
+              "65+": "65 ke atas"
+            }
           }
         },
         "main": {
-          "label": "Berumur {label.ageGroup} {inSector}"
+          "label": "Berumur {ageWords} {inSector}"
         },
         "others": [
           {
@@ -4794,7 +4823,7 @@
       },
       "text": {
         "headline": "{ratio} median",
-        "sentence": "Anda berpendapatan {ratioNum} kali gaji bulanan median pekerja sektor formal berumur {label.ageGroup} {inSector}, iaitu {typical}.",
+        "sentence": "Anda berpendapatan {ratioNum} kali gaji bulanan median pekerja sektor formal berumur {ageWords} {inSector}, iaitu {typical}.",
         "caveats": [
           "Pekerja sektor formal ialah mereka yang mencarum kepada KWSP; median daripada DOSM bagi bulan terkini yang diterbitkan.",
           "Jadual gaji memberi median, bukan taburan penuh, jadi ini nisbah, bukan kedudukan.",
@@ -4892,8 +4921,8 @@
       }
     },
     "my-district-income": {
-      "title": "Pendapatan di daerah anda",
-      "question": "Bagaimana pendapatan isi rumah anda berbanding daerah anda?",
+      "title": "Pendapatan mengikut daerah",
+      "question": "Bagaimana pendapatan isi rumah anda berbanding sesebuah daerah?",
       "inputs": {
         "income": {
           "label": "Pendapatan isi rumah sebulan"
@@ -4933,8 +4962,8 @@
       }
     },
     "my-district-spending": {
-      "title": "Perbelanjaan di daerah anda",
-      "question": "Adakah isi rumah anda berbelanja lebih daripada isi rumah lain di daerah anda?",
+      "title": "Perbelanjaan mengikut daerah",
+      "question": "Adakah isi rumah anda berbelanja lebih daripada isi rumah lain di sesebuah daerah?",
       "inputs": {
         "spending": {
           "label": "Perbelanjaan isi rumah sebulan"
@@ -5030,13 +5059,17 @@
               null
             ]
           ]
-        }
+        },
+        "caveats": [
+          {
+            "text": "Sehingga 30 September 2025 RON95 dijual pada RM2.05 seliter kepada semua orang; sejak itu rakyat Malaysia yang layak membayar harga BUDI95 dan orang lain membayar harga RON95 yang ditunjukkan di sini."
+          }
+        ]
       },
       "text": {
         "headline": "{times} harga {in.year}",
         "sentence": "{label.fuel} berpurata {thenPrice} seliter pada {in.year}; pada minggu {date} harganya {nowPrice}.",
         "caveats": [
-          "Sehingga 30 September 2025 RON95 dijual pada RM2.05 seliter kepada semua orang; sejak itu rakyat Malaysia yang layak membayar harga BUDI95 dan orang lain membayar harga RON95 yang ditunjukkan di sini.",
           "Angka tahunan ialah purata harga mingguan tahun itu."
         ]
       }
@@ -5072,7 +5105,7 @@
     },
     "id-schooling-rank": {
       "title": "Tempoh persekolahan",
-      "question": "Bagaimana tempoh persekolahan anda berbanding wilayah anda?",
+      "question": "Bagaimana tempoh persekolahan anda berbanding wilayah yang anda pilih?",
       "inputs": {
         "years": {
           "label": "Tempoh persekolahan anda",
@@ -5091,6 +5124,16 @@
           "summary": {
             "many": "Orang dewasa berumur 25 tahun ke atas bersekolah paling lama secara purata di {firstLabel} ({first}) dan paling singkat di {lastLabel} ({last}).",
             "one": "Orang dewasa berumur 25 tahun ke atas di {firstLabel} bersekolah purata {first} tahun."
+          },
+          "standingHead": {
+            "none": "Di bawah semua {total}",
+            "some": "Mengatasi {fewer} daripada {total}",
+            "every": "Mengatasi semua {total}"
+          },
+          "standing": {
+            "none": "Dengan {you} tahun persekolahan, anda bersekolah lebih singkat daripada purata orang dewasa di setiap tempat yang anda pilih.",
+            "some": "Dengan {you} tahun persekolahan, anda bersekolah lebih lama daripada purata orang dewasa di {fewer} daripada {total} tempat yang anda pilih.",
+            "every": "Dengan {you} tahun persekolahan, anda bersekolah lebih lama daripada purata orang dewasa di setiap tempat yang anda pilih."
           }
         },
         "bars": {
@@ -5098,8 +5141,6 @@
         }
       },
       "text": {
-        "headline": "Mengatasi {fewer} daripada {total}",
-        "sentence": "Dengan {you} tahun persekolahan, anda bersekolah lebih lama daripada purata orang dewasa di {fewer} daripada {total} tempat yang anda pilih. {summary}",
         "caveats": [
           "Tempoh persekolahan mengira tahun persekolahan yang tamat: enam untuk sekolah rendah, sembilan hingga sekolah menengah rendah, dua belas hingga sekolah menengah atas."
         ]
@@ -5121,7 +5162,7 @@
           }
         },
         "ageGroup": {
-          "label": "Kumpulan umur",
+          "label": "Tunjukkan juga kadar bagi umur",
           "options": {
             "60+": "60 ke atas"
           }
@@ -5165,7 +5206,7 @@
     },
     "id-own-home": {
       "title": "Memiliki rumah sendiri",
-      "question": "Berapa banyak isi rumah di wilayah anda yang memiliki rumah sendiri?",
+      "question": "Berapa banyak isi rumah di sesebuah wilayah yang memiliki rumah sendiri?",
       "inputs": {
         "province": {
           "label": "Wilayah"
@@ -5198,8 +5239,8 @@
       }
     },
     "id-online": {
-      "title": "Dalam talian di wilayah anda",
-      "question": "Berapa ramai orang di wilayah anda menggunakan internet?",
+      "title": "Dalam talian mengikut wilayah",
+      "question": "Berapa ramai orang di sesebuah wilayah menggunakan internet?",
       "inputs": {
         "province": {
           "label": "Wilayah"

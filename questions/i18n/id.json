@@ -404,7 +404,7 @@
         }
       },
       "params": {
-        "rangeError": "Pilih tahun lahir antara 100 tahun lalu dan tahun ini.",
+        "rangeError": "Pilih tahun lahir antara {from} dan {to}.",
         "birthsLine": " Ada {births} bayi yang lahir di AS pada tahun itu.",
         "caveats": [
           {
@@ -812,7 +812,7 @@
         ]
       },
       "text": {
-        "sentence": "Hanya {share} dari {everyone} {people} di AS yang setidaknya setinggi Anda, berpendapatan setidaknya sebesar Anda, dan berpendidikan setidaknya setinggi Anda.",
+        "sentence": "{share} dari {everyone} {people} di AS setidaknya setinggi Anda, berpendapatan setidaknya sebesar Anda, dan berpendidikan setidaknya setinggi Anda.",
         "odds": "Ambil satu orang secara acak yang jenis kelamin dan umurnya sama dengan Anda: ada peluang {share} dia menyamai atau melampaui Anda dalam ketiga hal itu."
       }
     },
@@ -834,7 +834,7 @@
         "edu": {
           "label": "Pendidikan",
           "options": {
-            "0": "Tidak tamat SMA",
+            "0": "Pendidikan apa pun",
             "1": "SMA",
             "2": "Pernah kuliah",
             "3": "Sarjana (S1)",
@@ -923,7 +923,8 @@
               "white": "kulit putih ",
               "black": "kulit hitam ",
               "asian": "Asia ",
-              "hispanic": "Hispanik "
+              "hispanic": "Hispanik ",
+              "other": "ras lain atau multiras "
             }
           },
           "eduWords": {
@@ -944,8 +945,8 @@
       }
     },
     "us-singles-near-you": {
-      "title": "Lajang di sekitar Anda",
-      "question": "Berapa banyak orang lajang dalam rentang umur pilihan Anda di tempat tinggal Anda?",
+      "title": "Lajang per negara bagian",
+      "question": "Berapa banyak orang lajang dalam rentang umur pilihan Anda, di AS atau suatu negara bagian?",
       "inputs": {
         "seeking": {
           "label": "Mencari",
@@ -1029,7 +1030,10 @@
             null
           ]
         ],
-        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} pasangan yang tinggal bersama, dihitung dari selisih umur terbesar."
+        "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} pasangan yang tinggal bersama, dihitung dari selisih umur terbesar.",
+        "caveats": [
+          "Menghitung pasangan beda jenis kelamin yang tinggal bersama, menikah atau tidak."
+        ]
       }
     },
     "us-marriage-timing": {
@@ -1265,7 +1269,8 @@
       "question": "Apakah tabungan pensiun Anda lebih besar daripada orang seusia Anda?",
       "inputs": {
         "savings": {
-          "label": "Tabungan pensiun"
+          "label": "Tabungan pensiun rumah tangga",
+          "help": "Untuk seluruh rumah tangga Anda: survei ini menghitung rumah tangga."
         },
         "age": {
           "label": "Umur",
@@ -1313,7 +1318,8 @@
           "unit": "tahun"
         },
         "mortgage": {
-          "label": "Sisa KPR"
+          "label": "Sisa KPR",
+          "help": "Untuk seluruh rumah tangga Anda: survei ini menghitung rumah tangga."
         },
         "education": {
           "label": "Pinjaman pendidikan"
@@ -1518,7 +1524,8 @@
         ],
         "caveats": [
           "Survei mencatat luas lantai per kelas luas, jadi di dalam satu kelas rumah dianggap tersebar merata.",
-          "Menghitung rumah berpenghuni yang luasnya dilaporkan."
+          "Menghitung rumah berpenghuni yang luasnya dilaporkan.",
+          "Kelas ukuran dalam kaki persegi, sebagaimana diterbitkan survei."
         ],
         "rank": "Peringkat Anda: antara ke-{rankFrom} sampai ke-{rankTo} dari {rankOf} {group}, dihitung dari rumah paling besar."
       }
@@ -1906,7 +1913,8 @@
           "unit": "tahun"
         },
         "debt": {
-          "label": "Sisa pinjaman pendidikan"
+          "label": "Sisa pinjaman pendidikan rumah tangga",
+          "help": "Untuk seluruh rumah tangga Anda: survei ini menghitung rumah tangga."
         }
       },
       "params": {
@@ -2263,7 +2271,7 @@
         }
       },
       "text": {
-        "sentence": "Untuk hidup senyaman dengan {salaryText} {place}, Anda butuh sekitar {first} di {firstLabel} dan {last} di {lastLabel}.",
+        "sentence": "Untuk hidup senyaman Anda dengan {salaryText} {place}, Anda butuh sekitar {first} di {firstLabel} dan {last} di {lastLabel}.",
         "caveats": [
           "Tingkat harga mencakup barang, jasa, dan sewa; pajak tidak termasuk."
         ]
@@ -2745,7 +2753,7 @@
         }
       },
       "text": {
-        "sentence": "Saat Anda lahir pada {v.birthYear}, penduduk {name} berjumlah {then} jiwa. Pada {thisYear} jumlahnya sekitar {today}, {ratio} kali lipat.",
+        "sentence": "Saat Anda lahir pada {v.birthYear}, penduduk {name} berjumlah {then} jiwa. Pada {thisYear} jumlahnya sekitar {today}, {ratio} kali angka tahun {v.birthYear}.",
         "stats": [
           [
             "Bayi yang lahir di sana sejak {v.birthYear}",
@@ -2755,14 +2763,14 @@
       }
     },
     "world-family-size": {
-      "title": "Besar keluarga vs negara Anda",
-      "question": "Bagaimana jumlah anak Anda dibandingkan rata-rata negara Anda?",
+      "title": "Besar keluarga vs suatu negara",
+      "question": "Bagaimana jumlah anak Anda dibandingkan rata-rata suatu negara?",
       "inputs": {
         "kids": {
           "label": "Anak Anda"
         },
         "country": {
-          "label": "Negara"
+          "label": "Bandingkan dengan"
         }
       },
       "params": {
@@ -2861,8 +2869,8 @@
       }
     },
     "world-parenthood-age": {
-      "title": "Usia jadi orang tua vs negara Anda",
-      "question": "Apakah Anda lebih tua atau lebih muda daripada kebanyakan ibu di negara Anda?",
+      "title": "Usia jadi orang tua vs suatu negara",
+      "question": "Apakah Anda lebih tua atau lebih muda daripada rata-rata ibu di suatu negara?",
       "inputs": {
         "age": {
           "label": "Umur Anda saat anak Anda lahir",
@@ -2872,7 +2880,7 @@
           "label": "Tahun kelahiran anak Anda"
         },
         "country": {
-          "label": "Negara"
+          "label": "Bandingkan dengan"
         }
       },
       "params": {
@@ -3239,7 +3247,7 @@
       "question": "Berapa nilai gaji Anda di negara lain?",
       "inputs": {
         "home": {
-          "label": "Tempat Anda mendapatkannya"
+          "label": "Tempat Anda tinggal dan berbelanja"
         },
         "salary": {
           "label": "Gaji per tahun"
@@ -3274,8 +3282,8 @@
       }
     },
     "world-ai-use": {
-      "title": "Penggunaan AI di negara Anda",
-      "question": "Seberapa banyak negara Anda memakai AI dibandingkan negara lain?",
+      "title": "Penggunaan AI per negara",
+      "question": "Seberapa banyak suatu negara memakai AI dibandingkan negara lain?",
       "inputs": {
         "country": {
           "label": "Negara"
@@ -3333,11 +3341,17 @@
         },
         "bars": {
           "title": "Jam kerja sebenarnya per pekerja, per tahun"
+        },
+        "phrases": {
+          "standing": {
+            "none": "Itu lebih sedikit daripada rata-rata pekerja di semua {total} negara OECD.",
+            "some": "Itu lebih banyak daripada rata-rata pekerja di {fewer} dari {total} negara OECD.",
+            "every": "Itu lebih banyak daripada rata-rata pekerja di semua {total} negara OECD."
+          }
         }
       },
       "text": {
         "headline": "{you} jam per tahun",
-        "sentence": "Itu lebih banyak daripada rata-rata pekerja di {fewer} dari {total} negara OECD.",
         "caveats": [
           "Rata-rata negara mencakup pekerja paruh waktu dan hari libur, jadi angkanya lebih rendah daripada jadwal kerja penuh waktu."
         ]
@@ -3968,7 +3982,7 @@
     },
     "id-spending-rank": {
       "title": "Peringkat pengeluaran per provinsi",
-      "question": "Bagaimana pengeluaran Anda dibandingkan orang lain di provinsi Anda?",
+      "question": "Bagaimana pengeluaran Anda dibandingkan orang lain di suatu provinsi?",
       "inputs": {
         "spending": {
           "label": "Pengeluaran per kapita Anda per bulan"
@@ -4025,7 +4039,15 @@
         "main": {
           "partPhrases": {
             "job": {
-              "_": "di bidang {value} "
+              "_": "di bidang {value} ",
+              "Professional, technical and related workers": "di bidang profesional dan teknis ",
+              "Administrative and managerial workers": "di bidang tata usaha dan manajerial ",
+              "Clerical and related workers": "di bidang administrasi perkantoran ",
+              "Sales workers": "di bidang penjualan ",
+              "Service workers": "di bidang jasa ",
+              "Agricultural, forestry, hunting and fishery workers": "di bidang pertanian, kehutanan, perburuan, dan perikanan ",
+              "Production and transport equipment operators and labourers": "di bidang produksi dan angkutan ",
+              "Other": "di bidang lainnya "
             }
           },
           "label": "Karyawan {jobPhrase}di {place}"
@@ -4465,8 +4487,8 @@
       }
     },
     "world-born-vs-now": {
-      "title": "Negara Anda dulu dan sekarang",
-      "question": "Bagaimana negara Anda berubah sejak Anda lahir?",
+      "title": "Suatu negara dulu dan sekarang",
+      "question": "Bagaimana suatu negara, atau dunia, berubah sejak Anda lahir?",
       "inputs": {
         "birthYear": {
           "label": "Tahun lahir"
@@ -4512,17 +4534,17 @@
       }
     },
     "world-pay-vs-average": {
-      "title": "Gaji vs rata-rata negara Anda",
-      "question": "Bagaimana gaji Anda dibandingkan dengan rata-rata pekerja di tempat Anda tinggal?",
+      "title": "Gaji Anda vs rata-rata sebuah negara",
+      "question": "Bagaimana gaji Anda dibandingkan dengan rata-rata gaji pekerja di negara yang Anda pilih?",
       "inputs": {
         "country": {
-          "label": "Tempat Anda bekerja"
+          "label": "Bandingkan dengan rata-rata di"
         },
         "salary": {
-          "label": "Gaji bulanan sebelum pajak"
+          "label": "Gaji bulanan Anda sebelum pajak"
         },
         "sex": {
-          "label": "Bandingkan dengan",
+          "label": "Pekerja",
           "options": {
             "T": "Semua orang",
             "F": "Perempuan",
@@ -4573,13 +4595,14 @@
         "caveats": [
           "Segelintir orang berpenghasilan tinggi menaikkan rata-rata, jadi kebanyakan pekerja berpenghasilan di bawahnya.",
           "Rata-rata dalam mata uang setempat untuk {year}; gaji dan harga mungkin sudah berubah sejak itu.",
-          "ILO hanya menerbitkan rata-rata tiap negara, bukan sebaran gaji, jadi ini membandingkan Anda dengan rata-rata; tidak bisa memeringkat Anda."
+          "ILO hanya menerbitkan rata-rata tiap negara, bukan sebaran gaji, jadi ini membandingkan Anda dengan rata-rata; tidak bisa memeringkat Anda.",
+          "Gaji dalam mata uang lain dikonversi dengan kurs yang dibawa aplikasi; harga berbeda antarnegara, jadi ini tidak membandingkan apa yang bisa dibeli dengan gaji Anda."
         ]
       }
     },
     "world-online-then-now": {
       "title": "Daring dulu dan sekarang",
-      "question": "Berapa banyak orang di negara Anda yang daring dulu, dan sekarang?",
+      "question": "Berapa banyak orang di suatu negara yang daring dulu, dan sekarang?",
       "inputs": {
         "country": {
           "label": "Negara"
@@ -4686,7 +4709,7 @@
       },
       "text": {
         "headline": "Lebih tua dari {pct}",
-        "odds": "Pilih secara acak salah satu {group} pada tahun itu: ada peluang {chanceAbove} ia lebih tua daripada Anda saat menikah.",
+        "odds": "Pilih secara acak salah satu {group} pada tahun terbaru: ada peluang {chanceAbove} ia lebih tua daripada Anda saat menikah.",
         "sentence": "Anda menikah lebih tua daripada sekitar {pct} {group} pada tahun terbaru, dan lebih muda daripada {pctAbove}.",
         "caveats": [
           "Menghitung pernikahan yang didaftarkan pada tahun itu, baik pernikahan pertama maupun pernikahan kembali.",
@@ -4695,8 +4718,8 @@
       }
     },
     "my-jobless-odds": {
-      "title": "Pengangguran di tempat Anda",
-      "question": "Berapa banyak orang seperti Anda yang ingin bekerja tetapi tidak mendapat pekerjaan?",
+      "title": "Pengangguran per negara bagian",
+      "question": "Berapa banyak orang yang ingin bekerja tetapi tidak mendapat pekerjaan, per negara bagian?",
       "inputs": {
         "sex": {
           "label": "Untuk",
@@ -4779,10 +4802,16 @@
             "map": {
               "Malaysia": "Malaysia"
             }
+          },
+          "ageWords": {
+            "map": {
+              "<20": "di bawah 20",
+              "65+": "65 ke atas"
+            }
           }
         },
         "main": {
-          "label": "Berusia {label.ageGroup} {inSector}"
+          "label": "Berusia {ageWords} {inSector}"
         },
         "others": [
           {
@@ -4794,7 +4823,7 @@
       },
       "text": {
         "headline": "{ratio} median",
-        "sentence": "Anda berpenghasilan {ratioNum} kali median gaji bulanan pekerja sektor formal berusia {label.ageGroup} {inSector}, yaitu {typical}.",
+        "sentence": "Anda berpenghasilan {ratioNum} kali median gaji bulanan pekerja sektor formal berusia {ageWords} {inSector}, yaitu {typical}.",
         "caveats": [
           "Pekerja sektor formal adalah mereka yang membayar iuran EPF; median dari DOSM untuk bulan terbaru yang diterbitkan.",
           "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat.",
@@ -4892,8 +4921,8 @@
       }
     },
     "my-district-income": {
-      "title": "Pendapatan di distrik Anda",
-      "question": "Bagaimana pendapatan rumah tangga Anda dibandingkan dengan distrik Anda?",
+      "title": "Pendapatan per distrik",
+      "question": "Bagaimana pendapatan rumah tangga Anda dibandingkan dengan suatu distrik?",
       "inputs": {
         "income": {
           "label": "Pendapatan rumah tangga per bulan"
@@ -4933,8 +4962,8 @@
       }
     },
     "my-district-spending": {
-      "title": "Pengeluaran di distrik Anda",
-      "question": "Apakah rumah tangga Anda membelanjakan lebih banyak daripada yang lain di distrik Anda?",
+      "title": "Pengeluaran per distrik",
+      "question": "Apakah rumah tangga Anda membelanjakan lebih banyak daripada yang lain di suatu distrik?",
       "inputs": {
         "spending": {
           "label": "Pengeluaran rumah tangga per bulan"
@@ -5030,13 +5059,17 @@
               null
             ]
           ]
-        }
+        },
+        "caveats": [
+          {
+            "text": "Hingga 30 September 2025 RON95 dijual RM2,05 per liter untuk semua orang; sejak itu warga Malaysia yang memenuhi syarat membayar harga BUDI95 dan orang lain membayar harga RON95 yang ditampilkan di sini."
+          }
+        ]
       },
       "text": {
         "headline": "{times} harga {in.year}",
         "sentence": "{label.fuel} rata-rata {thenPrice} per liter pada {in.year}; pada pekan {date} harganya {nowPrice}.",
         "caveats": [
-          "Hingga 30 September 2025 RON95 dijual RM2,05 per liter untuk semua orang; sejak itu warga Malaysia yang memenuhi syarat membayar harga BUDI95 dan orang lain membayar harga RON95 yang ditampilkan di sini.",
           "Angka tahunan adalah rata-rata harga mingguan tahun itu."
         ]
       }
@@ -5072,7 +5105,7 @@
     },
     "id-schooling-rank": {
       "title": "Lama sekolah",
-      "question": "Bagaimana lama sekolah Anda dibandingkan dengan provinsi Anda?",
+      "question": "Bagaimana lama sekolah Anda dibandingkan dengan provinsi yang Anda pilih?",
       "inputs": {
         "years": {
           "label": "Lama sekolah Anda",
@@ -5091,6 +5124,16 @@
           "summary": {
             "many": "Penduduk usia 25 tahun ke atas rata-rata paling lama bersekolah di {firstLabel} ({first}) dan paling singkat di {lastLabel} ({last}).",
             "one": "Penduduk usia 25 tahun ke atas di {firstLabel} rata-rata bersekolah {first} tahun."
+          },
+          "standingHead": {
+            "none": "Di bawah semua {total}",
+            "some": "Di atas {fewer} dari {total}",
+            "every": "Di atas semua {total}"
+          },
+          "standing": {
+            "none": "Dengan {you} tahun sekolah, Anda bersekolah lebih singkat daripada rata-rata orang dewasa di setiap tempat yang Anda pilih.",
+            "some": "Dengan {you} tahun sekolah, Anda bersekolah lebih lama daripada rata-rata orang dewasa di {fewer} dari {total} tempat yang Anda pilih.",
+            "every": "Dengan {you} tahun sekolah, Anda bersekolah lebih lama daripada rata-rata orang dewasa di setiap tempat yang Anda pilih."
           }
         },
         "bars": {
@@ -5098,8 +5141,6 @@
         }
       },
       "text": {
-        "headline": "Di atas {fewer} dari {total}",
-        "sentence": "Dengan {you} tahun sekolah, Anda bersekolah lebih lama daripada rata-rata orang dewasa di {fewer} dari {total} tempat yang Anda pilih. {summary}",
         "caveats": [
           "Lama sekolah menghitung tahun sekolah yang diselesaikan: enam untuk SD, sembilan hingga SMP, dua belas hingga SMA."
         ]
@@ -5121,7 +5162,7 @@
           }
         },
         "ageGroup": {
-          "label": "Kelompok usia",
+          "label": "Tampilkan juga angka untuk usia",
           "options": {
             "60+": "60 ke atas"
           }
@@ -5165,7 +5206,7 @@
     },
     "id-own-home": {
       "title": "Memiliki rumah sendiri",
-      "question": "Berapa banyak rumah tangga di provinsi Anda yang memiliki rumah sendiri?",
+      "question": "Berapa banyak rumah tangga di suatu provinsi yang memiliki rumah sendiri?",
       "inputs": {
         "province": {
           "label": "Provinsi"
@@ -5198,8 +5239,8 @@
       }
     },
     "id-online": {
-      "title": "Daring di provinsi Anda",
-      "question": "Berapa banyak orang di provinsi Anda yang memakai internet?",
+      "title": "Daring per provinsi",
+      "question": "Berapa banyak orang di suatu provinsi yang memakai internet?",
       "inputs": {
         "province": {
           "label": "Provinsi"

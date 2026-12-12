@@ -1021,7 +1021,7 @@
         "type": "number",
         "label": "Birth year",
         "default": 1990,
-        "min": 1920,
+        "min": 1970,
         "max": 2026,
         "step": 1
       }
@@ -1129,7 +1129,8 @@
       "items": {
         "keysOf": [
           "states"
-        ]
+        ],
+        "exclude": "home"
       },
       "value": {
         "path": [
@@ -1363,7 +1364,7 @@
         "label": "Birth year",
         "default": 1995,
         "min": 1880,
-        "max": 2026,
+        "max": 2025,
         "step": 1
       }
     ],

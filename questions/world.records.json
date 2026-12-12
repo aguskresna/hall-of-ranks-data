@@ -115,7 +115,7 @@
       {
         "key": "home",
         "type": "select",
-        "label": "Where you earn it",
+        "label": "Where you live and spend it",
         "optionsFrom": {
           "dataset": "world.wpp.indicators",
           "path": [
@@ -235,8 +235,8 @@
     "id": "world-ai-use",
     "mode": "world",
     "topic": "money",
-    "title": "AI use in your country",
-    "question": "How much does your country use AI compared with others?",
+    "title": "AI use by country",
+    "question": "How much does a country use AI compared with others?",
     "kind": "item_record",
     "datasets": [
       "world.aei.country"
@@ -463,11 +463,18 @@
       "bars": {
         "title": "Hours actually worked per worker, a year",
         "unit": "number"
+      },
+      "phrases": {
+        "standing": {
+          "none": "That's fewer hours than the average worker in every one of the {total} OECD countries.",
+          "some": "That's more than the average worker in {fewer} of {total} OECD countries.",
+          "every": "That's more than the average worker in every one of the {total} OECD countries."
+        }
       }
     },
     "text": {
       "headline": "{you} hours a year",
-      "sentence": "That's more than the average worker in {fewer} of {total} OECD countries.",
+      "sentence": "{standing}",
       "caveats": [
         "Country averages include part-time workers and holidays, so they run lower than a full-time schedule."
       ]
@@ -477,17 +484,30 @@
     "id": "world-pay-vs-average",
     "mode": "world",
     "topic": "money",
-    "title": "Pay vs your country's average",
-    "question": "How does your pay compare with the average employee's where you live?",
+    "title": "Your pay vs a country's average",
+    "question": "How does your pay compare with the average employee's pay in a country you choose?",
     "kind": "pay_vs_typical",
     "datasets": [
       "world.ilo.earnings"
     ],
     "inputs": [
       {
+        "key": "salary",
+        "type": "money",
+        "label": "Your monthly pay before tax",
+        "per": "month",
+        "who": "person",
+        "currency": "USD",
+        "default": 5000,
+        "min": 0,
+        "step": 100,
+        "currencyFrom": "country",
+        "keepCurrency": true
+      },
+      {
         "key": "country",
         "type": "select",
-        "label": "Where you work",
+        "label": "Compare with the average in",
         "default": "USA",
         "optionsFrom": {
           "dataset": "world.ilo.earnings",
@@ -498,21 +518,9 @@
         "flags": "iso3"
       },
       {
-        "key": "salary",
-        "type": "money",
-        "label": "Monthly pay before tax",
-        "per": "month",
-        "who": "person",
-        "currency": "USD",
-        "default": 5000,
-        "min": 0,
-        "step": 100,
-        "currencyFrom": "country"
-      },
-      {
         "key": "sex",
         "type": "choice",
-        "label": "Compare with",
+        "label": "Employees",
         "options": [
           [
             "T",
@@ -633,7 +641,8 @@
       "caveats": [
         "A few high earners pull an average up, so most employees earn less than it.",
         "The average is in local currency for {year}; pay and prices may have moved since.",
-        "ILO publishes only each country's average, not how pay is spread, so this compares you with the average; it can't rank you."
+        "ILO publishes only each country's average, not how pay is spread, so this compares you with the average; it can't rank you.",
+        "Pay in another currency is converted at the exchange rate the app ships with; prices differ between countries, so this doesn't compare what your pay buys."
       ]
     }
   },
@@ -642,7 +651,7 @@
     "mode": "world",
     "topic": "time",
     "title": "Online then and now",
-    "question": "How many people in your country were online back then, and now?",
+    "question": "How many people in a country were online back then, and now?",
     "kind": "item_record",
     "datasets": [
       "world.wdi",

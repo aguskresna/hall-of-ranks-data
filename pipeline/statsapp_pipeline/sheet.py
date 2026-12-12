@@ -99,7 +99,7 @@ EXAMPLES = {
     "thenCoverage": "89%", "surname": "Garcia", "listed": "162,253", "votedPct": "58%", "ages": "30",
     "medThen": "20.6", "medNow": "30.7", "e0Then": "63.3", "e0Now": "71.6", "nowYear": "2024", "worldYear": "2024",
     "thenPct": "4.8%", "nowPct": "73%", "in.year": "2006", "sexKeyPhrase": "women employees", "ageKeyPhrase": " aged 25–34",
-    "itemKeyPhrase": "on housing", "tenthKeyPhrase": "the third income tenth of households", "inSector": "in manufacturing",
+    "itemKeyPhrase": "on housing", "ageWords": "30–34", "tenthKeyPhrase": "the third income tenth of households", "inSector": "in manufacturing",
     "label.sector": "Manufacturing", "label.occupation": "Professionals", "label.fuel": "RON97", "car": "Perodua Myvi",
     "amount": "RM 4,000", "colourName": "white", "times": "1.6×", "eduRate": "5.2%", "summary": "Adults aged 25 and over average the most years of schooling in DKI Jakarta (11.5).",
 }

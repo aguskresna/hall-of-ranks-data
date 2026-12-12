@@ -283,8 +283,8 @@
         "type": "number",
         "label": "Birth year",
         "default": 1990,
-        "min": 1920,
-        "max": 2026
+        "min": 1927,
+        "max": 2025
       },
       {
         "key": "place",
@@ -492,7 +492,7 @@
     },
     "text": {
       "headline": "{then}",
-      "sentence": "When you were born in {v.birthYear}, {name} had {then} people. In {thisYear} it has about {today}, {ratio} times as many.",
+      "sentence": "When you were born in {v.birthYear}, {name} had {then} people. In {thisYear} it has about {today}, {ratio} times the {v.birthYear} figure.",
       "stats": [
         [
           "Babies born there since {v.birthYear}",
@@ -505,8 +505,8 @@
     "id": "world-family-size",
     "mode": "world",
     "topic": "family",
-    "title": "Family size vs your country",
-    "question": "How does your family size compare with your country’s?",
+    "title": "Family size vs a country",
+    "question": "How does your family size compare with a country's?",
     "kind": "wpp_series",
     "datasets": [
       "world.wpp.indicators"
@@ -523,7 +523,7 @@
       {
         "key": "country",
         "type": "select",
-        "label": "Country",
+        "label": "Compare with",
         "default": "USA",
         "optionsFrom": {
           "dataset": "world.wpp.indicators",
@@ -733,8 +733,8 @@
     "id": "world-parenthood-age",
     "mode": "world",
     "topic": "family",
-    "title": "Parenthood age vs your country",
-    "question": "Were you older or younger than most mothers in your country?",
+    "title": "Parenthood age vs a country",
+    "question": "Were you older or younger than the average mother in a country?",
     "kind": "wpp_series",
     "datasets": [
       "world.wpp.indicators"
@@ -760,7 +760,7 @@
       {
         "key": "country",
         "type": "select",
-        "label": "Country",
+        "label": "Compare with",
         "default": "USA",
         "optionsFrom": {
           "dataset": "world.wpp.indicators",
@@ -1226,7 +1226,7 @@
         "years": "{years}"
       },
       "when": {
-        "ready": "nothing more",
+        "ready": "no more saving",
         "over": "more than 100 years",
         "years": "{years}"
       },
@@ -1427,8 +1427,8 @@
     "id": "world-born-vs-now",
     "mode": "world",
     "topic": "people",
-    "title": "Your country then and now",
-    "question": "How has your country changed since you were born?",
+    "title": "A country then and now",
+    "question": "How has a country, or the world, changed since you were born?",
     "kind": "wpp_series",
     "datasets": [
       "world.wpp.indicators"

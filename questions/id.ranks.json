@@ -4,7 +4,7 @@
     "mode": "id",
     "topic": "money",
     "title": "Spending rank by province",
-    "question": "How does your spending compare with others in your province?",
+    "question": "How does your spending compare with others in a province?",
     "kind": "category_rank",
     "datasets": [
       "id.bps.spending"

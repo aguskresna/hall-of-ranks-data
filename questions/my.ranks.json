@@ -228,7 +228,7 @@
     },
     "text": {
       "headline": "Older than {pct}",
-      "odds": "Pick a random one of the {group} that year: there's a {chanceAbove} chance they were older than you were.",
+      "odds": "Pick a random one of the {group} in the latest year: there's a {chanceAbove} chance they were older than you were.",
       "sentence": "You married older than about {pct} of the {group} in the latest year, and younger than {pctAbove}.",
       "caveats": [
         "Counts the marriages registered that year, first marriages and remarriages alike.",
@@ -240,8 +240,8 @@
     "id": "my-jobless-odds",
     "mode": "my",
     "topic": "money",
-    "title": "Unemployment where you live",
-    "question": "How many people like you who want work can't find it?",
+    "title": "Unemployment by state",
+    "question": "How many people who want work can't find it, by state?",
     "kind": "group_share",
     "datasets": [
       "my.labour"

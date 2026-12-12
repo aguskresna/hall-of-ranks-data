@@ -526,7 +526,7 @@
     },
     "text": {
       "headline": "{oneIn}",
-      "sentence": "Only {share} of the {everyone} {people} in the US are at least as tall as you, earn at least as much and have at least as much education.",
+      "sentence": "{share} of the {everyone} {people} in the US are at least as tall as you, earn at least as much and have at least as much education.",
       "odds": "Pick a random person your sex and age: there's a {share} chance they match or beat you on all three."
     }
   },
@@ -575,7 +575,7 @@
         "options": [
           [
             "0",
-            "Less than high school"
+            "Any education"
           ],
           [
             "1",
@@ -726,7 +726,7 @@
             "black": "Black ",
             "asian": "Asian ",
             "hispanic": "Hispanic ",
-            "other": ""
+            "other": "multiracial or other-race "
           },
           "default": ""
         },
@@ -753,8 +753,8 @@
     "id": "us-singles-near-you",
     "mode": "us",
     "topic": "dating",
-    "title": "Singles near you",
-    "question": "How many single people fit your age range where you live?",
+    "title": "Singles by state",
+    "question": "How many single people fit your age range, in the US or a state?",
     "kind": "count_in_range",
     "datasets": [
       "us.acs.singles"
@@ -940,6 +940,9 @@
           "Same age",
           "{sameAge}"
         ]
+      ],
+      "caveats": [
+        "Counts opposite-sex couples living together, married or not."
       ]
     }
   },
@@ -1447,11 +1450,12 @@
       {
         "key": "savings",
         "type": "money",
-        "label": "Retirement savings",
+        "label": "Household retirement savings",
         "currency": "USD",
         "default": 60000,
         "min": 0,
-        "step": 1000
+        "step": 1000,
+        "help": "For your whole household: the survey counts households."
       },
       {
         "key": "age",
@@ -1543,7 +1547,8 @@
         "currency": "USD",
         "default": 180000,
         "min": 0,
-        "step": 1000
+        "step": 1000,
+        "help": "For your whole household: the survey counts households."
       },
       {
         "key": "education",
@@ -1973,7 +1978,8 @@
       ],
       "caveats": [
         "The survey records floor area in size classes, so within a class homes are assumed to be spread evenly.",
-        "Counts occupied homes whose size was reported."
+        "Counts occupied homes whose size was reported.",
+        "Size classes are in square feet, as the survey publishes them."
       ]
     }
   },
@@ -2733,11 +2739,12 @@
       {
         "key": "debt",
         "type": "money",
-        "label": "Student loan balance",
+        "label": "Household student loan balance",
         "currency": "USD",
         "default": 30000,
         "min": 0,
-        "step": 1000
+        "step": 1000,
+        "help": "For your whole household: the survey counts households."
       }
     ],
     "params": {

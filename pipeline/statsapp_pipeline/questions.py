@@ -18,12 +18,15 @@ SCHEMA = 1
 
 # Calculation kinds and the first app build that implements them. The app hides questions whose
 # kind it doesn't know, so a catalog can list kinds that only newer app versions understand.
-# Every kind ships in app build 1: no build has been released yet, so nothing older needs hiding
-# from. From the first store release on, a new kind gets the next build number.
+# Kinds first built, or given new params, after build 1 carry the build that understands them:
+# build 3 added surname_share, the year fields in pay_vs_typical's text and the years-back choice
+# in age_rank and global_income, so older test builds hide those questions instead of showing "–";
+# build 4 added compare_set's none/some/all wording and cohort_size's dataset-year fallback.
+# From the first store release on, a new kind (or a kind's new params) gets the next build number.
 KINDS = {
     "group_rank": 1,
     "class_by_multiple": 1,
-    "age_rank": 1,
+    "age_rank": 3,
     "date_rank": 1,
     "life_table": 1,
     "group_share": 1,
@@ -32,16 +35,16 @@ KINDS = {
     "debt_rank": 1,
     "count_in_range": 1,
     "item_record": 1,
-    "compare_set": 1,
-    "pay_vs_typical": 1,
+    "compare_set": 4,
+    "pay_vs_typical": 3,
     "personal_inflation": 1,
     "name_popularity": 1,
-    "surname_share": 1,
+    "surname_share": 3,
     "sign_share": 1,
     "chinese_zodiac": 1,
-    "cohort_size": 1,
+    "cohort_size": 4,
     "wpp_series": 1,
-    "global_income": 1,
+    "global_income": 3,
     "birth_lottery": 1,
     "world_partner": 1,
     "stacked_odds": 1,
@@ -133,6 +136,8 @@ def validate(catalog: dict, contract: dict) -> list[str]:
                 bad(f"input {key}: per must be year or month")
             if "who" in field and field["who"] not in ("person", "household"):
                 bad(f"input {key}: who must be person or household")
+            if field.get("keepCurrency") and not field.get("currencyFrom"):
+                bad(f"input {key}: keepCurrency goes with currencyFrom")
             if ("per" in field or "who" in field) and field.get("type") != "money":
                 bad(f"input {key}: per and who are for money inputs")
             if "default" not in field:
