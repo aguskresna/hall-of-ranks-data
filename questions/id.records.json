@@ -14,6 +14,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly net pay",
+        "per": "month",
+        "who": "person",
         "currency": "IDR",
         "default": 4000000,
         "min": 0,
@@ -104,7 +106,8 @@
       "sentence": "You earn {ratioNum} times the average net pay of employees {jobPhrase}in {place}, which is {typical} a month.",
       "caveats": [
         "BPS publishes averages, which high earners pull up, so most employees earn less than the average.",
-        "Covers employees only, not the self-employed."
+        "Covers employees only, not the self-employed.",
+        "BPS publishes only averages, not how pay is spread, so this compares you with the average; it can't rank you."
       ]
     }
   },

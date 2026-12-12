@@ -76,6 +76,8 @@
         "key": "income",
         "type": "money",
         "label": "Household income per year",
+        "per": "year",
+        "who": "household",
         "currency": "USD",
         "default": 90000,
         "min": 0,

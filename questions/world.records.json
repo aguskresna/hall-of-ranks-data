@@ -132,6 +132,8 @@
         "key": "salary",
         "type": "money",
         "label": "Yearly salary",
+        "per": "year",
+        "who": "person",
         "currencyFrom": "home",
         "default": 60000,
         "min": 0,
@@ -499,6 +501,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly pay before tax",
+        "per": "month",
+        "who": "person",
         "currency": "USD",
         "default": 5000,
         "min": 0,
@@ -625,7 +629,8 @@
       "sentence": "You earn {ratioNum} times the average monthly earnings of {sexKeyPhrase}{ageKeyPhrase} in {label.country}, which were {typical} in {year}.",
       "caveats": [
         "A few high earners pull an average up, so most employees earn less than it.",
-        "The average is in local currency for {year}; pay and prices may have moved since."
+        "The average is in local currency for {year}; pay and prices may have moved since.",
+        "ILO publishes only each country's average, not how pay is spread, so this compares you with the average; it can't rank you."
       ]
     }
   },

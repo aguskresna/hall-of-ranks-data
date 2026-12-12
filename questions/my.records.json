@@ -14,6 +14,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly salary",
+        "per": "month",
+        "who": "person",
         "currency": "MYR",
         "default": 3500,
         "min": 0,
@@ -149,7 +151,8 @@
       ],
       "caveats": [
         "Wage tables give medians, not full distributions, so this is a ratio rather than a rank.",
-        "Covers Malaysian citizens who are employees; the self-employed are not included."
+        "Covers Malaysian citizens who are employees; the self-employed are not included.",
+        "A year here is 12 months of pay; bonuses and other extras aren't in DOSM's figures."
       ]
     }
   },
@@ -642,6 +645,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly pay",
+        "per": "month",
+        "who": "person",
         "currency": "MYR",
         "default": 3000,
         "min": 0,
@@ -776,7 +781,8 @@
       "sentence": "You earn {ratioNum} times the median monthly pay of formal-sector employees aged {label.ageGroup} {inSector}, which is {typical}.",
       "caveats": [
         "Formal-sector employees are those paying into the EPF; medians are DOSM's for the latest month published.",
-        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank."
+        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank.",
+        "A year here is 12 months of pay; bonuses and other extras aren't in DOSM's figures."
       ]
     }
   },
@@ -795,6 +801,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly pay",
+        "per": "month",
+        "who": "person",
         "currency": "MYR",
         "default": 3500,
         "min": 0,
@@ -888,7 +896,8 @@
       ],
       "caveats": [
         "Covers Malaysian citizens who are employees, grouped by the major job groups of MASCO, Malaysia's job classification.",
-        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank."
+        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank.",
+        "A year here is 12 months of pay; bonuses and other extras aren't in DOSM's figures."
       ]
     }
   },

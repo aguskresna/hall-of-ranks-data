@@ -101,7 +101,7 @@ EXAMPLES = {
     "thenPct": "4.8%", "nowPct": "73%", "in.year": "2006", "sexKeyPhrase": "women employees", "ageKeyPhrase": " aged 25–34",
     "itemKeyPhrase": "on housing", "tenthKeyPhrase": "the third income tenth of households", "inSector": "in manufacturing",
     "label.sector": "Manufacturing", "label.occupation": "Professionals", "label.fuel": "RON97", "car": "Perodua Myvi",
-    "colourName": "white", "times": "1.6×", "eduRate": "5.2%", "summary": "Adults aged 25 and over average the most years of schooling in DKI Jakarta (11.5).",
+    "amount": "RM 4,000", "colourName": "white", "times": "1.6×", "eduRate": "5.2%", "summary": "Adults aged 25 and over average the most years of schooling in DKI Jakarta (11.5).",
 }
 # Amounts, in each mode's currency.
 MONEY = {

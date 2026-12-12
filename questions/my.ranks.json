@@ -14,6 +14,8 @@
         "key": "income",
         "type": "money",
         "label": "Household income per month",
+        "per": "month",
+        "who": "household",
         "currency": "MYR",
         "default": 6000,
         "min": 0,
@@ -22,7 +24,10 @@
     ],
     "params": {
       "climb": true,
-      "counts": ["households", "Malaysia"],
+      "counts": [
+        "households",
+        "Malaysia"
+      ],
       "dataset": "my.hies.percentile",
       "mode": "percentile",
       "path": [
@@ -97,7 +102,7 @@
     "mode": "my",
     "topic": "money",
     "title": "Formal-sector pay rank",
-    "question": "Where does your monthly pay rank among formal-sector employees?",
+    "question": "Where does your pay rank among formal-sector employees?",
     "kind": "group_rank",
     "datasets": [
       "my.formal_wages"
@@ -107,6 +112,8 @@
         "key": "salary",
         "type": "money",
         "label": "Monthly pay",
+        "per": "month",
+        "who": "person",
         "currency": "MYR",
         "default": 3000,
         "min": 0,
@@ -131,7 +138,7 @@
     "text": {
       "headline": "{rank}",
       "odds": "Pick a random formal-sector employee in Malaysia: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
-      "sentence": "Your monthly pay is higher than about {pct} of formal-sector employees in Malaysia.",
+      "sentence": "Your pay is higher than about {pct} of formal-sector employees in Malaysia.",
       "stats": [
         [
           "Median formal-sector pay",
@@ -140,7 +147,8 @@
       ],
       "caveats": [
         "Formal-sector employees are those paying into the EPF; the figures are DOSM's for the latest month published.",
-        "DOSM publishes the 10th to 90th percentiles, so the lowest and highest 10% are not split further."
+        "DOSM publishes the 10th to 90th percentiles, so the lowest and highest 10% are not split further.",
+        "A year here is 12 months of pay; bonuses and other extras aren't in DOSM's figures."
       ]
     }
   },

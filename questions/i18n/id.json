@@ -113,7 +113,12 @@
     "tableStopsCaveat": "Tabel ini berhenti di usia {age}+, jadi peluang setelah umur itu tidak ditampilkan.",
     "lifeTableFallback": "Tidak ada tabel kematian untuk kelompok Anda yang persis, jadi ini memakai kelompok yang lebih luas.",
     "reach90Caption": "Dari 100 orang seusia Anda, figur yang diarsir mencapai usia 90.",
-    "feb29Caveat": "29 Februari dibandingkan per kemunculannya; tanggal ini hanya datang empat tahun sekali."
+    "feb29Caveat": "29 Februari dibandingkan per kemunculannya; tanggal ini hanya datang empat tahun sekali.",
+    "perMonth": "Sebulan",
+    "perYear": "Setahun",
+    "equalsPerMonth": "= {amount} sebulan",
+    "equalsPerYear": "= {amount} setahun",
+    "amountMonthYear": "{month} sebulan · {year} setahun"
   },
   "questions": {
     "us-income-rank": {
@@ -3606,7 +3611,8 @@
         ],
         "caveats": [
           "Tabel upah hanya memuat median, bukan sebaran lengkap, jadi ini berupa rasio, bukan peringkat.",
-          "Mencakup warga negara Malaysia yang bekerja sebagai karyawan; pekerja mandiri tidak termasuk."
+          "Mencakup warga negara Malaysia yang bekerja sebagai karyawan; pekerja mandiri tidak termasuk.",
+          "Setahun di sini adalah 12 bulan gaji; bonus dan tambahan lain tidak ada dalam angka DOSM."
         ]
       }
     },
@@ -4038,7 +4044,8 @@
         "sentence": "Gaji Anda {ratioNum} kali rata-rata gaji bersih karyawan {jobPhrase}di {place}, yaitu {typical} per bulan.",
         "caveats": [
           "BPS menerbitkan rata-rata, yang terdongkrak oleh mereka yang bergaji tinggi, jadi kebanyakan karyawan bergaji di bawah rata-rata.",
-          "Hanya mencakup karyawan, bukan pekerja mandiri."
+          "Hanya mencakup karyawan, bukan pekerja mandiri.",
+          "BPS hanya menerbitkan rata-rata, bukan sebaran gaji, jadi ini membandingkan Anda dengan rata-rata; tidak bisa memeringkat Anda."
         ]
       }
     },
@@ -4562,7 +4569,8 @@
         "sentence": "Anda berpenghasilan {ratioNum} kali rata-rata penghasilan bulanan {sexKeyPhrase}{ageKeyPhrase} di {label.country}, yaitu {typical} pada {year}.",
         "caveats": [
           "Segelintir orang berpenghasilan tinggi menaikkan rata-rata, jadi kebanyakan pekerja berpenghasilan di bawahnya.",
-          "Rata-rata dalam mata uang setempat untuk {year}; gaji dan harga mungkin sudah berubah sejak itu."
+          "Rata-rata dalam mata uang setempat untuk {year}; gaji dan harga mungkin sudah berubah sejak itu.",
+          "ILO hanya menerbitkan rata-rata tiap negara, bukan sebaran gaji, jadi ini membandingkan Anda dengan rata-rata; tidak bisa memeringkat Anda."
         ]
       }
     },
@@ -4614,7 +4622,7 @@
     },
     "my-formal-wage-rank": {
       "title": "Peringkat gaji sektor formal",
-      "question": "Di mana peringkat gaji bulanan Anda di antara pekerja sektor formal?",
+      "question": "Di mana peringkat gaji Anda di antara pekerja sektor formal?",
       "inputs": {
         "salary": {
           "label": "Gaji bulanan"
@@ -4622,7 +4630,7 @@
       },
       "text": {
         "odds": "Pilih seorang pekerja sektor formal di Malaysia secara acak: ada peluang {chanceAbove} ia berpenghasilan lebih tinggi daripada Anda ({oddsAbove}).",
-        "sentence": "Gaji bulanan Anda lebih tinggi daripada sekitar {pct} pekerja sektor formal di Malaysia.",
+        "sentence": "Gaji Anda lebih tinggi daripada sekitar {pct} pekerja sektor formal di Malaysia.",
         "stats": [
           [
             "Median gaji sektor formal",
@@ -4631,7 +4639,8 @@
         ],
         "caveats": [
           "Pekerja sektor formal adalah mereka yang membayar iuran EPF; angkanya dari DOSM untuk bulan terbaru yang diterbitkan.",
-          "DOSM menerbitkan persentil ke-10 hingga ke-90, jadi 10% terendah dan tertinggi tidak dirinci lagi."
+          "DOSM menerbitkan persentil ke-10 hingga ke-90, jadi 10% terendah dan tertinggi tidak dirinci lagi.",
+          "Setahun di sini adalah 12 bulan gaji; bonus dan tambahan lain tidak ada dalam angka DOSM."
         ]
       }
     },
@@ -4785,7 +4794,8 @@
         "sentence": "Anda berpenghasilan {ratioNum} kali median gaji bulanan pekerja sektor formal berusia {label.ageGroup} {inSector}, yaitu {typical}.",
         "caveats": [
           "Pekerja sektor formal adalah mereka yang membayar iuran EPF; median dari DOSM untuk bulan terbaru yang diterbitkan.",
-          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat.",
+          "Setahun di sini adalah 12 bulan gaji; bonus dan tambahan lain tidak ada dalam angka DOSM."
         ]
       }
     },
@@ -4836,7 +4846,8 @@
         ],
         "caveats": [
           "Mencakup warga negara Malaysia yang menjadi pekerja, dikelompokkan menurut golongan pokok MASCO, klasifikasi jabatan Malaysia.",
-          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat.",
+          "Setahun di sini adalah 12 bulan gaji; bonus dan tambahan lain tidak ada dalam angka DOSM."
         ]
       }
     },

@@ -113,7 +113,12 @@
     "tableStopsCaveat": "Jadual ini berhenti pada umur {age}+, jadi peluang selepas umur itu tidak ditunjukkan.",
     "lifeTableFallback": "Tiada jadual hayat untuk kumpulan anda yang tepat, jadi ini menggunakan kumpulan yang lebih luas.",
     "reach90Caption": "Daripada 100 orang seusia anda, figura berlorek mencapai umur 90.",
-    "feb29Caveat": "29 Februari dibandingkan bagi setiap kali ia berlaku; tarikh ini hanya muncul sekali setiap empat tahun."
+    "feb29Caveat": "29 Februari dibandingkan bagi setiap kali ia berlaku; tarikh ini hanya muncul sekali setiap empat tahun.",
+    "perMonth": "Sebulan",
+    "perYear": "Setahun",
+    "equalsPerMonth": "= {amount} sebulan",
+    "equalsPerYear": "= {amount} setahun",
+    "amountMonthYear": "{month} sebulan · {year} setahun"
   },
   "questions": {
     "us-income-rank": {
@@ -3606,7 +3611,8 @@
         ],
         "caveats": [
           "Jadual gaji memberikan median, bukan taburan penuh, jadi ini nisbah dan bukan kedudukan.",
-          "Meliputi warganegara Malaysia yang bekerja sebagai pekerja bergaji; pekerja sendiri tidak termasuk."
+          "Meliputi warganegara Malaysia yang bekerja sebagai pekerja bergaji; pekerja sendiri tidak termasuk.",
+          "Setahun di sini ialah 12 bulan gaji; bonus dan tambahan lain tiada dalam angka DOSM."
         ]
       }
     },
@@ -4038,7 +4044,8 @@
         "sentence": "Pendapatan anda {ratioNum} kali gaji bersih purata pekerja {jobPhrase}di {place}, iaitu {typical} sebulan.",
         "caveats": [
           "BPS menerbitkan purata, yang ditarik naik oleh mereka yang berpendapatan tinggi, jadi kebanyakan pekerja memperoleh kurang daripada purata.",
-          "Meliputi pekerja bergaji sahaja, bukan pekerja sendiri."
+          "Meliputi pekerja bergaji sahaja, bukan pekerja sendiri.",
+          "BPS hanya menerbitkan purata, bukan taburan gaji, jadi ini membandingkan anda dengan purata; ia tidak boleh menentukan kedudukan anda."
         ]
       }
     },
@@ -4562,7 +4569,8 @@
         "sentence": "Anda berpendapatan {ratioNum} kali purata pendapatan bulanan {sexKeyPhrase}{ageKeyPhrase} di {label.country}, iaitu {typical} pada {year}.",
         "caveats": [
           "Segelintir orang berpendapatan tinggi menaikkan purata, jadi kebanyakan pekerja berpendapatan di bawahnya.",
-          "Purata dalam mata wang tempatan bagi {year}; gaji dan harga mungkin telah berubah sejak itu."
+          "Purata dalam mata wang tempatan bagi {year}; gaji dan harga mungkin telah berubah sejak itu.",
+          "ILO hanya menerbitkan purata setiap negara, bukan taburan gaji, jadi ini membandingkan anda dengan purata; ia tidak boleh menentukan kedudukan anda."
         ]
       }
     },
@@ -4614,7 +4622,7 @@
     },
     "my-formal-wage-rank": {
       "title": "Kedudukan gaji sektor formal",
-      "question": "Di manakah kedudukan gaji bulanan anda dalam kalangan pekerja sektor formal?",
+      "question": "Di manakah kedudukan gaji anda dalam kalangan pekerja sektor formal?",
       "inputs": {
         "salary": {
           "label": "Gaji bulanan"
@@ -4622,7 +4630,7 @@
       },
       "text": {
         "odds": "Pilih seorang pekerja sektor formal di Malaysia secara rawak: ada peluang {chanceAbove} dia berpendapatan lebih tinggi daripada anda ({oddsAbove}).",
-        "sentence": "Gaji bulanan anda lebih tinggi daripada kira-kira {pct} pekerja sektor formal di Malaysia.",
+        "sentence": "Gaji anda lebih tinggi daripada kira-kira {pct} pekerja sektor formal di Malaysia.",
         "stats": [
           [
             "Gaji median sektor formal",
@@ -4631,7 +4639,8 @@
         ],
         "caveats": [
           "Pekerja sektor formal ialah mereka yang mencarum kepada KWSP; angkanya daripada DOSM bagi bulan terkini yang diterbitkan.",
-          "DOSM menerbitkan persentil ke-10 hingga ke-90, jadi 10% terendah dan tertinggi tidak dipecahkan lagi."
+          "DOSM menerbitkan persentil ke-10 hingga ke-90, jadi 10% terendah dan tertinggi tidak dipecahkan lagi.",
+          "Setahun di sini ialah 12 bulan gaji; bonus dan tambahan lain tiada dalam angka DOSM."
         ]
       }
     },
@@ -4785,7 +4794,8 @@
         "sentence": "Anda berpendapatan {ratioNum} kali gaji bulanan median pekerja sektor formal berumur {label.ageGroup} {inSector}, iaitu {typical}.",
         "caveats": [
           "Pekerja sektor formal ialah mereka yang mencarum kepada KWSP; median daripada DOSM bagi bulan terkini yang diterbitkan.",
-          "Jadual gaji memberi median, bukan taburan penuh, jadi ini nisbah, bukan kedudukan."
+          "Jadual gaji memberi median, bukan taburan penuh, jadi ini nisbah, bukan kedudukan.",
+          "Setahun di sini ialah 12 bulan gaji; bonus dan tambahan lain tiada dalam angka DOSM."
         ]
       }
     },
@@ -4836,7 +4846,8 @@
         ],
         "caveats": [
           "Meliputi warganegara Malaysia yang bekerja sebagai pekerja, dikumpulkan mengikut kumpulan utama MASCO, klasifikasi pekerjaan Malaysia.",
-          "Jadual gaji memberi median, bukan taburan penuh, jadi ini nisbah, bukan kedudukan."
+          "Jadual gaji memberi median, bukan taburan penuh, jadi ini nisbah, bukan kedudukan.",
+          "Setahun di sini ialah 12 bulan gaji; bonus dan tambahan lain tiada dalam angka DOSM."
         ]
       }
     },

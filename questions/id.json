@@ -14,6 +14,8 @@
         "key": "spending",
         "type": "money",
         "label": "Household spending per month",
+        "per": "month",
+        "who": "household",
         "currency": "IDR",
         "default": 8000000,
         "min": 0,

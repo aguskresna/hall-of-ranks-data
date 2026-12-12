@@ -406,6 +406,8 @@
         "key": "income",
         "type": "money",
         "label": "Your income per year",
+        "per": "year",
+        "who": "person",
         "currency": "USD",
         "default": 60000,
         "min": 0,
@@ -872,7 +874,9 @@
       }
     ],
     "params": {
-      "counts": ["count"],
+      "counts": [
+        "count"
+      ],
       "dataset": "us.acs.couples",
       "path": [
         "gap"
@@ -1189,6 +1193,8 @@
         "key": "income",
         "type": "money",
         "label": "Household income per year",
+        "per": "year",
+        "who": "household",
         "currency": "USD",
         "default": 90000,
         "min": 0,
@@ -1213,8 +1219,13 @@
       }
     ],
     "params": {
-      "nextStat": ["To reach the next band ({next})", "{toNext} more a year"],
-      "counts": ["counts"],
+      "nextStat": [
+        "To reach the next band ({next})",
+        "{toNext} more a year"
+      ],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.acs.hh_income",
       "mode": "ratio",
       "value": "income",
@@ -1304,9 +1315,18 @@
       }
     ],
     "params": {
-      "across": [{"part": "age", "sort": "natural", "title": "The same net worth at every age"}],
+      "across": [
+        {
+          "part": "age",
+          "sort": "natural",
+          "title": "The same net worth at every age"
+        }
+      ],
       "climb": true,
-      "counts": ["networth", "counts"],
+      "counts": [
+        "networth",
+        "counts"
+      ],
       "dataset": "us.fed.scf",
       "path": [
         "networth",
@@ -1369,7 +1389,10 @@
       }
     ],
     "params": {
-      "counts": ["networth", "counts"],
+      "counts": [
+        "networth",
+        "counts"
+      ],
       "dataset": "us.fed.scf",
       "path": [
         "networth",
@@ -1441,9 +1464,18 @@
       }
     ],
     "params": {
-      "across": [{"part": "age", "sort": "natural", "title": "The same savings at every age"}],
+      "across": [
+        {
+          "part": "age",
+          "sort": "natural",
+          "title": "The same savings at every age"
+        }
+      ],
       "climb": true,
-      "counts": ["retirement", "counts"],
+      "counts": [
+        "retirement",
+        "counts"
+      ],
       "dataset": "us.fed.scf",
       "path": [
         "retirement",
@@ -1551,7 +1583,11 @@
       }
     ],
     "params": {
-      "counts": ["debt", "total", "counts"],
+      "counts": [
+        "debt",
+        "total",
+        "counts"
+      ],
       "dataset": "us.fed.scf",
       "parts": [
         {
@@ -1652,6 +1688,8 @@
         "key": "salary",
         "type": "money",
         "label": "Your yearly pay",
+        "per": "year",
+        "who": "person",
         "currency": "USD",
         "default": 65000,
         "min": 0,
@@ -1659,9 +1697,17 @@
       }
     ],
     "params": {
-      "across": [{"part": "area", "sort": "value", "title": "The same pay in each state"}],
+      "across": [
+        {
+          "part": "area",
+          "sort": "value",
+          "title": "The same pay in each state"
+        }
+      ],
       "climb": true,
-      "counts": ["counts"],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.bls.oews",
       "path": [
         "groups"
@@ -1749,6 +1795,8 @@
         "key": "income",
         "type": "money",
         "label": "Monthly household income",
+        "per": "month",
+        "who": "household",
         "currency": "USD",
         "default": 6000,
         "min": 0,
@@ -1764,7 +1812,9 @@
       }
     ],
     "params": {
-      "counts": ["counts"],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.acs.rent_burden",
       "path": [
         "groups"
@@ -1874,7 +1924,9 @@
       }
     ],
     "params": {
-      "counts": ["counts"],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.ahs.size",
       "mode": "brackets",
       "path": [
@@ -2045,7 +2097,11 @@
       }
     ],
     "params": {
-      "counts": ["measures", "weight_kg", "counts"],
+      "counts": [
+        "measures",
+        "weight_kg",
+        "counts"
+      ],
       "dataset": "us.nhanes.body",
       "path": [
         "measures",
@@ -2133,7 +2189,11 @@
       }
     ],
     "params": {
-      "counts": ["measures", "waist_cm", "counts"],
+      "counts": [
+        "measures",
+        "waist_cm",
+        "counts"
+      ],
       "dataset": "us.nhanes.body",
       "path": [
         "measures",
@@ -2205,7 +2265,10 @@
       }
     ],
     "params": {
-      "counts": ["counts", "birth_weight_g"],
+      "counts": [
+        "counts",
+        "birth_weight_g"
+      ],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2255,7 +2318,10 @@
       }
     ],
     "params": {
-      "counts": ["counts", "mother_age"],
+      "counts": [
+        "counts",
+        "mother_age"
+      ],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2316,7 +2382,10 @@
     "params": {
       "climb": true,
       "climbMax": 9,
-      "counts": ["sleep", "counts"],
+      "counts": [
+        "sleep",
+        "counts"
+      ],
       "dataset": "us.bls.atus",
       "path": [
         "sleep",
@@ -2387,7 +2456,9 @@
       }
     ],
     "params": {
-      "counts": ["counts"],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.acs.children",
       "path": [
         "groups"
@@ -2444,7 +2515,10 @@
       }
     ],
     "params": {
-      "counts": ["counts", "first_birth_age"],
+      "counts": [
+        "counts",
+        "first_birth_age"
+      ],
       "dataset": "us.cdc.natality",
       "path": [
         "measures",
@@ -2602,7 +2676,9 @@
     ],
     "params": {
       "climb": true,
-      "counts": ["counts"],
+      "counts": [
+        "counts"
+      ],
       "dataset": "us.acs.education",
       "path": [
         "groups"
@@ -2665,7 +2741,12 @@
       }
     ],
     "params": {
-      "counts": ["debt", "types", "education", "counts"],
+      "counts": [
+        "debt",
+        "types",
+        "education",
+        "counts"
+      ],
       "dataset": "us.fed.scf",
       "parts": [
         {
@@ -2758,6 +2839,8 @@
         "key": "income",
         "type": "money",
         "label": "Your income per year",
+        "per": "year",
+        "who": "person",
         "currency": "USD",
         "default": 60000,
         "min": 0,

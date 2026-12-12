@@ -14,6 +14,8 @@
         "key": "spending",
         "type": "money",
         "label": "Your spending per person, a month",
+        "per": "month",
+        "who": "person",
         "currency": "IDR",
         "default": 2000000,
         "min": 0,
