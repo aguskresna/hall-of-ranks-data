@@ -79,6 +79,18 @@ def check_quantiles(obj, path, problems, n=101):
             check_quantiles(v, f"{path}.{k}", problems, n)
 
 
+def cmd_coverage(_args) -> int:
+    from .coverage import report
+
+    problems, lines = report()
+    for line in lines:
+        print(line)
+    for p in problems:
+        print(f"PROBLEM {p}")
+    print(f"{len(problems)} coverage problems")
+    return 1 if problems else 0
+
+
 def cmd_check(_args) -> int:
     contract = load_contract()["datasets"]
     manifest = load_json(DATA_DIR / "manifest.json").get("datasets", {})
@@ -292,6 +304,7 @@ def main(argv=None) -> int:
     pub.add_argument("--bundle", help="also copy a snapshot into the app, e.g. ../../app/assets/data")
     pub.set_defaults(fn=cmd_publish)
     sub.add_parser("check", help="check built files against the contract").set_defaults(fn=cmd_check)
+    sub.add_parser("coverage", help="every country question offers Malaysia, Indonesia and the US").set_defaults(fn=cmd_coverage)
     args = parser.parse_args(argv)
     return args.fn(args)
 

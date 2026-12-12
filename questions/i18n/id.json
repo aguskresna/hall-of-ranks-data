@@ -4562,7 +4562,10 @@
         ],
         "barsTitle": "Gaji Anda dibandingkan rata-rata",
         "error": "Belum ada angka penghasilan untuk {label.country}.",
-        "fallbackCaveat": "Tidak ada angka untuk kelompok persis itu di {label.country}, jadi ini memakai kelompok yang lebih luas."
+        "fallbackCaveat": "Tidak ada angka untuk kelompok persis itu di {label.country}, jadi ini memakai kelompok yang lebih luas.",
+        "notes": {
+          "dosm": "ILO tidak punya angka terbaru untuk Malaysia, jadi ini rata-rata gaji bulanan pekerja warga negara Malaysia dari DOSM. Kelompok usia DOSM tidak sama dengan ILO, jadi setiap usia dibandingkan dengan semua usia."
+        }
       },
       "text": {
         "headline": "{ratio} rata-rata",

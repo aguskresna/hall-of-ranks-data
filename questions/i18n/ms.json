@@ -4562,7 +4562,10 @@
         ],
         "barsTitle": "Gaji anda berbanding purata",
         "error": "Belum ada angka pendapatan untuk {label.country}.",
-        "fallbackCaveat": "Tiada angka untuk kumpulan tepat itu di {label.country}, jadi ini menggunakan kumpulan yang lebih luas."
+        "fallbackCaveat": "Tiada angka untuk kumpulan tepat itu di {label.country}, jadi ini menggunakan kumpulan yang lebih luas.",
+        "notes": {
+          "dosm": "ILO tiada angka terkini untuk Malaysia, jadi ini purata gaji bulanan pekerja warganegara Malaysia daripada DOSM. Kumpulan umur DOSM tidak sepadan dengan ILO, jadi setiap umur dibandingkan dengan semua umur."
+        }
       },
       "text": {
         "headline": "{ratio} purata",

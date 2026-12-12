@@ -1395,10 +1395,11 @@
       "year": "2026-01-22"
     },
     "world.ilo.earnings": {
-      "built": "2026-12-12T03:22:33+00:00",
+      "built": "2026-12-12T04:47:14+00:00",
       "file": "world/ilo_earnings.json",
       "sources": [
-        "ilostat"
+        "ilostat",
+        "opendosm"
       ],
       "year": 2025
     },

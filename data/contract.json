@@ -258,9 +258,9 @@
       "schema": "{unit:'2021 PPP $ per person per day', p:[1..99], year, coverage (share of the world's people), byBack:{'10'|'30': {year, coverage, countries}}, countries:{'<ISO3>': {year, welfare:'income'|'consumption', pop, q:[99 cut points at positions p], m:[100 percentile means]}}}"
     },
     "world.ilo.earnings": {
-      "sources": ["ilostat"], "kind": "table", "file": "world/ilo_earnings.json",
-      "description": "Average monthly earnings of employees in local currency by sex and ten-year age band, each country's latest year from 2015.",
-      "schema": "{countries:{ISO3: name}, records:{'<ISO3>|<T|F|M>|<all|15-24|25-34|35-44|45-54|55-64|65+>': {value, year}}}"
+      "sources": ["ilostat", "opendosm"], "kind": "table", "file": "world/ilo_earnings.json",
+      "description": "Average monthly earnings of employees in local currency by sex and ten-year age band, each country's latest year from 2015; Malaysia from DOSM (citizen employees, all ages).",
+      "schema": "{countries:{ISO3: name}, records:{'<ISO3>|<T|F|M>|<all|15-24|25-34|35-44|45-54|55-64|65+>': {value, year, note?}}} (note 'dosm': Malaysia, from DOSM)"
     },
     "world.wdi": {
       "sources": ["worldbank_wdi"], "kind": "table", "file": "world/wdi.json",

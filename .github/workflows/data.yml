@@ -55,6 +55,11 @@ jobs:
         id: update
         run: python -m statsapp_pipeline update ${{ inputs.sources }} ${{ inputs.force && '--force' || '' }}
 
+      # A world question without Malaysia, Indonesia or the US fails here, before deploying, unless
+      # data/coverage_gaps.json gives the reason. A data update that drops a country too.
+      - name: Check the home countries are in every country question
+        run: python -m statsapp_pipeline coverage
+
       - name: Publish the site
         run: python -m statsapp_pipeline publish --out ../site
 

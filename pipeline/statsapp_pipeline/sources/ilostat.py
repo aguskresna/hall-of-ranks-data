@@ -3,6 +3,11 @@ monthly earnings of employees by sex and age, in local currency, each country's 
 
 Downloaded from the ILOSTAT bulk service (rplumber.ilo.org). Country names come from the UN WPP
 indicators so they match the other world questions; build un_wpp first.
+
+ILOSTAT has no Malaysian earnings since 1987, so Malaysia comes from DOSM's Salaries & Wages Survey
+(my.wages, built by opendosm): the mean monthly salary of Malaysian citizen employees, by sex. DOSM's
+age groups are five years wide and come without employee counts, so they can't be put together
+into ILO's ten-year groups; Malaysia has all ages only. Its records say so ("note": "dosm").
 """
 
 from __future__ import annotations
@@ -14,7 +19,7 @@ import pandas as pd
 from ..common import PipelineError
 
 SOURCE = "ilostat"
-DEPENDS = ["un_wpp"]
+DEPENDS = ["un_wpp", "opendosm"]
 URL = "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_AGE_NB_A&format=.csv.gz"
 WATCH = [URL]
 FIRST_YEAR = 2015  # older figures are left out: wages in local currency go stale quickly
@@ -31,10 +36,16 @@ def build(ctx) -> None:
         raise PipelineError("Build un_wpp first: ILOSTAT uses its country names")
     with open(wpp_path, encoding="utf-8") as f:
         names = json.load(f)["data"]["countries"]
-    build_from(ctx, df, names)
+    wages_path = ctx.data_dir / ctx.contract["datasets"]["my.wages"]["file"]
+    my_wages = None
+    if wages_path.exists():
+        with open(wages_path, encoding="utf-8") as f:
+            env = json.load(f)
+        my_wages = (env["data"], env.get("year"))
+    build_from(ctx, df, names, my_wages)
 
 
-def build_from(ctx, df: pd.DataFrame, names: dict) -> None:
+def build_from(ctx, df: pd.DataFrame, names: dict, my_wages: tuple[dict, int] | None = None) -> None:
     for col in ("ref_area", "sex", "classif1", "time", "obs_value"):
         if col not in df.columns:
             raise PipelineError(f"The ILOSTAT file has no '{col}' column; found {list(df.columns)}")
@@ -54,6 +65,15 @@ def build_from(ctx, df: pd.DataFrame, names: dict) -> None:
             years[iso] = year
     if not countries:
         raise PipelineError("No ILOSTAT earnings matched the UN country list")
+    if my_wages and "MYS" in names and "MYS" not in countries:
+        data, year = my_wages
+        for sex, key in (("T", "both"), ("F", "female"), ("M", "male")):
+            rec = (data.get("byState") or {}).get(f"Malaysia|{key}")
+            if rec and rec.get("mean"):
+                records[f"MYS|{sex}|all"] = {"value": float(rec["mean"]), "year": int(year), "note": "dosm"}
+        if "MYS|T|all" in records:
+            countries["MYS"] = names["MYS"]
+            years["MYS"] = int(year)
     records = {k: v for k, v in records.items() if k.split("|")[0] in countries}
     ctx.write("world.ilo.earnings", {"countries": dict(sorted(countries.items(), key=lambda kv: kv[1])), "records": records},
               year=max(years.values()), note=f"Average monthly earnings of employees in local currency, each country's latest year from {FIRST_YEAR}.")

@@ -622,7 +622,10 @@
       ],
       "barsTitle": "Your pay against the average for",
       "error": "There are no earnings figures for {label.country} yet.",
-      "fallbackCaveat": "There's no figure for that exact group in {label.country}, so this uses a broader one."
+      "fallbackCaveat": "There's no figure for that exact group in {label.country}, so this uses a broader one.",
+      "notes": {
+        "dosm": "ILO has no recent figures for Malaysia, so this is DOSM's average monthly pay of Malaysian citizen employees. DOSM's age groups don't match ILO's, so every age is compared with all ages."
+      }
     },
     "text": {
       "headline": "{ratio} the average",
