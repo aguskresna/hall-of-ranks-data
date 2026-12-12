@@ -33,7 +33,8 @@ my-pay-gap, my-education-earns.
 
 Format specs (shared by the record kinds): `{"type": "money", "currency": "USD"}` (or
 `"currencyFor": countryInput`, `"currencyOf": moneyInput`), `pct` / `change` (`digits`), `compact`,
-`int`, `num` (`digits`, default 1), `years`, `oneIn`, `times`, `ordinal`, `height`, `text`
+`int`, `num` (`digits`, default 1), `years`, `oneIn`, `times`, `ordinal`, `height`, `date` (an ISO date
+as a long date, "12 December 2026"), `text`
 (`"case": "lower"`); any may add `prefix` / `suffix`. Without a format, numbers print plainly (2024).
 
 Label sources: `"@listName"` (a modes.json list), an input key (its options), or

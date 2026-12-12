@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"GDULA":[84136,223,0.08,97.31,null,0.0,0.0,null,2.24],"GDOVIN":[85357,219,0.07,95.89,null,0.0,0.0,null,2.74],"GDOWSKI":[85357,219,0.07,96.8,null,0.0,0.0,2.28,null]}}}

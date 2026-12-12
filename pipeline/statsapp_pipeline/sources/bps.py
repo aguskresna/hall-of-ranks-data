@@ -15,7 +15,11 @@ import pandas as pd
 from ..common import PipelineError
 
 SOURCE = "bps"
-MANUAL = ["poverty_line.json", "spending_brackets.csv", "wages_province_job.csv", "wages_age.csv", "cpi_groups.csv", "citations.json"]
+MANUAL = ["poverty_line.json", "spending_brackets.csv", "wages_province_job.csv", "wages_age.csv", "cpi_groups.csv",
+          "life_expectancy_province.csv", "schooling_province.csv", "internet_province.csv", "home_ownership_province.csv",
+          "unemployment_education.csv", "unemployment_age.csv", "citations.json"]
+PROVINCE_FILES = ["life_expectancy_province.csv", "schooling_province.csv", "internet_province.csv", "home_ownership_province.csv"]
+EDUCATION_CODES = {"SMP": "junior", "SMA umum": "senior", "SMA Kejuruan": "vocational", "Diploma I/II/III": "diploma", "Universitas": "university"}
 
 
 def citation(ctx, name: str) -> dict:
@@ -78,9 +82,48 @@ def cpi(ctx) -> None:
     ctx.write("id.bps.cpi", {"asOf": str(df["as_of"].iloc[0]), "overall": float(overall["change"].iloc[0]), "groups": groups}, year=str(df["as_of"].iloc[0])[:4], citation=citation(ctx, name))
 
 
+def provinces(ctx) -> None:
+    """Life expectancy, years of schooling, internet use and home ownership by province (one record each)."""
+    out: dict[str, dict] = {}
+    periods = set()
+    for name in PROVINCE_FILES:
+        df = pd.read_csv(ctx.manual(name, f"Copy it from bps.go.id (see {ctx.manual_dir / 'README.md'})."))
+        periods.update(str(p) for p in df.get("period", pd.Series(dtype=str)).dropna())
+        for _, r in df.iterrows():
+            rec = out.setdefault(str(r["province"]), {})
+            if name.startswith("life"):
+                rec["e0"] = {k: float(r[k]) for k in ("both", "male", "female") if pd.notna(r.get(k))}
+            elif name.startswith("schooling"):
+                for col, key in (("mean_years", "schoolMean"), ("expected_years", "schoolExpected"), ("mean_years_male", "schoolMale"), ("mean_years_female", "schoolFemale")):
+                    if pd.notna(r.get(col)):
+                        rec[key] = float(r[col])
+            elif name.startswith("internet"):
+                rec["online"] = float(r["share"])
+            else:
+                rec["ownHome"] = float(r["share"])
+    if "Indonesia" not in out:
+        raise PipelineError("The province tables have no Indonesia row")
+    ctx.write("id.bps.provinces", {"provinces": out}, year=max(periods) if periods else ctx.today.year,
+              citation={"tables": [citation(ctx, n) for n in PROVINCE_FILES]})
+
+
+def unemployment(ctx) -> None:
+    edu = pd.read_csv(ctx.manual("unemployment_education.csv", "Copy it from bps.go.id."))
+    age = pd.read_csv(ctx.manual("unemployment_age.csv", "Copy it from bps.go.id."))
+    by_edu = {}
+    for _, r in edu.iterrows():
+        code = EDUCATION_CODES.get(str(r["education"]).strip(), "primary")
+        by_edu[code] = float(r["rate"])
+    by_age = {str(r["age_group"]): float(r["rate"]) for _, r in age.iterrows()}
+    period = str(age["period"].iloc[0]) if "period" in age else str(ctx.today.year)
+    ctx.write("id.bps.unemployment", {"byEducation": by_edu, "byAge": {k: v for k, v in by_age.items() if k != "all"}, "all": by_age.get("all"), "period": period},
+              year=period, citation={"tables": [citation(ctx, "unemployment_education.csv"), citation(ctx, "unemployment_age.csv")]})
+
+
 def build(ctx) -> None:
     problems = []
-    for step, needed in ((poverty_line, "poverty_line.json"), (spending, "spending_brackets.csv"), (wages, "wages_province_job.csv"), (cpi, "cpi_groups.csv")):
+    for step, needed in ((poverty_line, "poverty_line.json"), (spending, "spending_brackets.csv"), (wages, "wages_province_job.csv"), (cpi, "cpi_groups.csv"),
+                         (provinces, "life_expectancy_province.csv"), (unemployment, "unemployment_education.csv")):
         if not any((folder / needed).exists() for folder in (ctx.manual_dir, ctx.raw)):
             ctx.log(f"  skipped {step.__name__}: no {needed} yet")
             continue

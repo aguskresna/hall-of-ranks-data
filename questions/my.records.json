@@ -626,5 +626,798 @@
         "Your weights are scaled to add up to 100%."
       ]
     }
+  },
+  {
+    "id": "my-pay-sector-age",
+    "mode": "my",
+    "topic": "money",
+    "title": "Pay in your sector and age",
+    "question": "How does your pay compare with people your age in your sector?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "my.formal_wages"
+    ],
+    "inputs": [
+      {
+        "key": "salary",
+        "type": "money",
+        "label": "Monthly pay",
+        "currency": "MYR",
+        "default": 3000,
+        "min": 0,
+        "step": 100
+      },
+      {
+        "key": "sector",
+        "type": "select",
+        "label": "Sector",
+        "optionsFrom": {
+          "dataset": "my.formal_wages",
+          "path": [
+            "sectors"
+          ]
+        },
+        "default": "services"
+      },
+      {
+        "key": "ageGroup",
+        "type": "select",
+        "label": "Age group",
+        "options": [
+          [
+            "<20",
+            "Under 20"
+          ],
+          [
+            "20-24",
+            "20–24"
+          ],
+          [
+            "25-29",
+            "25–29"
+          ],
+          [
+            "30-34",
+            "30–34"
+          ],
+          [
+            "35-39",
+            "35–39"
+          ],
+          [
+            "40-44",
+            "40–44"
+          ],
+          [
+            "45-49",
+            "45–49"
+          ],
+          [
+            "50-54",
+            "50–54"
+          ],
+          [
+            "55-59",
+            "55–59"
+          ],
+          [
+            "60-64",
+            "60–64"
+          ],
+          [
+            "65+",
+            "65 and over"
+          ]
+        ],
+        "default": "30-34"
+      },
+      {
+        "key": "state",
+        "type": "select",
+        "label": "State",
+        "options": "@my_states_any",
+        "flags": "my",
+        "default": "Malaysia"
+      }
+    ],
+    "params": {
+      "dataset": "my.formal_wages",
+      "amount": "salary",
+      "currency": "MYR",
+      "phrases": {
+        "inSector": {
+          "input": "sector",
+          "map": {
+            "agriculture": "in agriculture",
+            "mining": "in mining and quarrying",
+            "manufacturing": "in manufacturing",
+            "construction": "in construction",
+            "services": "in services"
+          },
+          "default": "in {label.sector}"
+        },
+        "place": {
+          "input": "state",
+          "map": {
+            "Malaysia": "Malaysia"
+          },
+          "default": "{label.state}"
+        }
+      },
+      "main": {
+        "table": [
+          "bySectorAge"
+        ],
+        "keys": [
+          "{sector}|{ageGroup}"
+        ],
+        "field": "median",
+        "parts": [
+          "sectorKey",
+          "ageKey"
+        ],
+        "label": "Aged {label.ageGroup} {inSector}"
+      },
+      "others": [
+        {
+          "table": [
+            "byState"
+          ],
+          "key": "{state}",
+          "field": "median",
+          "label": "Everyone in {place}"
+        }
+      ],
+      "barsTitle": "Your pay against the median for",
+      "error": "There are no pay figures for that sector and age yet."
+    },
+    "text": {
+      "headline": "{ratio} the median",
+      "sentence": "You earn {ratioNum} times the median monthly pay of formal-sector employees aged {label.ageGroup} {inSector}, which is {typical}.",
+      "caveats": [
+        "Formal-sector employees are those paying into the EPF; medians are DOSM's for the latest month published.",
+        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank."
+      ]
+    }
+  },
+  {
+    "id": "my-pay-in-job",
+    "mode": "my",
+    "topic": "money",
+    "title": "Pay in your job",
+    "question": "How does your pay compare with the median in your line of work?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "my.wages"
+    ],
+    "inputs": [
+      {
+        "key": "salary",
+        "type": "money",
+        "label": "Monthly pay",
+        "currency": "MYR",
+        "default": 3500,
+        "min": 0,
+        "step": 100
+      },
+      {
+        "key": "occupation",
+        "type": "select",
+        "label": "Kind of job",
+        "optionsFrom": {
+          "dataset": "my.wages",
+          "path": [
+            "occupations"
+          ]
+        },
+        "default": "professionals"
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "Compare with",
+        "options": [
+          [
+            "both",
+            "Everyone"
+          ],
+          [
+            "female",
+            "Women"
+          ],
+          [
+            "male",
+            "Men"
+          ]
+        ],
+        "default": "both"
+      }
+    ],
+    "params": {
+      "dataset": "my.wages",
+      "amount": "salary",
+      "currency": "MYR",
+      "phrases": {
+        "who": {
+          "input": "sex",
+          "map": {
+            "female": " (women)",
+            "male": " (men)"
+          },
+          "default": ""
+        }
+      },
+      "main": {
+        "table": [
+          "byOccupation"
+        ],
+        "keys": [
+          "{occupation}|{sex}"
+        ],
+        "field": "median",
+        "parts": [
+          "job",
+          "sexKey"
+        ],
+        "fields": {
+          "mean": "mean"
+        },
+        "label": "{label.occupation}{who}"
+      },
+      "others": [
+        {
+          "table": [
+            "byOccupation"
+          ],
+          "key": "overall|{sex}",
+          "field": "median",
+          "label": "Every kind of job{who}"
+        }
+      ],
+      "barsTitle": "Your pay against the median for",
+      "error": "There are no pay figures for that job yet."
+    },
+    "text": {
+      "headline": "{ratio} the median",
+      "sentence": "{label.occupation}{who} in Malaysia earn a median {typical} a month. You earn {ratioNum} times that.",
+      "stats": [
+        [
+          "Mean pay for the same group",
+          "{mean}"
+        ]
+      ],
+      "caveats": [
+        "Covers Malaysian citizens who are employees, grouped by the major job groups of MASCO, Malaysia's job classification.",
+        "Wage tables give medians, not full distributions, so this is a ratio rather than a rank."
+      ]
+    }
+  },
+  {
+    "id": "my-life-exp-state",
+    "mode": "my",
+    "topic": "body",
+    "title": "Life expectancy by state",
+    "question": "Where in Malaysia do people live longest?",
+    "kind": "compare_set",
+    "datasets": [
+      "my.life_expectancy"
+    ],
+    "inputs": [
+      {
+        "key": "states",
+        "type": "multi",
+        "label": "States",
+        "options": "@my_states_any",
+        "flags": "my",
+        "default": [
+          "Malaysia",
+          "Selangor",
+          "Kelantan",
+          "Sabah"
+        ]
+      },
+      {
+        "key": "ethnicity",
+        "type": "select",
+        "label": "Ethnic group",
+        "optionsFrom": {
+          "dataset": "my.life_expectancy",
+          "path": [
+            "ethnicities"
+          ]
+        },
+        "default": "overall"
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "For",
+        "options": [
+          [
+            "both",
+            "Everyone"
+          ],
+          [
+            "female",
+            "Women"
+          ],
+          [
+            "male",
+            "Men"
+          ]
+        ],
+        "default": "both"
+      }
+    ],
+    "params": {
+      "dataset": "my.life_expectancy",
+      "items": {
+        "input": "states"
+      },
+      "value": {
+        "path": [
+          "e0",
+          "{item}",
+          "{sex}|{ethnicity}"
+        ]
+      },
+      "labels": "@my_states_any",
+      "sort": "desc",
+      "format": {
+        "type": "years"
+      },
+      "empty": "Pick at least one state.",
+      "phrases": {
+        "summary": {
+          "many": "Of the places you picked, {firstLabel} has the longest life expectancy at birth and {lastLabel} the shortest, {spread} years apart.",
+          "one": "Life expectancy at birth in {firstLabel} is {first}."
+        }
+      },
+      "bars": {
+        "title": "Life expectancy at birth",
+        "unit": "years"
+      }
+    },
+    "text": {
+      "headline": "{first}",
+      "sentence": "{summary}",
+      "caveats": [
+        "DOSM's figures for the latest year are estimates."
+      ]
+    }
+  },
+  {
+    "id": "my-district-income",
+    "mode": "my",
+    "topic": "money",
+    "title": "Income in your district",
+    "question": "How does your household income compare with your district's?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "my.hies.district"
+    ],
+    "inputs": [
+      {
+        "key": "income",
+        "per": "month",
+        "who": "household",
+        "type": "money",
+        "label": "Household income per month",
+        "currency": "MYR",
+        "default": 6000,
+        "min": 0,
+        "step": 100
+      },
+      {
+        "key": "district",
+        "type": "select",
+        "label": "District",
+        "optionsFrom": {
+          "dataset": "my.hies.district",
+          "path": [
+            "names"
+          ]
+        },
+        "default": "Selangor|Petaling"
+      }
+    ],
+    "params": {
+      "dataset": "my.hies.district",
+      "amount": "income",
+      "currency": "MYR",
+      "main": {
+        "table": [
+          "districts"
+        ],
+        "keys": [
+          "{district}"
+        ],
+        "field": "incomeMedian",
+        "parts": [
+          "state",
+          "name"
+        ],
+        "fields": {
+          "mean": "incomeMean"
+        },
+        "label": "Households in {name}"
+      },
+      "others": [
+        {
+          "table": [
+            "states"
+          ],
+          "key": "{state}",
+          "field": "incomeMedian",
+          "label": "Households in {state}"
+        },
+        {
+          "table": [
+            "states"
+          ],
+          "key": "Malaysia",
+          "field": "incomeMedian",
+          "label": "Households in Malaysia"
+        }
+      ],
+      "barsTitle": "Your household against the median for",
+      "error": "There are no income figures for that district yet."
+    },
+    "text": {
+      "headline": "{ratio} the median",
+      "sentence": "Your household earns {ratioNum} times the median household income in {name}, which is {typical} a month.",
+      "stats": [
+        [
+          "Mean household income in {name}",
+          "{mean}"
+        ]
+      ],
+      "caveats": [
+        "Gross household income: everything everyone in the household earns, before tax.",
+        "District tables give medians and means, not full distributions, so this is a ratio rather than a rank."
+      ]
+    }
+  },
+  {
+    "id": "my-district-spending",
+    "mode": "my",
+    "topic": "home",
+    "title": "Spending in your district",
+    "question": "Does your household spend more than others in your district?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "my.hies.district"
+    ],
+    "inputs": [
+      {
+        "key": "spending",
+        "per": "month",
+        "who": "household",
+        "type": "money",
+        "label": "Household spending per month",
+        "currency": "MYR",
+        "default": 4500,
+        "min": 0,
+        "step": 100
+      },
+      {
+        "key": "district",
+        "type": "select",
+        "label": "District",
+        "optionsFrom": {
+          "dataset": "my.hies.district",
+          "path": [
+            "names"
+          ]
+        },
+        "default": "Selangor|Petaling"
+      }
+    ],
+    "params": {
+      "dataset": "my.hies.district",
+      "amount": "spending",
+      "currency": "MYR",
+      "main": {
+        "table": [
+          "districts"
+        ],
+        "keys": [
+          "{district}"
+        ],
+        "field": "spendMean",
+        "parts": [
+          "state",
+          "name"
+        ],
+        "label": "Households in {name}"
+      },
+      "others": [
+        {
+          "table": [
+            "states"
+          ],
+          "key": "{state}",
+          "field": "spendMean",
+          "label": "Households in {state}"
+        }
+      ],
+      "barsTitle": "Your household against the average for",
+      "error": "There are no spending figures for that district yet."
+    },
+    "text": {
+      "headline": "{ratio} the average",
+      "sentence": "Your household spends {ratioNum} times as much as the average household in {name}, which spends {typical} a month.",
+      "caveats": [
+        "Household spending on goods and services for the household's own use, from DOSM's household spending survey.",
+        "District tables give averages, not full distributions, so this is a ratio rather than a rank."
+      ]
+    }
+  },
+  {
+    "id": "my-car-common",
+    "mode": "my",
+    "topic": "identity",
+    "title": "How common is your car",
+    "question": "How many new cars like yours were registered last year?",
+    "kind": "item_record",
+    "datasets": [
+      "my.cars"
+    ],
+    "inputs": [
+      {
+        "key": "model",
+        "type": "select",
+        "label": "Make and model",
+        "optionsFrom": {
+          "dataset": "my.cars",
+          "path": [
+            "models"
+          ],
+          "labelField": "label"
+        },
+        "default": "Perodua|Myvi"
+      },
+      {
+        "key": "colour",
+        "type": "select",
+        "label": "Colour",
+        "optionsFrom": {
+          "dataset": "my.cars",
+          "path": [
+            "colourNames"
+          ]
+        },
+        "default": "white"
+      }
+    ],
+    "params": {
+      "dataset": "my.cars",
+      "items": {
+        "car": {
+          "path": [
+            "models",
+            "{model}"
+          ]
+        },
+        "col": {
+          "path": [
+            "models",
+            "{model}",
+            "colours",
+            "{colour}"
+          ],
+          "optional": true
+        },
+        "all": {
+          "path": []
+        },
+        "colName": {
+          "path": [
+            "colourNames",
+            "{colour}"
+          ],
+          "optional": true
+        }
+      },
+      "error": "There are no registration figures for that model.",
+      "values": {
+        "count": {
+          "field": "car.count",
+          "format": {
+            "type": "int"
+          }
+        },
+        "rank": {
+          "field": "car.rank",
+          "format": {
+            "type": "ordinal"
+          }
+        },
+        "oneIn": {
+          "field": "car.share",
+          "format": {
+            "type": "oneIn"
+          }
+        },
+        "share": {
+          "field": "car.share",
+          "format": {
+            "type": "pct",
+            "digits": 1
+          }
+        },
+        "colourShare": {
+          "field": "col",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "year": {
+          "field": "all.year"
+        },
+        "total": {
+          "field": "all.total",
+          "format": {
+            "type": "int"
+          }
+        },
+        "car": {
+          "field": "car.label"
+        },
+        "colourName": {
+          "field": "colName",
+          "format": {
+            "type": "text",
+            "case": "lower"
+          }
+        }
+      },
+      "grid": {
+        "share": "share"
+      },
+      "bars": {
+        "title": "Most registered new cars",
+        "rank": {
+          "path": [
+            "models"
+          ],
+          "by": "count",
+          "label": "label",
+          "top": 5,
+          "mark": "car"
+        },
+        "unit": "number"
+      },
+      "stats": [
+        [
+          "Of all new cars",
+          "{share}",
+          "share"
+        ],
+        [
+          "Of those, in {colourName}",
+          "{colourShare}",
+          "colourShare"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{oneIn}",
+      "sentence": "In {year}, {count} of the {total} new cars registered in Malaysia were a {car}: {oneIn}. It ranked {rank}.",
+      "caveats": [
+        "New registrations only; cars already on the road aren't counted."
+      ]
+    }
+  },
+  {
+    "id": "my-petrol-then-now",
+    "mode": "my",
+    "topic": "home",
+    "title": "Fuel price then and now",
+    "question": "How much more does a litre of fuel cost than it used to?",
+    "kind": "item_record",
+    "datasets": [
+      "my.fuel"
+    ],
+    "inputs": [
+      {
+        "key": "fuel",
+        "type": "select",
+        "label": "Fuel",
+        "optionsFrom": {
+          "dataset": "my.fuel",
+          "path": [
+            "fuels"
+          ]
+        },
+        "default": "ron97"
+      },
+      {
+        "key": "year",
+        "type": "number",
+        "label": "Compare with the year",
+        "default": 2019,
+        "min": 2017,
+        "max": 2026
+      }
+    ],
+    "params": {
+      "dataset": "my.fuel",
+      "items": {
+        "then": {
+          "path": [
+            "years",
+            "{year}",
+            "{fuel}"
+          ],
+          "error": "There's no average price for {label.fuel} in {in.year}."
+        },
+        "now": {
+          "path": [
+            "latest",
+            "{fuel}"
+          ]
+        },
+        "all": {
+          "path": []
+        }
+      },
+      "error": "There's no price for that fuel.",
+      "values": {
+        "thenPrice": {
+          "field": "then",
+          "format": {
+            "type": "num",
+            "digits": 2,
+            "prefix": "RM "
+          }
+        },
+        "nowPrice": {
+          "field": "now",
+          "format": {
+            "type": "num",
+            "digits": 2,
+            "prefix": "RM "
+          }
+        },
+        "times": {
+          "ratio": [
+            "now",
+            "then"
+          ],
+          "format": {
+            "type": "times"
+          }
+        },
+        "date": {
+          "field": "all.latestDate",
+          "format": {
+            "type": "date"
+          }
+        }
+      },
+      "bars": {
+        "title": "Price per litre",
+        "items": [
+          [
+            "Average in {in.year}",
+            "thenPrice"
+          ],
+          [
+            "Week of {date}",
+            "nowPrice"
+          ]
+        ],
+        "unit": "number"
+      }
+    },
+    "text": {
+      "headline": "{times} the {in.year} price",
+      "sentence": "{label.fuel} averaged {thenPrice} a litre in {in.year}; in the week of {date} it cost {nowPrice}.",
+      "caveats": [
+        "Until 30 September 2025 RON95 sold at RM2.05 a litre to everyone; since then eligible Malaysians pay the BUDI95 price and everyone else the RON95 price shown here.",
+        "Year figures are the average of that year's weekly prices."
+      ]
+    }
   }
 ]

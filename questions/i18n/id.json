@@ -76,6 +76,7 @@
     "pickBirthday": "Pilih tanggal ulang tahun Anda.",
     "dateNotInData": "{date} tidak ada dalam data.",
     "typeFirstName": "Ketik nama depan.",
+    "typeSurname": "Ketik nama keluarga.",
     "nameNotFound": "Nama itu tidak ada dalam catatan.",
     "enterHouseholdSize": "Masukkan minimal satu orang dalam rumah tangga.",
     "pickAtLeastOne": "Pilih minimal satu.",
@@ -2464,6 +2465,14 @@
           "first": {
             "WLD": "Seluruh dunia"
           }
+        },
+        "thenBack": {
+          "label": "Dulu dan sekarang: bandingkan dengan",
+          "options": {
+            "10": "10 tahun lalu",
+            "20": "20 tahun lalu",
+            "30": "30 tahun lalu"
+          }
         }
       },
       "params": {
@@ -2532,6 +2541,14 @@
         },
         "size": {
           "label": "Jumlah orang di rumah tangga Anda"
+        },
+        "thenBack": {
+          "label": "Dulu dan sekarang: bandingkan dengan",
+          "options": {
+            "10": "10 tahun lalu",
+            "20": "20 tahun lalu",
+            "30": "30 tahun lalu"
+          }
         }
       },
       "params": {
@@ -2559,6 +2576,11 @@
             "Hidup dengan kurang dari $3 per hari, garis kemiskinan ekstrem",
             null
           ]
+        ],
+        "caveats": [
+          {
+            "text": "Angka {thenYear} mencakup {thenCoverage} penduduk dunia: negara tanpa survei rumah tangga dalam tiga tahun dari {thenYear} tidak dihitung."
+          }
         ]
       },
       "text": {
@@ -3872,6 +3894,14 @@
       "inputs": {
         "birthDate": {
           "label": "Tanggal lahir"
+        },
+        "thenBack": {
+          "label": "Dulu dan sekarang: bandingkan dengan",
+          "options": {
+            "10": "10 tahun lalu",
+            "20": "20 tahun lalu",
+            "30": "30 tahun lalu"
+          }
         }
       },
       "params": {
@@ -4234,6 +4264,955 @@
       "text": {
         "sentence": "{share} dari {everyone} {people} di AS memenuhi semua yang Anda pilih: sekitar {oneIn}.",
         "odds": "Pilih secara acak satu orang yang sejenis kelamin dan seusia dengan Anda: ada peluang {share} dia memenuhi semua yang Anda pilih, sekitar {oneIn}."
+      }
+    },
+    "us-surname": {
+      "title": "Seberapa umum nama keluarga Anda",
+      "question": "Berapa banyak orang Amerika yang memiliki nama keluarga yang sama dengan Anda?",
+      "inputs": {
+        "surname": {
+          "label": "Nama keluarga"
+        }
+      },
+      "params": {
+        "notFound": "{surname} tidak ada dalam daftar Sensus 2010, yang hanya memuat nama keluarga yang dimiliki 100 orang atau lebih.",
+        "barsTitle": "Orang bernama {surname}, menurut ras dan asal Hispanik",
+        "races": [
+          [
+            "Kulit putih, bukan Hispanik",
+            null
+          ],
+          [
+            "Kulit hitam, bukan Hispanik",
+            null
+          ],
+          [
+            "Asia atau Kepulauan Pasifik, bukan Hispanik",
+            null
+          ],
+          [
+            "Indian Amerika atau Penduduk Asli Alaska, bukan Hispanik",
+            null
+          ],
+          [
+            "Dua ras atau lebih, bukan Hispanik",
+            null
+          ],
+          [
+            "Hispanik (ras apa pun)",
+            null
+          ]
+        ]
+      },
+      "text": {
+        "headline": "#{rank} dari {listed}",
+        "sentence": "{count} orang dalam Sensus 2010 memiliki nama keluarga {surname}: {oneIn} orang Amerika. Nama ini berada di peringkat #{rank} dari {listed} nama keluarga yang dimiliki 100 orang atau lebih.",
+        "stats": [
+          [
+            "Orang dalam berkas sensus",
+            null
+          ]
+        ],
+        "caveats": [
+          "Dari Sensus 2010; daftar nama keluarga 2020 belum terbit.",
+          "Persentase yang hanya mewakili segelintir orang disembunyikan oleh Biro Sensus AS (Census Bureau), jadi beberapa kelompok mungkin tidak muncul."
+        ]
+      }
+    },
+    "us-spending-by-income": {
+      "title": "Pengeluaran vs rumah tangga seperti Anda",
+      "question": "Apakah Anda membelanjakan lebih banyak daripada rumah tangga dengan pendapatan seperti Anda?",
+      "inputs": {
+        "spending": {
+          "label": "Pengeluaran rumah tangga per tahun"
+        },
+        "item": {
+          "label": "Untuk",
+          "options": {
+            "total": "Semuanya",
+            "housing": "Tempat tinggal",
+            "foodHome": "Belanja bahan makanan",
+            "foodAway": "Makan di luar",
+            "transport": "Transportasi",
+            "health": "Kesehatan",
+            "entertainment": "Hiburan",
+            "apparel": "Pakaian",
+            "education": "Pendidikan",
+            "insurancePensions": "Asuransi dan pensiun",
+            "giving": "Hadiah dan sumbangan"
+          }
+        },
+        "tenth": {
+          "label": "Pendapatan rumah tangga Anda berada di",
+          "options": {
+            "1": "10% pendapatan terendah",
+            "10": "10% pendapatan tertinggi"
+          }
+        }
+      },
+      "params": {
+        "main": {
+          "partPhrases": {
+            "tenthKey": {
+              "1": "sepersepuluh rumah tangga berpendapatan terendah",
+              "2": "kelompok pendapatan kedua dari sepuluh",
+              "3": "kelompok pendapatan ketiga dari sepuluh",
+              "4": "kelompok pendapatan keempat dari sepuluh",
+              "5": "kelompok pendapatan kelima dari sepuluh",
+              "6": "kelompok pendapatan keenam dari sepuluh",
+              "7": "kelompok pendapatan ketujuh dari sepuluh",
+              "8": "kelompok pendapatan kedelapan dari sepuluh",
+              "9": "kelompok pendapatan kesembilan dari sepuluh",
+              "10": "sepersepuluh rumah tangga berpendapatan tertinggi"
+            },
+            "itemKey": {
+              "total": "secara keseluruhan",
+              "housing": "untuk tempat tinggal",
+              "foodHome": "untuk bahan makanan",
+              "foodAway": "untuk makan di luar",
+              "transport": "untuk transportasi",
+              "health": "untuk kesehatan",
+              "entertainment": "untuk hiburan",
+              "apparel": "untuk pakaian",
+              "education": "untuk pendidikan",
+              "insurancePensions": "untuk asuransi dan pensiun",
+              "giving": "untuk hadiah dan sumbangan"
+            }
+          },
+          "label": "Rumah tangga dengan pendapatan seperti Anda"
+        },
+        "others": [
+          {
+            "label": "Semua rumah tangga"
+          }
+        ],
+        "barsTitle": "Pengeluaran Anda dibandingkan rata-rata",
+        "error": "Belum ada angka pengeluaran untuk kelompok itu."
+      },
+      "text": {
+        "headline": "{ratio} rata-rata",
+        "sentence": "Rumah tangga Anda membelanjakan {ratioNum} kali lipat {itemKeyPhrase} dibandingkan {tenthKeyPhrase}, yang rata-rata membelanjakan {typical} setahun.",
+        "stats": [
+          [
+            "Rata-rata pendapatan sebelum pajak di kelompok itu",
+            null
+          ]
+        ],
+        "caveats": [
+          "Rata-rata per rumah tangga (unit konsumen) dari Survei Pengeluaran Konsumen BLS; segelintir orang yang belanja besar menaikkan rata-rata.",
+          "Kelompok sepersepuluh dibagi menurut pendapatan sebelum pajak; pilihan tidak menampilkan batas dolarnya karena BLS menerbitkan rata-rata, bukan titik batas."
+        ]
+      }
+    },
+    "us-voting-age": {
+      "title": "Memilih di usia Anda",
+      "question": "Berapa banyak orang Amerika seusia Anda yang memilih pada pemilihan presiden terakhir?",
+      "inputs": {
+        "age": {
+          "label": "Usia Anda saat pemilihan",
+          "unit": "tahun"
+        },
+        "sex": {
+          "label": "Bandingkan dengan",
+          "options": {
+            "T": "Semua orang",
+            "F": "Perempuan",
+            "M": "Laki-laki"
+          }
+        }
+      },
+      "params": {
+        "error": "Belum ada angka pemilihan untuk usia itu.",
+        "values": {
+          "who": {
+            "text": {
+              "map": {
+                "T": "warga negara",
+                "F": "warga negara perempuan",
+                "M": "warga negara laki-laki"
+              },
+              "default": "warga negara"
+            }
+          }
+        },
+        "stats": [
+          [
+            "Terdaftar sebagai pemilih",
+            null,
+            null
+          ],
+          [
+            "Semua warga negara 18 tahun ke atas",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "headline": "{votedPct} memilih",
+        "sentence": "{votedPct} {who} AS berusia {ages} mengatakan mereka memilih pada November {year}.",
+        "caveats": [
+          "Orang melaporkan sendiri apakah mereka memilih dalam survei Biro Sensus AS (Census Bureau) setelah pemilihan; partisipasi yang dilaporkan sedikit di atas hitungan resmi.",
+          "Tabel memberikan usia per tahun hingga 79, lalu 80–84 dan 85 ke atas."
+        ]
+      }
+    },
+    "world-born-vs-now": {
+      "title": "Negara Anda dulu dan sekarang",
+      "question": "Bagaimana negara Anda berubah sejak Anda lahir?",
+      "inputs": {
+        "birthYear": {
+          "label": "Tahun lahir"
+        },
+        "place": {
+          "label": "Negara",
+          "first": {
+            "WLD": "Seluruh dunia"
+          }
+        }
+      },
+      "params": {
+        "name": {
+          "map": {
+            "WLD": "dunia"
+          }
+        },
+        "points": {
+          "medThen": {
+            "required": "Belum ada angka untuk {label.place} pada tahun itu."
+          }
+        },
+        "projection": {
+          "caveat": "Angka setelah 2023 adalah proyeksi PBB."
+        },
+        "stats": [
+          [
+            "Angka harapan hidup saat lahir",
+            "{e0Then} → {e0Now} tahun"
+          ],
+          [
+            "Anak per perempuan",
+            null
+          ]
+        ]
+      },
+      "text": {
+        "headline": "Usia median {medThen} → {medNow}",
+        "sentence": "Saat Anda lahir pada {v.birthYear}, separuh penduduk {name} berusia di bawah {medThen}. Pada {thisYear} usia mediannya {medNow}.",
+        "caveats": [
+          "Usia median membagi penduduk menjadi dua: separuh lebih muda, separuh lebih tua."
+        ]
+      }
+    },
+    "world-pay-vs-average": {
+      "title": "Gaji vs rata-rata negara Anda",
+      "question": "Bagaimana gaji Anda dibandingkan dengan rata-rata pekerja di tempat Anda tinggal?",
+      "inputs": {
+        "country": {
+          "label": "Tempat Anda bekerja"
+        },
+        "salary": {
+          "label": "Gaji bulanan sebelum pajak"
+        },
+        "sex": {
+          "label": "Bandingkan dengan",
+          "options": {
+            "T": "Semua orang",
+            "F": "Perempuan",
+            "M": "Laki-laki"
+          }
+        },
+        "ageGroup": {
+          "label": "Kelompok usia",
+          "options": {
+            "all": "Semua usia",
+            "65+": "65 ke atas"
+          }
+        }
+      },
+      "params": {
+        "main": {
+          "partPhrases": {
+            "sexKey": {
+              "T": "pekerja",
+              "F": "pekerja perempuan",
+              "M": "pekerja laki-laki"
+            },
+            "ageKey": {
+              "15-24": " berusia 15–24",
+              "25-34": " berusia 25–34",
+              "35-44": " berusia 35–44",
+              "45-54": " berusia 45–54",
+              "55-64": " berusia 55–64",
+              "65+": " berusia 65 ke atas"
+            }
+          }
+        },
+        "others": [
+          {
+            "label": "Semua pekerja"
+          }
+        ],
+        "barsTitle": "Gaji Anda dibandingkan rata-rata",
+        "error": "Belum ada angka penghasilan untuk {label.country}.",
+        "fallbackCaveat": "Tidak ada angka untuk kelompok persis itu di {label.country}, jadi ini memakai kelompok yang lebih luas."
+      },
+      "text": {
+        "headline": "{ratio} rata-rata",
+        "sentence": "Anda berpenghasilan {ratioNum} kali rata-rata penghasilan bulanan {sexKeyPhrase}{ageKeyPhrase} di {label.country}, yaitu {typical} pada {year}.",
+        "caveats": [
+          "Segelintir orang berpenghasilan tinggi menaikkan rata-rata, jadi kebanyakan pekerja berpenghasilan di bawahnya.",
+          "Rata-rata dalam mata uang setempat untuk {year}; gaji dan harga mungkin sudah berubah sejak itu."
+        ]
+      }
+    },
+    "world-online-then-now": {
+      "title": "Daring dulu dan sekarang",
+      "question": "Berapa banyak orang di negara Anda yang daring dulu, dan sekarang?",
+      "inputs": {
+        "country": {
+          "label": "Negara"
+        },
+        "year": {
+          "label": "Dulu, pada tahun"
+        }
+      },
+      "params": {
+        "items": {
+          "then": {
+            "error": "Tidak ada angka internet untuk {label.country} pada {in.year}."
+          }
+        },
+        "error": "Belum ada angka internet untuk {label.country}.",
+        "bars": {
+          "title": "Memakai internet",
+          "items": [
+            [
+              "Pada {in.year}",
+              null
+            ],
+            [
+              "Pada {nowYear}",
+              null
+            ]
+          ]
+        },
+        "stats": [
+          [
+            "Seluruh dunia, {worldYear}",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "sentence": "Pada {in.year}, {thenPct} penduduk {label.country} memakai internet; pada {nowYear} angkanya {nowPct}.",
+        "caveats": [
+          "Menghitung orang yang memakai internet dalam tiga bulan terakhir, sebagaimana dilaporkan negara-negara kepada ITU."
+        ]
+      }
+    },
+    "my-formal-wage-rank": {
+      "title": "Peringkat gaji sektor formal",
+      "question": "Di mana peringkat gaji bulanan Anda di antara pekerja sektor formal?",
+      "inputs": {
+        "salary": {
+          "label": "Gaji bulanan"
+        }
+      },
+      "text": {
+        "odds": "Pilih seorang pekerja sektor formal di Malaysia secara acak: ada peluang {chanceAbove} ia berpenghasilan lebih tinggi daripada Anda ({oddsAbove}).",
+        "sentence": "Gaji bulanan Anda lebih tinggi daripada sekitar {pct} pekerja sektor formal di Malaysia.",
+        "stats": [
+          [
+            "Median gaji sektor formal",
+            null
+          ]
+        ],
+        "caveats": [
+          "Pekerja sektor formal adalah mereka yang membayar iuran EPF; angkanya dari DOSM untuk bulan terbaru yang diterbitkan.",
+          "DOSM menerbitkan persentil ke-10 hingga ke-90, jadi 10% terendah dan tertinggi tidak dirinci lagi."
+        ]
+      }
+    },
+    "my-marriage-age": {
+      "title": "Usia saat menikah",
+      "question": "Apakah Anda menikah lebih muda atau lebih tua daripada kebanyakan orang?",
+      "inputs": {
+        "age": {
+          "label": "Usia saat Anda menikah",
+          "unit": "tahun"
+        },
+        "sex": {
+          "label": "Jenis kelamin"
+        },
+        "state": {
+          "label": "Negara bagian"
+        }
+      },
+      "params": {
+        "parts": [
+          {
+            "phrase": {
+              "female": "pengantin perempuan",
+              "male": "pengantin laki-laki"
+            }
+          },
+          {
+            "phrase": {
+              "Malaysia": "di Malaysia",
+              "_": "di {label}"
+            }
+          }
+        ],
+        "rangeText": {
+          "closed": "{from} sampai {to}",
+          "open": "{from} atau lebih"
+        },
+        "fallbackCaveat": "Pernikahan di {label.state} terlalu sedikit untuk setiap kelompok usia, jadi ini memakai Malaysia secara keseluruhan.",
+        "missing": "Belum ada angka pernikahan."
+      },
+      "text": {
+        "headline": "Lebih tua dari {pct}",
+        "odds": "Pilih secara acak salah satu {group} pada tahun itu: ada peluang {chanceAbove} ia lebih tua daripada Anda saat menikah.",
+        "sentence": "Anda menikah lebih tua daripada sekitar {pct} {group} pada tahun terbaru, dan lebih muda daripada {pctAbove}.",
+        "caveats": [
+          "Menghitung pernikahan yang didaftarkan pada tahun itu, baik pernikahan pertama maupun pernikahan kembali.",
+          "Usia dikelompokkan per lima tahun; di dalam tiap kelompok usia dianggap tersebar merata."
+        ]
+      }
+    },
+    "my-jobless-odds": {
+      "title": "Pengangguran di tempat Anda",
+      "question": "Berapa banyak orang seperti Anda yang ingin bekerja tetapi tidak mendapat pekerjaan?",
+      "inputs": {
+        "sex": {
+          "label": "Untuk",
+          "options": {
+            "both": "Semua orang",
+            "female": "Perempuan",
+            "male": "Laki-laki"
+          }
+        },
+        "state": {
+          "label": "Negara bagian"
+        }
+      },
+      "params": {
+        "parts": [
+          {
+            "phrase": {
+              "both": "orang",
+              "female": "perempuan",
+              "male": "laki-laki"
+            }
+          },
+          {
+            "phrase": {
+              "Malaysia": "di Malaysia",
+              "_": "di {label}"
+            }
+          }
+        ],
+        "then": {
+          "stat": [
+            "Pada {thenYear}",
+            null
+          ]
+        },
+        "missing": "Belum ada angka ketenagakerjaan untuk kelompok itu."
+      },
+      "text": {
+        "odds": "Pilih secara acak salah satu {sex} {state} yang bekerja atau mencari kerja: ada peluang {share} ia tidak punya pekerjaan ({odds}).",
+        "sentence": "{share} {sex} {state} yang bekerja atau mencari kerja tidak punya pekerjaan: itulah tingkat pengangguran.",
+        "caveats": [
+          "Pelajar, ibu rumah tangga, dan pensiunan yang tidak mencari kerja tidak dihitung."
+        ]
+      }
+    },
+    "my-pay-sector-age": {
+      "title": "Gaji di sektor dan usia Anda",
+      "question": "Bagaimana gaji Anda dibandingkan dengan orang seusia Anda di sektor Anda?",
+      "inputs": {
+        "salary": {
+          "label": "Gaji bulanan"
+        },
+        "sector": {
+          "label": "Sektor"
+        },
+        "ageGroup": {
+          "label": "Kelompok usia",
+          "options": {
+            "<20": "Di bawah 20",
+            "65+": "65 ke atas"
+          }
+        },
+        "state": {
+          "label": "Negara bagian"
+        }
+      },
+      "params": {
+        "phrases": {
+          "inSector": {
+            "map": {
+              "agriculture": "di pertanian",
+              "mining": "di pertambangan dan penggalian",
+              "manufacturing": "di industri pengolahan",
+              "construction": "di konstruksi",
+              "services": "di jasa"
+            },
+            "default": "di {label.sector}"
+          },
+          "place": {
+            "map": {
+              "Malaysia": "Malaysia"
+            }
+          }
+        },
+        "main": {
+          "label": "Berusia {label.ageGroup} {inSector}"
+        },
+        "others": [
+          {
+            "label": "Semua orang di {place}"
+          }
+        ],
+        "barsTitle": "Gaji Anda dibandingkan median",
+        "error": "Belum ada angka gaji untuk sektor dan usia itu."
+      },
+      "text": {
+        "headline": "{ratio} median",
+        "sentence": "Anda berpenghasilan {ratioNum} kali median gaji bulanan pekerja sektor formal berusia {label.ageGroup} {inSector}, yaitu {typical}.",
+        "caveats": [
+          "Pekerja sektor formal adalah mereka yang membayar iuran EPF; median dari DOSM untuk bulan terbaru yang diterbitkan.",
+          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+        ]
+      }
+    },
+    "my-pay-in-job": {
+      "title": "Gaji di pekerjaan Anda",
+      "question": "Bagaimana gaji Anda dibandingkan dengan median di bidang pekerjaan Anda?",
+      "inputs": {
+        "salary": {
+          "label": "Gaji bulanan"
+        },
+        "occupation": {
+          "label": "Jenis pekerjaan"
+        },
+        "sex": {
+          "label": "Bandingkan dengan",
+          "options": {
+            "both": "Semua orang",
+            "female": "Perempuan",
+            "male": "Laki-laki"
+          }
+        }
+      },
+      "params": {
+        "phrases": {
+          "who": {
+            "map": {
+              "female": " (perempuan)",
+              "male": " (laki-laki)"
+            }
+          }
+        },
+        "others": [
+          {
+            "label": "Semua jenis pekerjaan{who}"
+          }
+        ],
+        "barsTitle": "Gaji Anda dibandingkan median",
+        "error": "Belum ada angka gaji untuk pekerjaan itu."
+      },
+      "text": {
+        "headline": "{ratio} median",
+        "sentence": "{label.occupation}{who} di Malaysia bergaji median {typical} sebulan. Anda berpenghasilan {ratioNum} kali itu.",
+        "stats": [
+          [
+            "Rata-rata gaji kelompok yang sama",
+            null
+          ]
+        ],
+        "caveats": [
+          "Mencakup warga negara Malaysia yang menjadi pekerja, dikelompokkan menurut golongan pokok MASCO, klasifikasi jabatan Malaysia.",
+          "Tabel gaji memberikan median, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+        ]
+      }
+    },
+    "my-life-exp-state": {
+      "title": "Angka harapan hidup per negara bagian",
+      "question": "Di mana di Malaysia orang hidup paling lama?",
+      "inputs": {
+        "states": {
+          "label": "Negara bagian"
+        },
+        "ethnicity": {
+          "label": "Kelompok etnis"
+        },
+        "sex": {
+          "label": "Untuk",
+          "options": {
+            "both": "Semua orang",
+            "female": "Perempuan",
+            "male": "Laki-laki"
+          }
+        }
+      },
+      "params": {
+        "empty": "Pilih minimal satu negara bagian.",
+        "phrases": {
+          "summary": {
+            "many": "Dari tempat yang Anda pilih, {firstLabel} memiliki angka harapan hidup saat lahir tertinggi dan {lastLabel} terendah, selisih {spread} tahun.",
+            "one": "Angka harapan hidup saat lahir di {firstLabel} adalah {first}."
+          }
+        },
+        "bars": {
+          "title": "Angka harapan hidup saat lahir"
+        }
+      },
+      "text": {
+        "caveats": [
+          "Angka DOSM untuk tahun terbaru adalah perkiraan."
+        ]
+      }
+    },
+    "my-district-income": {
+      "title": "Pendapatan di distrik Anda",
+      "question": "Bagaimana pendapatan rumah tangga Anda dibandingkan dengan distrik Anda?",
+      "inputs": {
+        "income": {
+          "label": "Pendapatan rumah tangga per bulan"
+        },
+        "district": {
+          "label": "Distrik"
+        }
+      },
+      "params": {
+        "main": {
+          "label": "Rumah tangga di {name}"
+        },
+        "others": [
+          {
+            "label": "Rumah tangga di {state}"
+          },
+          {
+            "label": "Rumah tangga di Malaysia"
+          }
+        ],
+        "barsTitle": "Rumah tangga Anda dibandingkan median",
+        "error": "Belum ada angka pendapatan untuk distrik itu."
+      },
+      "text": {
+        "headline": "{ratio} median",
+        "sentence": "Rumah tangga Anda berpenghasilan {ratioNum} kali median pendapatan rumah tangga di {name}, yaitu {typical} sebulan.",
+        "stats": [
+          [
+            "Rata-rata pendapatan rumah tangga di {name}",
+            null
+          ]
+        ],
+        "caveats": [
+          "Pendapatan kotor rumah tangga: semua penghasilan seluruh anggota rumah tangga, sebelum pajak.",
+          "Tabel distrik memberikan median dan rata-rata, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+        ]
+      }
+    },
+    "my-district-spending": {
+      "title": "Pengeluaran di distrik Anda",
+      "question": "Apakah rumah tangga Anda membelanjakan lebih banyak daripada yang lain di distrik Anda?",
+      "inputs": {
+        "spending": {
+          "label": "Pengeluaran rumah tangga per bulan"
+        },
+        "district": {
+          "label": "Distrik"
+        }
+      },
+      "params": {
+        "main": {
+          "label": "Rumah tangga di {name}"
+        },
+        "others": [
+          {
+            "label": "Rumah tangga di {state}"
+          }
+        ],
+        "barsTitle": "Rumah tangga Anda dibandingkan rata-rata",
+        "error": "Belum ada angka pengeluaran untuk distrik itu."
+      },
+      "text": {
+        "headline": "{ratio} rata-rata",
+        "sentence": "Rumah tangga Anda membelanjakan {ratioNum} kali lipat rata-rata rumah tangga di {name}, yang membelanjakan {typical} sebulan.",
+        "caveats": [
+          "Pengeluaran rumah tangga untuk barang dan jasa bagi keperluan rumah tangga sendiri, dari survei pengeluaran rumah tangga DOSM.",
+          "Tabel distrik memberikan rata-rata, bukan sebaran lengkap, jadi ini rasio, bukan peringkat."
+        ]
+      }
+    },
+    "my-car-common": {
+      "title": "Seberapa umum mobil Anda",
+      "question": "Berapa banyak mobil baru seperti milik Anda yang didaftarkan tahun lalu?",
+      "inputs": {
+        "model": {
+          "label": "Merek dan model"
+        },
+        "colour": {
+          "label": "Warna"
+        }
+      },
+      "params": {
+        "error": "Belum ada angka pendaftaran untuk model itu.",
+        "bars": {
+          "title": "Mobil baru yang paling banyak didaftarkan"
+        },
+        "stats": [
+          [
+            "Dari semua mobil baru",
+            null,
+            null
+          ],
+          [
+            "Dari jumlah itu, berwarna {colourName}",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "sentence": "Pada {year}, {count} dari {total} mobil baru yang didaftarkan di Malaysia adalah {car}: {oneIn}. Mobil ini berada di peringkat {rank}.",
+        "caveats": [
+          "Hanya pendaftaran baru; mobil yang sudah di jalan tidak dihitung."
+        ]
+      }
+    },
+    "my-petrol-then-now": {
+      "title": "Harga BBM dulu dan sekarang",
+      "question": "Berapa lebih mahal seliter BBM dibandingkan dulu?",
+      "inputs": {
+        "fuel": {
+          "label": "BBM"
+        },
+        "year": {
+          "label": "Bandingkan dengan tahun"
+        }
+      },
+      "params": {
+        "items": {
+          "then": {
+            "error": "Tidak ada harga rata-rata untuk {label.fuel} pada {in.year}."
+          }
+        },
+        "error": "Tidak ada harga untuk BBM itu.",
+        "bars": {
+          "title": "Harga per liter",
+          "items": [
+            [
+              "Rata-rata pada {in.year}",
+              null
+            ],
+            [
+              "Pekan {date}",
+              null
+            ]
+          ]
+        }
+      },
+      "text": {
+        "headline": "{times} harga {in.year}",
+        "sentence": "{label.fuel} rata-rata {thenPrice} per liter pada {in.year}; pada pekan {date} harganya {nowPrice}.",
+        "caveats": [
+          "Hingga 30 September 2025 RON95 dijual RM2,05 per liter untuk semua orang; sejak itu warga Malaysia yang memenuhi syarat membayar harga BUDI95 dan orang lain membayar harga RON95 yang ditampilkan di sini.",
+          "Angka tahunan adalah rata-rata harga mingguan tahun itu."
+        ]
+      }
+    },
+    "id-life-exp-province": {
+      "title": "Angka harapan hidup per provinsi",
+      "question": "Di mana di Indonesia orang hidup paling lama?",
+      "inputs": {
+        "provinces": {
+          "label": "Provinsi"
+        },
+        "sex": {
+          "label": "Untuk",
+          "options": {
+            "both": "Semua orang",
+            "female": "Perempuan",
+            "male": "Laki-laki"
+          }
+        }
+      },
+      "params": {
+        "empty": "Pilih minimal satu provinsi.",
+        "phrases": {
+          "summary": {
+            "many": "Dari tempat yang Anda pilih, {firstLabel} memiliki angka harapan hidup saat lahir tertinggi dan {lastLabel} terendah, selisih {spread} tahun.",
+            "one": "Angka harapan hidup saat lahir di {firstLabel} adalah {first}."
+          }
+        },
+        "bars": {
+          "title": "Angka harapan hidup saat lahir"
+        }
+      }
+    },
+    "id-schooling-rank": {
+      "title": "Lama sekolah",
+      "question": "Bagaimana lama sekolah Anda dibandingkan dengan provinsi Anda?",
+      "inputs": {
+        "years": {
+          "label": "Lama sekolah Anda",
+          "unit": "tahun"
+        },
+        "provinces": {
+          "label": "Provinsi"
+        }
+      },
+      "params": {
+        "empty": "Pilih minimal satu provinsi.",
+        "you": {
+          "label": "Anda"
+        },
+        "phrases": {
+          "summary": {
+            "many": "Penduduk usia 25 tahun ke atas rata-rata paling lama bersekolah di {firstLabel} ({first}) dan paling singkat di {lastLabel} ({last}).",
+            "one": "Penduduk usia 25 tahun ke atas di {firstLabel} rata-rata bersekolah {first} tahun."
+          }
+        },
+        "bars": {
+          "title": "Rata-rata lama sekolah, usia 25 tahun ke atas"
+        }
+      },
+      "text": {
+        "headline": "Di atas {fewer} dari {total}",
+        "sentence": "Dengan {you} tahun sekolah, Anda bersekolah lebih lama daripada rata-rata orang dewasa di {fewer} dari {total} tempat yang Anda pilih. {summary}",
+        "caveats": [
+          "Lama sekolah menghitung tahun sekolah yang diselesaikan: enam untuk SD, sembilan hingga SMP, dua belas hingga SMA."
+        ]
+      }
+    },
+    "id-jobless-odds": {
+      "title": "Pengangguran menurut pendidikan",
+      "question": "Berapa banyak orang dengan pendidikan seperti Anda yang ingin bekerja tetapi tidak mendapat pekerjaan?",
+      "inputs": {
+        "education": {
+          "label": "Pendidikan tertinggi yang ditamatkan",
+          "options": {
+            "primary": "SD atau lebih rendah",
+            "junior": "SMP",
+            "senior": "SMA",
+            "vocational": "SMK",
+            "diploma": "Diploma I/II/III",
+            "university": "Universitas"
+          }
+        },
+        "ageGroup": {
+          "label": "Kelompok usia",
+          "options": {
+            "60+": "60 ke atas"
+          }
+        }
+      },
+      "params": {
+        "error": "Belum ada angka pengangguran untuk kelompok itu.",
+        "values": {
+          "eduName": {
+            "text": {
+              "map": {
+                "primary": "SD atau lebih rendah",
+                "junior": "SMP",
+                "senior": "SMA",
+                "vocational": "SMK",
+                "diploma": "diploma (I, II, atau III)",
+                "university": "universitas"
+              }
+            }
+          }
+        },
+        "stats": [
+          [
+            "Penduduk berusia {label.ageGroup}",
+            null,
+            null
+          ],
+          [
+            "Semua orang",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "sentence": "{eduRate} orang berpendidikan tertinggi {eduName} yang bekerja atau mencari kerja tidak punya pekerjaan.",
+        "caveats": [
+          "Tingkat pengangguran terbuka dari Survei Angkatan Kerja Nasional BPS Agustus {period}; orang yang tidak mencari kerja tidak dihitung."
+        ]
+      }
+    },
+    "id-own-home": {
+      "title": "Memiliki rumah sendiri",
+      "question": "Berapa banyak rumah tangga di provinsi Anda yang memiliki rumah sendiri?",
+      "inputs": {
+        "province": {
+          "label": "Provinsi"
+        }
+      },
+      "params": {
+        "error": "Belum ada angka untuk provinsi itu.",
+        "values": {
+          "where": {
+            "text": {
+              "map": {
+                "Indonesia": "Indonesia"
+              }
+            }
+          }
+        },
+        "stats": [
+          [
+            "Seluruh Indonesia",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "sentence": "{share} rumah tangga di {where} tinggal di rumah milik sendiri.",
+        "caveats": [
+          "Menghitung rumah tangga yang menempati rumah milik sendiri, apa pun surat-suratnya; kontrak, sewa, bebas sewa, atau rumah dinas dihitung tidak memiliki."
+        ]
+      }
+    },
+    "id-online": {
+      "title": "Daring di provinsi Anda",
+      "question": "Berapa banyak orang di provinsi Anda yang memakai internet?",
+      "inputs": {
+        "province": {
+          "label": "Provinsi"
+        }
+      },
+      "params": {
+        "error": "Belum ada angka untuk provinsi itu.",
+        "values": {
+          "where": {
+            "text": {
+              "map": {
+                "Indonesia": "Indonesia"
+              }
+            }
+          }
+        },
+        "stats": [
+          [
+            "Seluruh Indonesia",
+            null,
+            null
+          ]
+        ]
+      },
+      "text": {
+        "sentence": "{share} penduduk usia 5 tahun ke atas di {where} memakai internet dalam tiga bulan terakhir.",
+        "odds": "Pilih secara acak seseorang berusia 5 tahun ke atas di {where}: ada peluang {share} ia daring dalam tiga bulan terakhir."
       }
     }
   }

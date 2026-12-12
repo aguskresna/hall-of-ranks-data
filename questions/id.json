@@ -128,6 +128,26 @@
         "label": "Birth date",
         "default": "1995-06-15",
         "min": "1900-01-01"
+      },
+      {
+        "key": "thenBack",
+        "type": "select",
+        "label": "Then and now: compare with",
+        "options": [
+          [
+            "10",
+            "10 years ago"
+          ],
+          [
+            "20",
+            "20 years ago"
+          ],
+          [
+            "30",
+            "30 years ago"
+          ]
+        ],
+        "default": "20"
       }
     ],
     "params": {
@@ -140,6 +160,7 @@
       ],
       "then": {
         "dataset": "world.wpp.pop_age_then",
+        "backInput": "thenBack",
         "stat": [
           "Same age in {thenYear}",
           "Older than {youngerThen}"

@@ -35,6 +35,19 @@ FILES = {
     "lifetables": ["demography/lifetables.parquet", "population/lifetables.parquet"],
     "lifetables_state": ["demography/lifetables_state.parquet", "population/lifetables_state.parquet"],
     "cpi_headline": ["cpi/cpi_2d.parquet", "cpi/cpi_headline.parquet"],
+    "formal_wages_percentile": ["labour/formal_wages_percentile.parquet"],
+    "formal_wages_state": ["labour/formal_wages_state.parquet"],
+    "formal_wages_msic_age": ["labour/formal_wages_msic_age.parquet"],
+    "wages_occupation": ["labour/wages_occupation.parquet"],
+    "life_expectancy": ["demography/life_expectancy.parquet"],
+    "life_expectancy_state_ethnic": ["demography/life_expectancy_state_ethnic.parquet"],
+    "hh_income": ["hies/hh_income.parquet"],
+    "hies_state": ["hies/hies_state.parquet"],
+    "hies_district": ["hies/hies_district.parquet"],
+    "marriages_age": ["demography/marriages_age.parquet"],
+    "marriages_state_age": ["demography/marriages_state_age.parquet"],
+    "lfs_state_sex": ["labour/lfs_state_sex.parquet"],
+    "lfs_year_sex": ["labour/lfs_year_sex.parquet"],
 }
 
 ETHNICITY = {
@@ -48,6 +61,16 @@ CPI_DIVISIONS = {
     "09": "Recreation, sport and culture", "10": "Education", "11": "Restaurants and accommodation",
     "12": "Insurance and financial services", "13": "Personal care and other",
 }
+OCCUPATIONS = {
+    "managers": "Managers", "professionals": "Professionals", "technicians": "Technicians and associate professionals",
+    "clerical": "Clerical support workers", "service_sales": "Service and sales workers",
+    "agriculture": "Skilled agricultural, forestry and fishery workers", "craft": "Craft and related trades workers",
+    "operators": "Plant and machine operators and assemblers", "elementary": "Elementary occupations",
+}
+SECTORS = {"agriculture": "Agriculture", "mining": "Mining and quarrying", "manufacturing": "Manufacturing",
+           "construction": "Construction", "services": "Services"}
+LE_ETHNICITY = {"overall": "Everyone", "citizen": "Citizens", "bumi": "Bumiputera", "bumi_malay": "Malay",
+                "bumi_other": "Other Bumiputera", "chinese": "Chinese", "indian": "Indian", "noncitizen": "Non-citizens"}
 
 
 MANUAL = [f"{cid}.csv" for cid in FILES]
@@ -197,7 +220,11 @@ def wages(ctx) -> None:
     by_state, _ = wage_table(frame(ctx, "wages_state"), ["state"], "state")
     by_age, _ = wage_table(frame(ctx, "wages_age"), ["age", "age_group"], "age group", norm_age)
     by_edu, levels = wage_table(frame(ctx, "wages_education"), ["education", "edu", "qualification"], "education")
-    ctx.write("my.wages", {"byState": by_state, "byAge": by_age, "byEducation": by_edu, "educationLevels": [l for l in levels if l.lower() not in ("overall", "all")]},
+    year = wage_table.year
+    by_occ, _ = wage_table(frame(ctx, "wages_occupation"), ["occupation"], "occupation")
+    wage_table.year = year
+    ctx.write("my.wages", {"byState": by_state, "byAge": by_age, "byEducation": by_edu, "educationLevels": [l for l in levels if l.lower() not in ("overall", "all")],
+                           "byOccupation": by_occ, "occupations": OCCUPATIONS},
               year=wage_table.year or ctx.today.year, note="Monthly salaries and wages of Malaysian citizen employees.")
 
 
@@ -273,9 +300,120 @@ def cpi(ctx) -> None:
     ctx.write("my.cpi", {"asOf": last.strftime("%Y-%m"), "overall": round(float(change["overall"]), 4), "groups": groups}, year=last.year)
 
 
+def month_of(rows: pd.DataFrame) -> str:
+    return str(pd.to_datetime(rows["date"]).max().strftime("%Y-%m"))
+
+
+def formal_wages(ctx) -> None:
+    """EPF-based monthly wages of formal-sector employees: deciles, state medians, sector x age medians."""
+    pct = latest(frame(ctx, "formal_wages_percentile"))
+    row = pct.iloc[0]
+    positions = [10, 20, 30, 40, 50, 60, 70, 80, 90]
+    q = [float(row[f"p{k}"]) for k in positions]
+    if any(pd.isna(v) for v in q):
+        raise PipelineError("The formal wage percentile table has blank deciles")
+    q = [round(float(x)) for x in np.maximum.accumulate(q)]
+    st = latest(frame(ctx, "formal_wages_state"))
+    by_state = {str(r["state"]): {"median": round(float(r["wages_median"])), "employees": int(r["employees"])}
+                for _, r in st.iterrows() if pd.notna(r["wages_median"])}
+    sa = latest(frame(ctx, "formal_wages_msic_age"))
+    by_sector_age = {}
+    for _, r in sa.iterrows():
+        if pd.isna(r["wages_median"]) or str(r["sector"]) not in SECTORS:
+            continue
+        age = {"below_20": "<20", "65_above": "65+"}.get(str(r["age"]), str(r["age"]))
+        by_sector_age[f"{r['sector']}|{age}"] = {"median": round(float(r["wages_median"])), "employees": int(r["employees"])}
+    ages = ["<20", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65+"]
+    ctx.write("my.formal_wages", {
+        "asOf": month_of(pct), "p": positions, "groups": {"Malaysia": q}, "byState": by_state,
+        "bySectorAge": by_sector_age, "sectors": SECTORS, "ages": ages,
+    }, year=year_of(pct), note="Monthly wages of formal-sector employees (EPF contributors), as of the month in asOf. "
+                               "DOSM publishes deciles only, so the bottom and top 10% have no cut points.")
+
+
+def life_expectancy(ctx) -> None:
+    st = latest(frame(ctx, "life_expectancy_state_ethnic"))
+    nat = latest(frame(ctx, "life_expectancy"))
+    out: dict[str, dict] = {}
+    for df, state in ((st, None), (nat, "Malaysia")):
+        for _, r in df.iterrows():
+            if pd.isna(r["life_expectancy"]):
+                continue
+            place = state or str(r["state"])
+            out.setdefault(place, {})[f"{norm_sex(r['sex'])}|{r['ethnicity']}"] = round(float(r["life_expectancy"]), 1)
+    ctx.write("my.life_expectancy", {"e0": out, "ethnicities": LE_ETHNICITY, "states": sorted(k for k in out if k != "Malaysia")},
+              year=year_of(st), note="Life expectancy at birth by state, sex and ethnic group. DOSM marks the latest year as an estimate.")
+
+
+def districts(ctx) -> None:
+    dist = frame(ctx, "hies_district")
+    dist = dist[pd.to_datetime(dist["date"]) == pd.to_datetime(dist["date"]).max()]
+    states = latest(frame(ctx, "hies_state"))
+    nat = latest(frame(ctx, "hh_income"))
+
+    def rec(r):
+        out = {"incomeMedian": round(float(r["income_median"])), "incomeMean": round(float(r["income_mean"]))}
+        for k, col in (("spendMean", "expenditure_mean"), ("gini", "gini"), ("poverty", "poverty")):
+            if col in r and pd.notna(r[col]):
+                out[k] = round(float(r[col]), 3) if k == "gini" else (round(float(r[col]) / 100, 3) if k == "poverty" else round(float(r[col])))
+        return out
+
+    districts_ = {f"{r['state']}|{r['district']}": rec(r) for _, r in dist.iterrows() if pd.notna(r["income_median"])}
+    names = {k: f"{k.split('|')[1]}, {k.split('|')[0]}" for k in districts_}
+    by_state = {str(r["state"]): rec(r) for _, r in states.iterrows() if pd.notna(r["income_median"])}
+    by_state["Malaysia"] = rec(nat.iloc[0])
+    ctx.write("my.hies.district", {"districts": districts_, "names": dict(sorted(names.items(), key=lambda kv: kv[1])), "states": by_state},
+              year=year_of(dist), note="Monthly gross household income (median and mean), mean household spending, Gini and the share in absolute poverty, by district and state.")
+
+
+def marriages(ctx) -> None:
+    st = latest(frame(ctx, "marriages_state_age"))
+    nat = latest(frame(ctx, "marriages_age")).assign(state="Malaysia")
+    df = pd.concat([st, nat], ignore_index=True)
+    df = df.assign(_age=df["age"].astype(str).str.replace(" ", ""))
+    df = df[df["_age"].str.lower() != "all"]
+    groups = {}
+    for (state, sex), rows in df.groupby(["state", "sex"]):
+        brackets = []
+        if rows["abs"].isna().any():  # a suppressed cell: leave the group out, the app falls back to Malaysia
+            continue
+        total = float(rows["abs"].sum())
+        if total <= 0:
+            continue
+        for _, r in rows.iterrows():
+            a = r["_age"]
+            if a.startswith("<"):
+                lo, hi = 15, int(a[1:])  # DOSM's youngest group; the legal minimum age is below 18 only with consent
+            elif a.endswith("+"):
+                lo, hi = int(a[:-1]), None
+            else:
+                lo, hi = (int(x) for x in a.split("-"))
+                hi += 1
+            brackets.append((lo, hi, float(r["abs"]) / total))
+        brackets.sort(key=lambda b: b[0])
+        groups[f"{norm_sex(sex)}|{state}"] = [[lo, hi, round(sh, 4)] for lo, hi, sh in brackets]
+    ctx.write("my.marriage_age", {"groups": groups}, year=year_of(st),
+              note="Marriages registered in the year by the age of the bride or groom at marriage: [from age, to age (exclusive), share].")
+
+
+def labour(ctx) -> None:
+    st = frame(ctx, "lfs_state_sex")
+    nat = frame(ctx, "lfs_year_sex").assign(state="Malaysia")
+    df = pd.concat([st, nat], ignore_index=True)
+    df = df.assign(_y=pd.to_datetime(df["date"]).dt.year)
+    last = int(df["_y"].max())
+    then = last - 10
+
+    def shares(year):
+        rows = df[df["_y"] == year]
+        return {f"{norm_sex(r['sex'])}|{r['state']}": round(float(r["u_rate"]) / 100, 4) for _, r in rows.iterrows() if pd.notna(r["u_rate"])}
+    ctx.write("my.labour", {"year": last, "groups": shares(last), "then": {"year": then, "groups": shares(then)}}, year=last,
+              note="Unemployment rate: unemployed people as a share of the labour force (those working or looking for work), by state and sex.")
+
+
 def build(ctx) -> None:
     problems = []
-    for step in (hies, wages, population, lifetables, cpi):
+    for step in (hies, wages, population, lifetables, cpi, formal_wages, life_expectancy, districts, marriages, labour):
         try:
             step(ctx)
         except PipelineError as e:

@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"GFELLER":[44957,477,0.16,94.13,null,0.0,0.0,null,5.03],"GFROERER":[131379,129,0.04,100.0,0.0,0.0,0.0,0.0,0.0],"GFELL":[137327,122,0.04,96.72,null,0.0,0.0,0.0,null]}}}

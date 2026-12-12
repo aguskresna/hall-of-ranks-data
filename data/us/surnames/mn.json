@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"MNATSAKANYAN":[71678,272,0.09,95.96,0.0,null,0.0,3.31,null],"MNICH":[80419,236,0.08,98.31,0.0,0.0,0.0,null,null]}}}

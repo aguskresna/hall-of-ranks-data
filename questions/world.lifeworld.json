@@ -56,14 +56,41 @@
         "default": 1,
         "min": 1,
         "max": 20
+      },
+      {
+        "key": "thenBack",
+        "type": "select",
+        "label": "Then and now: compare with",
+        "options": [
+          [
+            "10",
+            "10 years ago"
+          ],
+          [
+            "20",
+            "20 years ago"
+          ],
+          [
+            "30",
+            "30 years ago"
+          ]
+        ],
+        "default": "20"
       }
     ],
     "params": {
       "climb": true,
       "pip": "world.pip.percentiles",
       "then": {
-        "pip": "world.pip.percentiles_then"
+        "pip": "world.pip.percentiles_then",
+        "backInput": "thenBack"
       },
+      "caveats": [
+        {
+          "text": "The {thenYear} figures cover {thenCoverage} of the world's people: countries without a household survey within three years of {thenYear} are left out.",
+          "when": "thenPartial"
+        }
+      ],
       "wdi": "world.wdi",
       "wpp": "world.wpp.indicators",
       "country": "country",
@@ -1389,6 +1416,136 @@
       "caveats": [
         "Country averages cover people aged 15 to 64 and every day of the week.",
         "OECD publishes sleep together with eating and personal hygiene, so the country figure is for all three."
+      ]
+    }
+  },
+  {
+    "id": "world-born-vs-now",
+    "mode": "world",
+    "topic": "people",
+    "title": "Your country then and now",
+    "question": "How has your country changed since you were born?",
+    "kind": "wpp_series",
+    "datasets": [
+      "world.wpp.indicators"
+    ],
+    "inputs": [
+      {
+        "key": "birthYear",
+        "type": "number",
+        "label": "Birth year",
+        "default": 1990,
+        "min": 1950,
+        "max": 2026
+      },
+      {
+        "key": "place",
+        "type": "select",
+        "label": "Country",
+        "default": "IDN",
+        "optionsFrom": {
+          "dataset": "world.wpp.indicators",
+          "path": [
+            "countries"
+          ],
+          "exclude": [
+            "WLD"
+          ],
+          "first": [
+            [
+              "WLD",
+              "The whole world"
+            ]
+          ]
+        },
+        "flags": "iso3"
+      }
+    ],
+    "params": {
+      "dataset": "world.wpp.indicators",
+      "name": {
+        "input": "place",
+        "map": {
+          "WLD": "the world"
+        },
+        "default": "{label.place}"
+      },
+      "points": {
+        "medThen": {
+          "series": "medAge",
+          "country": "{place}",
+          "year": "{v.birthYear}",
+          "format": "num",
+          "digits": 1,
+          "required": "There are no figures for {label.place} in that year."
+        },
+        "medNow": {
+          "series": "medAge",
+          "country": "{place}",
+          "year": "{thisYear}",
+          "format": "num",
+          "digits": 1
+        },
+        "e0Then": {
+          "series": "e0",
+          "country": "{place}",
+          "year": "{v.birthYear}",
+          "format": "num",
+          "digits": 1
+        },
+        "e0Now": {
+          "series": "e0",
+          "country": "{place}",
+          "year": "{thisYear}",
+          "format": "num",
+          "digits": 1
+        },
+        "tfrThen": {
+          "series": "tfr",
+          "country": "{place}",
+          "year": "{v.birthYear}",
+          "format": "num",
+          "digits": 1
+        },
+        "tfrNow": {
+          "series": "tfr",
+          "country": "{place}",
+          "year": "{thisYear}",
+          "format": "num",
+          "digits": 1
+        }
+      },
+      "projection": {
+        "after": 2023,
+        "caveat": "Figures after 2023 are UN projections."
+      },
+      "pair": [
+        {
+          "label": "{v.birthYear}",
+          "value": "medThen",
+          "main": true
+        },
+        {
+          "label": "{thisYear}",
+          "value": "medNow"
+        }
+      ],
+      "stats": [
+        [
+          "Life expectancy at birth",
+          "{e0Then} → {e0Now} years"
+        ],
+        [
+          "Children per woman",
+          "{tfrThen} → {tfrNow}"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "Median age {medThen} → {medNow}",
+      "sentence": "When you were born in {v.birthYear}, half the people in {name} were younger than {medThen}. In {thisYear} the median age is {medNow}.",
+      "caveats": [
+        "The median age splits the population in two: half are younger, half older."
       ]
     }
   }

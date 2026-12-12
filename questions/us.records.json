@@ -1504,5 +1504,400 @@
       "odds": "Pick a random one of the {people} born from {first} to {last}: there's a {share} chance they're {sign} ({odds}).",
       "sentence": "{share} of {people} born from {first} to {last} are {sign}, against {even} if births were spread evenly."
     }
+  },
+  {
+    "id": "us-surname",
+    "mode": "us",
+    "topic": "identity",
+    "title": "How common is your surname",
+    "question": "How many Americans share your surname?",
+    "kind": "surname_share",
+    "datasets": [
+      "us.census.surnames",
+      "us.census.surname_totals"
+    ],
+    "inputs": [
+      {
+        "key": "surname",
+        "type": "text",
+        "label": "Surname",
+        "default": "Garcia",
+        "maxLength": 40
+      }
+    ],
+    "params": {
+      "dataset": "us.census.surnames",
+      "totals": "us.census.surname_totals",
+      "name": "surname",
+      "notFound": "{surname} isn't in the 2010 Census list, which only has surnames shared by 100 or more people.",
+      "barsTitle": "People named {surname}, by race and Hispanic origin",
+      "races": [
+        [
+          "White, not Hispanic",
+          3
+        ],
+        [
+          "Black, not Hispanic",
+          4
+        ],
+        [
+          "Asian or Pacific Islander, not Hispanic",
+          5
+        ],
+        [
+          "American Indian or Alaska Native, not Hispanic",
+          6
+        ],
+        [
+          "Two or more races, not Hispanic",
+          7
+        ],
+        [
+          "Hispanic (any race)",
+          8
+        ]
+      ]
+    },
+    "text": {
+      "headline": "#{rank} of {listed}",
+      "sentence": "{count} people in the 2010 Census had the surname {surname}: {oneIn} Americans. It ranked #{rank} of the {listed} surnames shared by 100 or more people.",
+      "stats": [
+        [
+          "People in the census file",
+          "{people}"
+        ]
+      ],
+      "caveats": [
+        "From the 2010 Census; the 2020 surname list isn't out yet.",
+        "Shares smaller than a few people are hidden by the Census Bureau, so some groups may be missing."
+      ]
+    }
+  },
+  {
+    "id": "us-spending-by-income",
+    "mode": "us",
+    "topic": "money",
+    "title": "Spending vs households like yours",
+    "question": "Do you spend more than households with incomes like yours?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "us.ce.deciles"
+    ],
+    "inputs": [
+      {
+        "key": "spending",
+        "per": "year",
+        "who": "household",
+        "type": "money",
+        "label": "Household spending per year",
+        "currency": "USD",
+        "default": 60000,
+        "min": 0,
+        "step": 500
+      },
+      {
+        "key": "item",
+        "type": "select",
+        "label": "On",
+        "options": [
+          [
+            "total",
+            "Everything"
+          ],
+          [
+            "housing",
+            "Housing"
+          ],
+          [
+            "foodHome",
+            "Groceries"
+          ],
+          [
+            "foodAway",
+            "Eating out"
+          ],
+          [
+            "transport",
+            "Transport"
+          ],
+          [
+            "health",
+            "Health care"
+          ],
+          [
+            "entertainment",
+            "Entertainment"
+          ],
+          [
+            "apparel",
+            "Clothes"
+          ],
+          [
+            "education",
+            "Education"
+          ],
+          [
+            "insurancePensions",
+            "Insurance and pensions"
+          ],
+          [
+            "giving",
+            "Gifts and donations"
+          ]
+        ],
+        "default": "total"
+      },
+      {
+        "key": "tenth",
+        "type": "select",
+        "label": "Your household income is in the",
+        "options": [
+          [
+            "1",
+            "Lowest 10% of incomes"
+          ],
+          [
+            "2",
+            "10–20%"
+          ],
+          [
+            "3",
+            "20–30%"
+          ],
+          [
+            "4",
+            "30–40%"
+          ],
+          [
+            "5",
+            "40–50%"
+          ],
+          [
+            "6",
+            "50–60%"
+          ],
+          [
+            "7",
+            "60–70%"
+          ],
+          [
+            "8",
+            "70–80%"
+          ],
+          [
+            "9",
+            "80–90%"
+          ],
+          [
+            "10",
+            "Top 10% of incomes"
+          ]
+        ],
+        "default": "5"
+      }
+    ],
+    "params": {
+      "dataset": "us.ce.deciles",
+      "amount": "spending",
+      "currency": "USD",
+      "main": {
+        "table": [
+          "records"
+        ],
+        "keys": [
+          "{tenth}|{item}"
+        ],
+        "field": "mean",
+        "parts": [
+          "tenthKey",
+          "itemKey"
+        ],
+        "partPhrases": {
+          "tenthKey": {
+            "1": "the lowest-income tenth of households",
+            "2": "the second income tenth of households",
+            "3": "the third income tenth of households",
+            "4": "the fourth income tenth of households",
+            "5": "the fifth income tenth of households",
+            "6": "the sixth income tenth of households",
+            "7": "the seventh income tenth of households",
+            "8": "the eighth income tenth of households",
+            "9": "the ninth income tenth of households",
+            "10": "the top-income tenth of households"
+          },
+          "itemKey": {
+            "total": "in all",
+            "housing": "on housing",
+            "foodHome": "on groceries",
+            "foodAway": "on eating out",
+            "transport": "on transport",
+            "health": "on health care",
+            "entertainment": "on entertainment",
+            "apparel": "on clothes",
+            "education": "on education",
+            "insurancePensions": "on insurance and pensions",
+            "giving": "on gifts and donations"
+          }
+        },
+        "fields": {
+          "income": "income"
+        },
+        "label": "Households with incomes like yours"
+      },
+      "others": [
+        {
+          "table": [
+            "records"
+          ],
+          "key": "all|{itemKey}",
+          "field": "mean",
+          "label": "All households"
+        }
+      ],
+      "barsTitle": "Your spending against the average for",
+      "error": "There are no spending figures for that group yet."
+    },
+    "text": {
+      "headline": "{ratio} the average",
+      "sentence": "Your household spends {ratioNum} times as much {itemKeyPhrase} as {tenthKeyPhrase}, who spend {typical} a year on average.",
+      "stats": [
+        [
+          "Average income before taxes in that tenth",
+          "{income}"
+        ]
+      ],
+      "caveats": [
+        "Averages per household (consumer unit) from the BLS Consumer Expenditure Surveys; a few big spenders pull an average up.",
+        "Income tenths are cut by income before taxes; the options don't show the dollar limits because BLS publishes averages, not cut points."
+      ]
+    }
+  },
+  {
+    "id": "us-voting-age",
+    "mode": "us",
+    "topic": "identity",
+    "title": "Voting at your age",
+    "question": "How many Americans your age voted in the last presidential election?",
+    "kind": "item_record",
+    "datasets": [
+      "us.cps.voting"
+    ],
+    "inputs": [
+      {
+        "key": "age",
+        "type": "number",
+        "label": "Your age at the election",
+        "default": 30,
+        "min": 18,
+        "max": 99,
+        "unit": "years"
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "Compare with",
+        "options": [
+          [
+            "T",
+            "Everyone"
+          ],
+          [
+            "F",
+            "Women"
+          ],
+          [
+            "M",
+            "Men"
+          ]
+        ],
+        "default": "T"
+      }
+    ],
+    "params": {
+      "dataset": "us.cps.voting",
+      "items": {
+        "me": {
+          "path": [
+            "records",
+            "{sex}|{age}"
+          ]
+        },
+        "all": {
+          "path": [
+            "records",
+            "T|all"
+          ]
+        },
+        "election": {
+          "path": [
+            "election"
+          ]
+        }
+      },
+      "error": "There are no voting figures for that age yet.",
+      "values": {
+        "votedPct": {
+          "field": "me.voted",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "voted": {
+          "field": "me.voted"
+        },
+        "regPct": {
+          "field": "me.registered",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "allPct": {
+          "field": "all.voted",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "ages": {
+          "field": "me.ages"
+        },
+        "year": {
+          "field": "election"
+        },
+        "who": {
+          "text": {
+            "input": "sex",
+            "map": {
+              "T": "citizens",
+              "F": "women citizens",
+              "M": "men citizens"
+            },
+            "default": "citizens"
+          }
+        }
+      },
+      "grid": {
+        "share": "voted"
+      },
+      "stats": [
+        [
+          "Registered to vote",
+          "{regPct}",
+          "regPct"
+        ],
+        [
+          "All citizens 18 and over",
+          "{allPct}",
+          "allPct"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{votedPct} voted",
+      "sentence": "{votedPct} of US {who} aged {ages} said they voted in November {year}.",
+      "caveats": [
+        "People report whether they voted in the Census Bureau's survey after the election; reported turnout runs a little above the official count.",
+        "The table gives single years of age up to 79, then 80–84 and 85 and over."
+      ]
+    }
   }
 ]

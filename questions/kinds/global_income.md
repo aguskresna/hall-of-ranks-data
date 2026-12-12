@@ -13,7 +13,11 @@ dataset's top-level positions `p` (1..99); every percentile here uses those posi
 "birthDate", "missing"}`, the world population by age); optional `online` (a WDI % code: the world
 aggregate, else a population-weighted mean); `sentenceParts` (texts joined "a, b and c" into
 `{parts}`); `bars` (`{"title", "unit", "items": [{"label", "value": "richer"|"younger"|"online",
-"when"}]}`); `gridCaption`; `stats`; `caveats`.
+"when"}]}`); `gridCaption`; `stats`; `caveats`; optional `then` (`{"pip": dataset, "backInput": KEY}`:
+the same income ranked among an earlier year's surveys; a select input of years back, "10" / "20" /
+"30", picks `byBack` in the dataset, and without it the dataset's top level is used. Values
+`thenYear`, `thenCoverage` (share of the world's people the surveys cover); flag `thenPartial` under
+90%). The age-rank kinds take the same `backInput` in their `then`.
 
 Values: `rank`, `pct`, `perDay` ("$2.15" under $10, "$12" above), `median`, `under` (share under the
 line), `ownRank`, `name`, `richer`, `younger`, `online` (each out of 100), `onlineYear`, `parts`.

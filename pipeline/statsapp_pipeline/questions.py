@@ -36,6 +36,7 @@ KINDS = {
     "pay_vs_typical": 1,
     "personal_inflation": 1,
     "name_popularity": 1,
+    "surname_share": 1,
     "sign_share": 1,
     "chinese_zodiac": 1,
     "cohort_size": 1,

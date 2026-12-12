@@ -63,5 +63,57 @@
         "url": "https://www.bps.go.id/id/statistics-table/2/MjI2MCMy/inflasi-tahunan--y-on-y---2022-100--menurut-kelompok-dan-sub-kelompok-11-perawatan-pribadi-dan-jasa-lainnya--persen-.html"
       }
     ]
+  },
+  "life_expectancy_province.csv": {
+    "title": "Umur Harapan Hidup saat lahir menurut Provinsi dan Jenis Kelamin (menggunakan UHH hasil SP2020 LF), 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MjI3MyMy/umur-harapan-hidup-saat-lahir-menurut-provinsi-dan-jenis-kelamin-menggunakan-uhh-hasil-sp2020-lf.html",
+    "note": "male/female from this table (latest year 2025). 'both' from the second table, year 2025 chosen to match; BPS also has 2026 for 'both' (Indonesia 74.68).",
+    "tables": [
+      {
+        "title": "[Metode Baru] Umur Harapan Hidup Saat Lahir (UHH) Hasil Long Form SP2020 (Tahun), 2025",
+        "url": "https://www.bps.go.id/id/statistics-table/2/MjIwNiMy/metode-baru-umur-harapan-hidup-saat-lahir-uhh-hasil-long-form-sp2020-tahun.html"
+      }
+    ]
+  },
+  "schooling_province.csv": {
+    "title": "[Metode Baru] Rata-rata Lama Sekolah (Tahun), 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/NDE1IzI=/metode-baru-rata-rata-lama-sekolah.html",
+    "note": "All columns 2025 because the by-sex RLS table stops at 2025; BPS has 2026 for RLS and HLS totals (Indonesia RLS 9.16, HLS 13.34). RLS covers people aged 25+; HLS is expected years for a 7-year-old.",
+    "tables": [
+      {
+        "title": "[Metode Baru] Harapan Lama Sekolah (Tahun), 2025",
+        "url": "https://www.bps.go.id/id/statistics-table/2/NDE3IzI=/metode-baru-harapan-lama-sekolah.html"
+      },
+      {
+        "title": "Rata-rata Lama Sekolah (RLS) menurut Jenis Kelamin (Tahun), 2025",
+        "url": "https://www.bps.go.id/id/statistics-table/2/NDU5IzI=/rata-rata-lama-sekolah-rls-menurut-jenis-kelamin-tahun.html"
+      }
+    ]
+  },
+  "unemployment_education.csv": {
+    "title": "Tingkat Pengangguran Terbuka Berdasarkan Tingkat Pendidikan, 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MTE3OSMy/tingkat-pengangguran-terbuka-berdasarkan-tingkat-pendidikan.html",
+    "note": "Source Sakernas. The table states only the year; its age-table total (4.85%) equals the August 2025 TPT in 'Tingkat Pengangguran Terbuka Menurut Provinsi (Persen)', so this is the August 2025 round. 'label' is our English translation."
+  },
+  "unemployment_age.csv": {
+    "title": "Tingkat Pengangguran Terbuka Berdasarkan Kelompok Umur, 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MTE4MCMy/tingkat-pengangguran-terbuka-berdasarkan-kelompok-umur.html",
+    "note": "Source Sakernas, August 2025 round (total 4.85% matches August 2025). '60+' is BPS's '60 keatas'; 'all' is BPS's 'Rata-Rata'."
+  },
+  "internet_province.csv": {
+    "title": "Persentase Penduduk Usia 5 Tahun ke Atas yang Pernah Mengakses Internet dalam 3 Bulan Terakhir Menurut Provinsi dan Klasifikasi Daerah, 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/NDA2IzI=/persentase-penduduk-usia-5-tahun-ke-atas-yang-pernah-mengakses-internet-dalam-3-bulan-terakhir-menurut-provinsi-dan-klasifikasi-daerah.html",
+    "note": "Share of people aged 5 and over who accessed the internet in the last 3 months (Perkotaan+Perdesaan column)."
+  },
+  "home_ownership_province.csv": {
+    "title": "Persentase Rumah Tangga menurut Provinsi dan Status Kepemilikan Bangunan Tempat Tinggal yang Ditempati Milik Sendiri (Persen), 2025",
+    "accessed": "2026-12-12",
+    "url": "https://www.bps.go.id/id/statistics-table/2/ODQ5IzI=/persentase-rumah-tangga-menurut-provinsi-dan-status-kepemilikan-bangunan-tempat-tinggal-yang-ditempati-milik-sendiri-persen.html",
+    "note": "Share of households whose dwelling is their own (milik sendiri)."
   }
 }

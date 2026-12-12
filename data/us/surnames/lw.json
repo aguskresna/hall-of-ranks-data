@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"LWIN":[24370,1028,0.35,2.04,null,94.75,null,1.95,0.88],"LWANGA":[160975,100,0.03,null,93.0,0.0,0.0,null,5.0]}}}

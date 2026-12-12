@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"WNEK":[26598,916,0.31,97.38,null,null,0.0,0.87,1.64],"WNUK":[27260,887,0.3,98.08,null,null,null,0.68,0.56],"WNOROWSKI":[59742,338,0.11,95.27,0.0,null,null,null,3.25],"WNUKOWSKI":[116829,149,0.05,96.64,0.0,null,0.0,0.0,null]}}}

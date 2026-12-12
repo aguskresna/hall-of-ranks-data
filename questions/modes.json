@@ -746,6 +746,7 @@
     "pickBirthday": "Pick your birthday.",
     "dateNotInData": "{date} isn't in the data.",
     "typeFirstName": "Type a first name.",
+    "typeSurname": "Type a surname.",
     "nameNotFound": "That name isn't in the records.",
     "enterHouseholdSize": "Enter at least one person in the household.",
     "pickAtLeastOne": "Pick at least one.",

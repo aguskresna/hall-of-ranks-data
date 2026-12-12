@@ -154,5 +154,509 @@
         "Your weights are scaled to add up to 100%."
       ]
     }
+  },
+  {
+    "id": "id-life-exp-province",
+    "mode": "id",
+    "topic": "body",
+    "title": "Life expectancy by province",
+    "question": "Where in Indonesia do people live longest?",
+    "kind": "compare_set",
+    "datasets": [
+      "id.bps.provinces"
+    ],
+    "inputs": [
+      {
+        "key": "provinces",
+        "type": "multi",
+        "label": "Provinces",
+        "options": "@id_provinces_any",
+        "flags": "id",
+        "default": [
+          "Indonesia",
+          "DKI Jakarta",
+          "Jawa Timur",
+          "Papua"
+        ]
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "For",
+        "options": [
+          [
+            "both",
+            "Everyone"
+          ],
+          [
+            "female",
+            "Women"
+          ],
+          [
+            "male",
+            "Men"
+          ]
+        ],
+        "default": "both"
+      }
+    ],
+    "params": {
+      "dataset": "id.bps.provinces",
+      "items": {
+        "input": "provinces"
+      },
+      "value": {
+        "path": [
+          "provinces",
+          "{item}",
+          "e0",
+          "{sex}"
+        ]
+      },
+      "labels": "@id_provinces_any",
+      "sort": "desc",
+      "format": {
+        "type": "years"
+      },
+      "empty": "Pick at least one province.",
+      "phrases": {
+        "summary": {
+          "many": "Of the places you picked, {firstLabel} has the longest life expectancy at birth and {lastLabel} the shortest, {spread} years apart.",
+          "one": "Life expectancy at birth in {firstLabel} is {first}."
+        }
+      },
+      "bars": {
+        "title": "Life expectancy at birth",
+        "unit": "years"
+      }
+    },
+    "text": {
+      "headline": "{first}",
+      "sentence": "{summary}"
+    }
+  },
+  {
+    "id": "id-schooling-rank",
+    "mode": "id",
+    "topic": "education",
+    "title": "Years of schooling",
+    "question": "How do your years of schooling compare with your province's?",
+    "kind": "compare_set",
+    "datasets": [
+      "id.bps.provinces"
+    ],
+    "inputs": [
+      {
+        "key": "years",
+        "type": "number",
+        "label": "Your years of schooling",
+        "default": 12,
+        "min": 0,
+        "max": 25,
+        "unit": "years"
+      },
+      {
+        "key": "provinces",
+        "type": "multi",
+        "label": "Provinces",
+        "options": "@id_provinces_any",
+        "flags": "id",
+        "default": [
+          "Indonesia",
+          "DKI Jakarta",
+          "Jawa Barat",
+          "Nusa Tenggara Timur"
+        ]
+      }
+    ],
+    "params": {
+      "dataset": "id.bps.provinces",
+      "items": {
+        "input": "provinces"
+      },
+      "value": {
+        "path": [
+          "provinces",
+          "{item}",
+          "schoolMean"
+        ]
+      },
+      "labels": "@id_provinces_any",
+      "sort": "desc",
+      "format": {
+        "type": "num",
+        "digits": 1
+      },
+      "empty": "Pick at least one province.",
+      "you": {
+        "label": "You",
+        "product": [
+          "years"
+        ],
+        "format": {
+          "type": "num",
+          "digits": 1
+        }
+      },
+      "phrases": {
+        "summary": {
+          "many": "Adults aged 25 and over average the most years of schooling in {firstLabel} ({first}) and the fewest in {lastLabel} ({last}).",
+          "one": "Adults aged 25 and over in {firstLabel} average {first} years of schooling."
+        }
+      },
+      "bars": {
+        "title": "Average years of schooling, adults 25 and over",
+        "unit": "number"
+      }
+    },
+    "text": {
+      "headline": "Above {fewer} of {total}",
+      "sentence": "With {you} years of schooling, you've had more than the average adult in {fewer} of the {total} places you picked. {summary}",
+      "caveats": [
+        "Years of schooling count completed school years: six for primary, nine through junior secondary, twelve through senior secondary."
+      ]
+    }
+  },
+  {
+    "id": "id-jobless-odds",
+    "mode": "id",
+    "topic": "money",
+    "title": "Unemployment by schooling",
+    "question": "How many people with your schooling who want work can't find it?",
+    "kind": "item_record",
+    "datasets": [
+      "id.bps.unemployment"
+    ],
+    "inputs": [
+      {
+        "key": "education",
+        "type": "select",
+        "label": "Highest schooling completed",
+        "options": [
+          [
+            "primary",
+            "Primary school or less"
+          ],
+          [
+            "junior",
+            "Junior secondary (SMP)"
+          ],
+          [
+            "senior",
+            "General senior secondary (SMA)"
+          ],
+          [
+            "vocational",
+            "Vocational senior secondary (SMK)"
+          ],
+          [
+            "diploma",
+            "Diploma I/II/III"
+          ],
+          [
+            "university",
+            "University"
+          ]
+        ],
+        "default": "senior"
+      },
+      {
+        "key": "ageGroup",
+        "type": "select",
+        "label": "Age group",
+        "options": [
+          [
+            "15-19",
+            "15–19"
+          ],
+          [
+            "20-24",
+            "20–24"
+          ],
+          [
+            "25-29",
+            "25–29"
+          ],
+          [
+            "30-34",
+            "30–34"
+          ],
+          [
+            "35-39",
+            "35–39"
+          ],
+          [
+            "40-44",
+            "40–44"
+          ],
+          [
+            "45-49",
+            "45–49"
+          ],
+          [
+            "50-54",
+            "50–54"
+          ],
+          [
+            "55-59",
+            "55–59"
+          ],
+          [
+            "60+",
+            "60 and over"
+          ]
+        ],
+        "default": "25-29"
+      }
+    ],
+    "params": {
+      "dataset": "id.bps.unemployment",
+      "items": {
+        "e": {
+          "path": [
+            "byEducation",
+            "{education}"
+          ]
+        },
+        "a": {
+          "path": [
+            "byAge",
+            "{ageGroup}"
+          ],
+          "optional": true
+        },
+        "all": {
+          "path": []
+        }
+      },
+      "error": "There are no unemployment figures for that group yet.",
+      "values": {
+        "eduRate": {
+          "field": "e",
+          "format": {
+            "type": "pct",
+            "digits": 1
+          }
+        },
+        "eduShare": {
+          "field": "e"
+        },
+        "ageRate": {
+          "field": "a",
+          "format": {
+            "type": "pct",
+            "digits": 1
+          }
+        },
+        "allRate": {
+          "field": "all.all",
+          "format": {
+            "type": "pct",
+            "digits": 1
+          }
+        },
+        "period": {
+          "field": "all.period"
+        },
+        "eduName": {
+          "text": {
+            "input": "education",
+            "map": {
+              "primary": "primary school or less",
+              "junior": "junior secondary school (SMP)",
+              "senior": "general senior secondary school (SMA)",
+              "vocational": "vocational senior secondary school (SMK)",
+              "diploma": "a diploma (I, II or III)",
+              "university": "a university degree"
+            },
+            "default": "{label.education}"
+          }
+        }
+      },
+      "grid": {
+        "share": "eduShare"
+      },
+      "stats": [
+        [
+          "People aged {label.ageGroup}",
+          "{ageRate}",
+          "ageRate"
+        ],
+        [
+          "Everyone",
+          "{allRate}",
+          "allRate"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{eduRate}",
+      "sentence": "{eduRate} of people whose highest schooling is {eduName} and who are working or looking for work have no job.",
+      "caveats": [
+        "The open unemployment rate from BPS's labour force survey of August {period}; people not looking for work aren't counted."
+      ]
+    }
+  },
+  {
+    "id": "id-own-home",
+    "mode": "id",
+    "topic": "home",
+    "title": "Owning your home",
+    "question": "How many households in your province own their home?",
+    "kind": "item_record",
+    "datasets": [
+      "id.bps.provinces"
+    ],
+    "inputs": [
+      {
+        "key": "province",
+        "type": "select",
+        "label": "Province",
+        "options": "@id_provinces_any",
+        "flags": "id",
+        "default": "Indonesia"
+      }
+    ],
+    "params": {
+      "dataset": "id.bps.provinces",
+      "items": {
+        "p": {
+          "path": [
+            "provinces",
+            "{province}"
+          ]
+        },
+        "n": {
+          "path": [
+            "provinces",
+            "Indonesia"
+          ]
+        }
+      },
+      "error": "There are no figures for that province yet.",
+      "values": {
+        "share": {
+          "field": "p.ownHome",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "shareRaw": {
+          "field": "p.ownHome"
+        },
+        "national": {
+          "field": "n.ownHome",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "where": {
+          "text": {
+            "input": "province",
+            "map": {
+              "Indonesia": "Indonesia"
+            },
+            "default": "{label.province}"
+          }
+        }
+      },
+      "grid": {
+        "share": "shareRaw"
+      },
+      "stats": [
+        [
+          "All of Indonesia",
+          "{national}",
+          "national"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "{share} of households in {where} live in a home of their own.",
+      "caveats": [
+        "Counts households living in a home they own, whatever the paperwork; renting, living rent-free or in official housing counts as not owning."
+      ]
+    }
+  },
+  {
+    "id": "id-online",
+    "mode": "id",
+    "topic": "time",
+    "title": "Online in your province",
+    "question": "How many people in your province use the internet?",
+    "kind": "item_record",
+    "datasets": [
+      "id.bps.provinces"
+    ],
+    "inputs": [
+      {
+        "key": "province",
+        "type": "select",
+        "label": "Province",
+        "options": "@id_provinces_any",
+        "flags": "id",
+        "default": "Indonesia"
+      }
+    ],
+    "params": {
+      "dataset": "id.bps.provinces",
+      "items": {
+        "p": {
+          "path": [
+            "provinces",
+            "{province}"
+          ]
+        },
+        "n": {
+          "path": [
+            "provinces",
+            "Indonesia"
+          ]
+        }
+      },
+      "error": "There are no figures for that province yet.",
+      "values": {
+        "share": {
+          "field": "p.online",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "shareRaw": {
+          "field": "p.online"
+        },
+        "national": {
+          "field": "n.online",
+          "format": {
+            "type": "pct"
+          }
+        },
+        "where": {
+          "text": {
+            "input": "province",
+            "map": {
+              "Indonesia": "Indonesia"
+            },
+            "default": "{label.province}"
+          }
+        }
+      },
+      "grid": {
+        "share": "shareRaw"
+      },
+      "stats": [
+        [
+          "All of Indonesia",
+          "{national}",
+          "national"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{share}",
+      "sentence": "{share} of people aged 5 and over in {where} used the internet in the last three months.",
+      "odds": "Pick a random person aged 5 or over in {where}: there's a {share} chance they went online in the last three months."
+    }
   }
 ]

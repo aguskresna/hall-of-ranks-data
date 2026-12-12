@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"UONG":[53538,386,0.13,1.55,null,95.6,0.0,2.07,null],"UON":[152628,107,0.04,null,0.0,90.65,0.0,4.67,null]}}}

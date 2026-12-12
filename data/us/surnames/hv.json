@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"HVIZDOS":[95545,191,0.06,98.43,null,0.0,0.0,0.0,null],"HVIZDAK":[117480,148,0.05,95.27,null,0.0,null,0.0,4.05],"HVIDSTEN":[126018,136,0.05,92.65,0.0,null,0.0,5.88,null],"HVEZDA":[130610,130,0.04,76.15,null,0.0,16.92,4.62,null]}}}

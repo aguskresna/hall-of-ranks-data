@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"EJAZ":[53072,390,0.13,4.87,null,88.72,null,3.33,1.79],"EJIOFOR":[86314,216,0.07,null,98.15,0.0,0.0,null,0.0],"EJIGU":[96368,189,0.06,null,96.3,null,0.0,0.0,null],"EJIOGU":[104602,171,0.06,null,98.25,0.0,0.0,0.0,null]}}}

@@ -242,6 +242,7 @@ def test_opendosm_tables(make_ctx, read):
     write_csv(m, "wages_state.csv", wages("state", ["Malaysia", "Selangor"]))
     write_csv(m, "wages_age.csv", wages("age", ["overall", "15-19", "60 & above"]))
     write_csv(m, "wages_education.csv", wages("education", ["overall", "SPM", "Degree"]))
+    write_csv(m, "wages_occupation.csv", wages("occupation", ["overall", "managers", "elementary"]))
     write_csv(m, "population_state.csv", pd.DataFrame([{"date": "2023-01-01", "state": st, "sex": "both", "age": a, "ethnicity": e, "population": 10.0}
                                                        for st in ("Malaysia", "Johor") for a in ("overall", "0-4", "5-9", "85+") for e in ("overall", "chinese")]))
     write_csv(m, "lifetables_state.csv", pd.DataFrame([{"date": "2023-01-01", "state": "Johor", "sex": s, "age": a, "lx": 100000 - i * 1000, "ex": 75 - i}
@@ -256,6 +257,7 @@ def test_opendosm_tables(make_ctx, read):
     assert h["households"] == {"Selangor": 2073199, "Johor": 1130600, "Malaysia": 3203799} and h["householdsYear"] == 2024
     w = read(make_ctx.data, "my.wages")["data"]
     assert w["byAge"]["60+|both"]["median"] == 3200 and w["educationLevels"] == ["SPM", "Degree"]
+    assert "managers|both" in w["byOccupation"] and w["occupations"]["managers"] == "Managers"
     pop = read(make_ctx.data, "my.population")["data"]
     assert pop["ageGroups"] == ["0-4", "5-9", "85+"] and pop["ethnicities"][0] == ["overall", "Everyone"]
     lt = read(make_ctx.data, "my.lifetables")["data"]["tables"]

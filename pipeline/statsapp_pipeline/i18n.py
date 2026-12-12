@@ -141,6 +141,9 @@ def translatable(catalog: dict) -> dict:
             entry["inputs"] = inputs
         # Placeholder names this question uses: a params string equal to one is a value name.
         names = {n for s in _strings([q.get("text"), q.get("params")]) for n in _PLACEHOLDER.findall(s)}
+        # So is a value the question defines itself (item_record "values"), even if no text shows it.
+        if isinstance((q.get("params") or {}).get("values"), dict):
+            names.update(q["params"]["values"])
 
         def keep_param(path, s):
             keys = [p for p in path if isinstance(p, str)]
@@ -153,6 +156,10 @@ def translatable(catalog: dict) -> dict:
             if re.fullmatch(r"[A-Z0-9_.]+", s) and last not in TEXT_KEYS:  # codes such as WLD or NY.GDP.PCAP.PP.KD
                 return False
             if STRUCTURAL_TREES.intersection(keys[:-1]) or ("parts" in keys[:-1] and last == "name"):
+                return False
+            # A ranking's label field ({"rank": {"label": "label"}}) and a number format's currency
+            # prefix ("RM ") are names, not text.
+            if (parent == "rank" and last == "label") or (parent == "format" and last in {"prefix", "suffix"} and not re.search(r"[a-z]", s)):
                 return False
             # A standard's label by its id ("labels": {"income": "Earns {incomeUsed} or more"}) is text,
             # but a "labels" lookup ({"dataset": ..., "path": ..., "field": ...}) is not.

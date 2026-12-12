@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"YTUARTE":[39052,564,0.19,18.44,null,null,null,null,80.14],"YTURRALDE":[54418,379,0.13,24.27,null,18.21,null,1.58,54.62],"YTTRI":[150452,109,0.04,99.08,null,0.0,0.0,0.0,null]}}}

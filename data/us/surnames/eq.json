@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"EQUIHUA":[23120,1104,0.37,1.09,null,null,null,0.0,98.64],"EQUI":[117480,148,0.05,95.95,0.0,0.0,0.0,0.0,4.05]}}}

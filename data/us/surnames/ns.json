@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"NSIAH":[76275,252,0.09,2.38,94.84,null,0.0,null,null],"NSUBUGA":[108199,164,0.06,3.66,86.59,null,null,3.05,6.1]}}}

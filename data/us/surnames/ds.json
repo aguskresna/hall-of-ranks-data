@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"DSOUZA":[9511,3417,1.16,9.22,0.85,81.36,0.44,6.26,1.87],"DSILVA":[38439,576,0.2,11.81,null,76.22,null,6.25,4.86],"DSA":[85659,218,0.07,7.34,null,87.61,null,2.29,null],"DSCHAAK":[92358,199,0.07,95.98,0.0,null,null,null,2.51]}}}

@@ -23,7 +23,8 @@ HOW = "Download the PIP percentiles CSV from https://datacatalog.worldbank.org (
 
 # "Then and now": the world's spread THEN_YEARS ago, each country from its survey nearest that year
 # (at most THEN_WINDOW years away), weighted by its population in the survey year.
-THEN_YEARS = 20
+THEN_YEARS = 20  # the default; BACKS are the choices the questions offer
+BACKS = (10, 20, 30)
 THEN_WINDOW = 3
 
 P = list(range(1, 100))  # positions of the published cut points: the tops of percentiles 1..99
@@ -56,10 +57,10 @@ def build(ctx) -> None:
         raise PipelineError("Build un_wpp first: PIP needs its population figures")
     with open(wpp_path, encoding="utf-8") as f:
         wpp = json.load(f)["data"]
-    build_from(ctx, df, wpp, then_year=ctx.today.year - THEN_YEARS)
+    build_from(ctx, df, wpp, then_year=ctx.today.year - THEN_YEARS, more_years=[ctx.today.year - b for b in BACKS if b != THEN_YEARS])
 
 
-def build_from(ctx, df: pd.DataFrame, wpp: dict, then_year: int | None = None) -> None:
+def build_from(ctx, df: pd.DataFrame, wpp: dict, then_year: int | None = None, more_years: list[int] = ()) -> None:
     code = pick_column(df, ["country_code", "code"], "country code")
     year = pick_column(df, ["year", "reporting_year"], "year")
     pct = pick_column(df, ["percentile"], "percentile")
@@ -73,9 +74,17 @@ def build_from(ctx, df: pd.DataFrame, wpp: dict, then_year: int | None = None) -
     def pick_latest(years):
         return max(years)
 
-    def pick_then(years):
-        near = [y for y in years if abs(y - then_year) <= THEN_WINDOW]
-        return min(near, key=lambda y: (abs(y - then_year), -y)) if near else None
+    def picker(target):
+        def pick(years):
+            near = [y for y in years if abs(y - target) <= THEN_WINDOW]
+            return min(near, key=lambda y: (abs(y - target), -y)) if near else None
+        return pick
+
+    def coverage(countries, year):
+        world = wpp["series"].get("WLD", {}).get("pop", [])
+        i = year - wpp["first"]
+        total = world[i] * 1000 if 0 <= i < len(world) and world[i] else None
+        return round(sum(c["pop"] for c in countries.values()) / total, 3) if total else None
 
     countries = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, pick_latest)
     if not countries:
@@ -84,10 +93,15 @@ def build_from(ctx, df: pd.DataFrame, wpp: dict, then_year: int | None = None) -
               year=max(c["year"] for c in countries.values()), note="Each country's latest survey year. q: cut points at percentiles 1..99; m: the mean of each of the 100 percentiles.")
     if then_year is None:
         return
-    then = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, pick_then, pop_year=then_year)
+    then = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, picker(then_year), pop_year=then_year)
     if not then:
         raise PipelineError(f"No PIP surveys within {THEN_WINDOW} years of {then_year}")
-    ctx.write("world.pip.percentiles_then", {"unit": "2021 PPP $ per person per day", "p": P, "year": then_year, "countries": then},
+    by_back = {}
+    for y in more_years:
+        other = survey_set(ctx, df, wpp, code, year, pct, avg, qcol, welfare, picker(y), pop_year=y)
+        if other:
+            by_back[str(then_year + THEN_YEARS - y)] = {"year": y, "coverage": coverage(other, y), "countries": other}
+    ctx.write("world.pip.percentiles_then", {"unit": "2021 PPP $ per person per day", "p": P, "year": then_year, "coverage": coverage(then, then_year), "countries": then, "byBack": by_back},
               year=then_year, note=f"Each country's survey nearest {then_year} (within {THEN_WINDOW} years), weighted by its population that year.")
 
 

@@ -470,5 +470,312 @@
         "Country averages include part-time workers and holidays, so they run lower than a full-time schedule."
       ]
     }
+  },
+  {
+    "id": "world-pay-vs-average",
+    "mode": "world",
+    "topic": "money",
+    "title": "Pay vs your country's average",
+    "question": "How does your pay compare with the average employee's where you live?",
+    "kind": "pay_vs_typical",
+    "datasets": [
+      "world.ilo.earnings"
+    ],
+    "inputs": [
+      {
+        "key": "country",
+        "type": "select",
+        "label": "Where you work",
+        "default": "USA",
+        "optionsFrom": {
+          "dataset": "world.ilo.earnings",
+          "path": [
+            "countries"
+          ]
+        },
+        "flags": "iso3"
+      },
+      {
+        "key": "salary",
+        "type": "money",
+        "label": "Monthly pay before tax",
+        "currency": "USD",
+        "default": 5000,
+        "min": 0,
+        "step": 100,
+        "currencyFrom": "country"
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "Compare with",
+        "options": [
+          [
+            "T",
+            "Everyone"
+          ],
+          [
+            "F",
+            "Women"
+          ],
+          [
+            "M",
+            "Men"
+          ]
+        ],
+        "default": "T"
+      },
+      {
+        "key": "ageGroup",
+        "type": "select",
+        "label": "Age group",
+        "options": [
+          [
+            "all",
+            "Any age"
+          ],
+          [
+            "15-24",
+            "15–24"
+          ],
+          [
+            "25-34",
+            "25–34"
+          ],
+          [
+            "35-44",
+            "35–44"
+          ],
+          [
+            "45-54",
+            "45–54"
+          ],
+          [
+            "55-64",
+            "55–64"
+          ],
+          [
+            "65+",
+            "65 and over"
+          ]
+        ],
+        "default": "all"
+      }
+    ],
+    "params": {
+      "dataset": "world.ilo.earnings",
+      "amount": "salary",
+      "currencyOf": "salary",
+      "main": {
+        "table": [
+          "records"
+        ],
+        "keys": [
+          "{country}|{sex}|{ageGroup}",
+          "{country}|{sex}|all",
+          "{country}|T|{ageGroup}",
+          "{country}|T|all"
+        ],
+        "field": "value",
+        "parts": [
+          "iso",
+          "sexKey",
+          "ageKey"
+        ],
+        "partPhrases": {
+          "sexKey": {
+            "T": "employees",
+            "F": "women employees",
+            "M": "men employees"
+          },
+          "ageKey": {
+            "all": "",
+            "15-24": " aged 15–24",
+            "25-34": " aged 25–34",
+            "35-44": " aged 35–44",
+            "45-54": " aged 45–54",
+            "55-64": " aged 55–64",
+            "65+": " aged 65 and over"
+          }
+        },
+        "fields": {
+          "year": {
+            "field": "year",
+            "plain": true
+          }
+        },
+        "label": "{sexKeyPhrase}{ageKeyPhrase}"
+      },
+      "others": [
+        {
+          "table": [
+            "records"
+          ],
+          "key": "{iso}|T|all",
+          "field": "value",
+          "label": "All employees"
+        }
+      ],
+      "barsTitle": "Your pay against the average for",
+      "error": "There are no earnings figures for {label.country} yet.",
+      "fallbackCaveat": "There's no figure for that exact group in {label.country}, so this uses a broader one."
+    },
+    "text": {
+      "headline": "{ratio} the average",
+      "sentence": "You earn {ratioNum} times the average monthly earnings of {sexKeyPhrase}{ageKeyPhrase} in {label.country}, which were {typical} in {year}.",
+      "caveats": [
+        "A few high earners pull an average up, so most employees earn less than it.",
+        "The average is in local currency for {year}; pay and prices may have moved since."
+      ]
+    }
+  },
+  {
+    "id": "world-online-then-now",
+    "mode": "world",
+    "topic": "time",
+    "title": "Online then and now",
+    "question": "How many people in your country were online back then, and now?",
+    "kind": "item_record",
+    "datasets": [
+      "world.wdi",
+      "world.wpp.indicators"
+    ],
+    "inputs": [
+      {
+        "key": "country",
+        "type": "select",
+        "label": "Country",
+        "default": "IDN",
+        "optionsFrom": {
+          "dataset": "world.wpp.indicators",
+          "path": [
+            "countries"
+          ],
+          "exclude": [
+            "WLD"
+          ],
+          "onlyWith": {
+            "dataset": "world.wdi",
+            "path": [
+              "indicators",
+              "IT.NET.USER.ZS",
+              "series"
+            ]
+          }
+        },
+        "flags": "iso3"
+      },
+      {
+        "key": "year",
+        "type": "number",
+        "label": "Back in the year",
+        "default": 2006,
+        "min": 1990,
+        "max": 2025
+      }
+    ],
+    "params": {
+      "dataset": "world.wdi",
+      "items": {
+        "now": {
+          "path": [
+            "indicators",
+            "IT.NET.USER.ZS",
+            "series",
+            "{country}"
+          ],
+          "pick": "maxKey"
+        },
+        "then": {
+          "path": [
+            "indicators",
+            "IT.NET.USER.ZS",
+            "series",
+            "{country}",
+            "{year}"
+          ],
+          "error": "There's no internet figure for {label.country} in {in.year}."
+        },
+        "world": {
+          "path": [
+            "indicators",
+            "IT.NET.USER.ZS",
+            "series",
+            "WLD"
+          ],
+          "pick": "maxKey",
+          "optional": true
+        }
+      },
+      "error": "There's no internet figure for {label.country} yet.",
+      "values": {
+        "nowPct": {
+          "field": "now",
+          "scale": 0.01,
+          "format": {
+            "type": "pct"
+          }
+        },
+        "nowShare": {
+          "field": "now",
+          "scale": 0.01
+        },
+        "nowYear": {
+          "key": "now"
+        },
+        "thenPct": {
+          "field": "then",
+          "scale": 0.01,
+          "format": {
+            "type": "pct"
+          }
+        },
+        "worldPct": {
+          "field": "world",
+          "scale": 0.01,
+          "format": {
+            "type": "pct"
+          }
+        },
+        "thenShare": {
+          "field": "then",
+          "scale": 0.01
+        },
+        "worldYear": {
+          "key": "world"
+        }
+      },
+      "grid": {
+        "share": "nowShare"
+      },
+      "bars": {
+        "title": "Using the internet",
+        "items": [
+          [
+            "In {in.year}",
+            "thenShare"
+          ],
+          [
+            "In {nowYear}",
+            "nowShare"
+          ]
+        ],
+        "unit": "share"
+      },
+      "stats": [
+        [
+          "Whole world, {worldYear}",
+          "{worldPct}",
+          "worldPct"
+        ]
+      ]
+    },
+    "text": {
+      "headline": "{thenPct} → {nowPct}",
+      "sentence": "In {in.year}, {thenPct} of people in {label.country} used the internet; by {nowYear} it was {nowPct}.",
+      "caveats": [
+        "Counts people who used the internet in the last three months, as countries report it to the ITU."
+      ]
+    }
   }
 ]

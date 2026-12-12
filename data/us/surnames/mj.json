@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"MJELDE":[73005,266,0.09,95.11,0.0,null,null,2.26,null],"MJOEN":[154907,105,0.04,89.52,null,null,0.0,0.0,7.62]}}}

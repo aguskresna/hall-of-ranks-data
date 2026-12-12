@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"ZGODA":[75317,256,0.09,96.48,null,0.0,0.0,null,null],"ZGONC":[106096,168,0.06,96.43,0.0,0.0,null,0.0,null],"ZGLINICKI":[148347,111,0.04,95.5,0.0,null,0.0,null,null],"ZGRABIK":[158432,102,0.03,97.06,null,0.0,0.0,0.0,null]}}}

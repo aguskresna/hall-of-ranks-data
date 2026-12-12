@@ -22,6 +22,16 @@
       "description": "Household income adjusted to a three-person household (income x sqrt(3/size)).",
       "schema": "{unit:'USD/year', median_adj3: number, groups:{'<state|*>': [101 values]}}"
     },
+    "id.bps.provinces": {
+      "sources": ["bps"], "kind": "table", "file": "id/bps_provinces.json",
+      "description": "Life expectancy at birth, mean and expected years of schooling, internet use (people 5+) and home ownership (households) by province.",
+      "schema": "{provinces:{'<province|Indonesia>': {e0:{both, male, female}, schoolMean, schoolExpected, schoolMale?, schoolFemale?, online, ownHome}}}"
+    },
+    "id.bps.unemployment": {
+      "sources": ["bps"], "kind": "shares", "file": "id/bps_unemployment.json",
+      "description": "Open unemployment rate by highest education completed and by age group (Sakernas, August round).",
+      "schema": "{byEducation:{primary|junior|senior|vocational|diploma|university: rate}, byAge:{'15-19'..'60+': rate}, all: rate, period}"
+    },
     "us.acs.ever_married": {
       "sources": ["census_acs_pums"], "kind": "shares", "file": "us/acs_ever_married.json",
       "description": "Share of adults who have ever married.",
@@ -182,6 +192,26 @@
       "description": "US resident population by single year of age.",
       "schema": "{total:[101 values, ages 0..100+], M:[101], F:[101]}"
     },
+    "us.census.surnames": {
+      "sources": ["census_surnames"], "kind": "table", "file": "us/surnames/{shard}.json", "sharded": true,
+      "description": "Every surname shared by 100 or more people in the 2010 Census. Sharded by the first two letters of the surname, lowercase.",
+      "schema": "{names:{'<SURNAME>': [rank, count, per100k, pctwhite, pctblack, pctapi, pctaian, pct2prace, pcthispanic]}} (null = suppressed)"
+    },
+    "us.census.surname_totals": {
+      "sources": ["census_surnames"], "kind": "table", "file": "us/surname_totals.json",
+      "description": "People in the 2010 Census surname file and the number of surnames listed.",
+      "schema": "{people, listed, fields:[...]}"
+    },
+    "us.ce.deciles": {
+      "sources": ["bls_ce"], "kind": "table", "file": "us/ce_deciles.json",
+      "description": "Average yearly spending per consumer unit by tenth of income before taxes, latest year (BLS Consumer Expenditure Surveys).",
+      "schema": "{year, items:[...], records:{'<all|1..10>|<item>': {mean, income}}}"
+    },
+    "us.cps.voting": {
+      "sources": ["cps_voting"], "kind": "table", "file": "us/cps_voting.json",
+      "description": "Share of U.S. citizens who reported registering and voting in the latest November election, by sex and age (ages 80-99 carry their published group's figure).",
+      "schema": "{election, records:{'<T|M|F>|<18..99|all>': {registered, voted, ages?}}}"
+    },
     "us.ssa.names": {
       "sources": ["ssa_names"], "kind": "table", "file": "us/names/{shard}.json", "sharded": true,
       "description": "Babies by first name, sex and year. Sharded by the first two letters of the name, lowercase.",
@@ -200,7 +230,7 @@
     "world.wpp.indicators": {
       "sources": ["un_wpp"], "kind": "table", "file": "world/wpp_indicators.json",
       "description": "Population, births, fertility, mean age at childbearing and life expectancy by country and year.",
-      "schema": "{first:1950, last:2030, countries:{'<ISO3|WLD>': name}, series:{'<ISO3|WLD>': {pop:[thousands], births:[thousands], tfr:[...], mac:[...], e0:[...]}}}"
+      "schema": "{first:1950, last:2030, countries:{'<ISO3|WLD>': name}, series:{'<ISO3|WLD>': {pop:[thousands], births:[thousands], tfr:[...], mac:[...], e0:[...], medAge:[years]}}}"
     },
     "world.wpp.pop_age": {
       "sources": ["un_wpp"], "kind": "table", "file": "world/wpp_population_by_age.json",
@@ -209,8 +239,8 @@
     },
     "world.wpp.pop_age_then": {
       "sources": ["un_wpp"], "kind": "table", "file": "world/wpp_population_by_age_then.json",
-      "description": "Population by single year of age and sex 20 years before the current year (UN estimates).",
-      "schema": "{year, groups:{'<ISO3|WLD>': {m:[101, thousands], f:[101, thousands]}}}"
+      "description": "Population by single year of age and sex 20 years before the current year (UN estimates), and 10 and 30 years before under byBack.",
+      "schema": "{year, groups:{'<ISO3|WLD>': {m:[101, thousands], f:[101, thousands]}}, byBack:{'10'|'30': {year, groups}}}"
     },
     "world.wpp.lifetable": {
       "sources": ["un_wpp"], "kind": "lifetable", "file": "world/lifetable/{shard}.json", "sharded": true,
@@ -225,7 +255,12 @@
     "world.pip.percentiles_then": {
       "sources": ["worldbank_pip"], "kind": "quantiles", "file": "world/pip_percentiles_then.json",
       "description": "The same percentiles 20 years before the current year: each country's survey nearest that year (within 3 years), weighted by its population that year.",
-      "schema": "{unit:'2021 PPP $ per person per day', p:[1..99], year, countries:{'<ISO3>': {year, welfare:'income'|'consumption', pop, q:[99 cut points at positions p], m:[100 percentile means]}}}"
+      "schema": "{unit:'2021 PPP $ per person per day', p:[1..99], year, coverage (share of the world's people), byBack:{'10'|'30': {year, coverage, countries}}, countries:{'<ISO3>': {year, welfare:'income'|'consumption', pop, q:[99 cut points at positions p], m:[100 percentile means]}}}"
+    },
+    "world.ilo.earnings": {
+      "sources": ["ilostat"], "kind": "table", "file": "world/ilo_earnings.json",
+      "description": "Average monthly earnings of employees in local currency by sex and ten-year age band, each country's latest year from 2015.",
+      "schema": "{countries:{ISO3: name}, records:{'<ISO3>|<T|F|M>|<all|15-24|25-34|35-44|45-54|55-64|65+>': {value, year}}}"
     },
     "world.wdi": {
       "sources": ["worldbank_wdi"], "kind": "table", "file": "world/wdi.json",
@@ -265,7 +300,7 @@
     "my.wages": {
       "sources": ["opendosm"], "kind": "table", "file": "my/wages.json",
       "description": "Median and mean monthly salaries and wages of Malaysian citizen employees.",
-      "schema": "{byState:{'<state|Malaysia>|<both|male|female>': {median, mean}}, byAge:{'<age group|overall>|<sex>': {...}}, byEducation:{'<level>|<sex>': {...}}, educationLevels:[...]}"
+      "schema": "{byState:{'<state|Malaysia>|<both|male|female>': {median, mean}}, byAge:{'<age group|overall>|<sex>': {...}}, byEducation:{'<level>|<sex>': {...}}, educationLevels:[...], byOccupation:{'<occupation|overall>|<sex>': {...}}, occupations:{code: label}}"
     },
     "my.births.daily": {
       "sources": ["datagovmy_births"], "kind": "table", "file": "my/births_daily.json",
@@ -286,6 +321,41 @@
       "sources": ["opendosm"], "kind": "table", "file": "my/cpi.json",
       "description": "Latest 12-month price change by CPI division.",
       "schema": "{asOf:'YYYY-MM', overall: change, groups:{'<division>': {label, change, weight?}}}"
+    },
+    "my.formal_wages": {
+      "sources": ["opendosm"], "kind": "quantiles", "file": "my/formal_wages.json",
+      "description": "Monthly wages of formal-sector employees (EPF contributors): national deciles, state medians, medians by sector and age.",
+      "schema": "{asOf:'YYYY-MM', p:[10..90], groups:{Malaysia:[9 cut points]}, byState:{'<state>': {median, employees}}, bySectorAge:{'<sector>|<age band>': {median, employees}}, sectors:{code: label}, ages:[...]}"
+    },
+    "my.life_expectancy": {
+      "sources": ["opendosm"], "kind": "table", "file": "my/life_expectancy.json",
+      "description": "Life expectancy at birth by state (and Malaysia), sex and ethnic group.",
+      "schema": "{e0:{'<state|Malaysia>': {'<both|male|female>|<ethnicity>': years}}, ethnicities:{code: label}, states:[...]}"
+    },
+    "my.hies.district": {
+      "sources": ["opendosm"], "kind": "table", "file": "my/hies_district.json",
+      "description": "Household income (median, mean), mean spending, Gini and poverty share by district and state.",
+      "schema": "{districts:{'<state>|<district>': {incomeMedian, incomeMean, spendMean?, gini?, poverty?}}, names:{'<state>|<district>': label}, states:{'<state|Malaysia>': {...}}}"
+    },
+    "my.marriage_age": {
+      "sources": ["opendosm"], "kind": "brackets", "file": "my/marriage_age.json",
+      "description": "Marriages registered in the year by age at marriage, by state and sex.",
+      "schema": "{groups:{'<male|female>|<state|Malaysia>': [[from, to|null, share], ...]}}"
+    },
+    "my.labour": {
+      "sources": ["opendosm"], "kind": "shares", "file": "my/labour.json",
+      "description": "Unemployment rate by state and sex, latest year and ten years before.",
+      "schema": "{year, groups:{'<both|male|female>|<state|Malaysia>': share}, then:{year, groups:{...}}}"
+    },
+    "my.cars": {
+      "sources": ["datagovmy_cars"], "kind": "table", "file": "my/cars.json",
+      "description": "New cars registered in the latest complete year, by make and model, with each model's colours.",
+      "schema": "{year, total, modelCount, models:{'<maker>|<model>': {label, count, rank, share, colours:{colour: share}}}, colours:{colour: share}, colourNames:{colour: label}}"
+    },
+    "my.fuel": {
+      "sources": ["datagovmy_fuel"], "kind": "table", "file": "my/fuel.json",
+      "description": "Retail fuel prices per litre: the latest week and each year's average since 2017.",
+      "schema": "{latestDate, latest:{fuel: RM}, years:{'YYYY': {fuel: RM}}, fuels:{code: label}}"
     },
     "id.bps.poverty_line": {
       "sources": ["bps"], "kind": "table", "file": "id/poverty_line.json",

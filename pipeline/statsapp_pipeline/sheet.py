@@ -96,6 +96,12 @@ EXAMPLES = {
     "climbTop": "25%", "climbValue": "$66,000", "climbGap": "$6,000", "climbPlaces": "1,200,000",
     "climbNext": "Bachelor's degree", "climbPct": "71%",
     "tfrThen": "2.5", "thenYear": "2006", "compareThen": "0.5 below average", "youngerThen": "58%", "rankThen": "Top 15%",
+    "thenCoverage": "89%", "surname": "Garcia", "listed": "162,253", "votedPct": "58%", "ages": "30",
+    "medThen": "20.6", "medNow": "30.7", "e0Then": "63.3", "e0Now": "71.6", "nowYear": "2024", "worldYear": "2024",
+    "thenPct": "4.8%", "nowPct": "73%", "in.year": "2006", "sexKeyPhrase": "women employees", "ageKeyPhrase": " aged 25–34",
+    "itemKeyPhrase": "on housing", "tenthKeyPhrase": "the third income tenth of households", "inSector": "in manufacturing",
+    "label.sector": "Manufacturing", "label.occupation": "Professionals", "label.fuel": "RON97", "car": "Perodua Myvi",
+    "colourName": "white", "times": "1.6×", "eduRate": "5.2%", "summary": "Adults aged 25 and over average the most years of schooling in DKI Jakarta (11.5).",
 }
 # Amounts, in each mode's currency.
 MONEY = {
@@ -103,10 +109,10 @@ MONEY = {
            "monthly": "$1,200", "income": "$61,000", "typical": "$4,100", "women": "$71,000",
            "men": "$76,000", "cut1": "$41,000", "cut2": "$123,000", "salaryText": "$65,000",
            "converted": "$65,000", "total": "$48,000", "gdp": "$12,400", "threshold": "$30"},
-    "world": {"median": "$7.90", "perDay": "$12", "price": "$310,000", "monthly": "$900",
+    "world": {"typical": "Rp 2.583.928", "median": "$7.90", "perDay": "$12", "price": "$310,000", "monthly": "$900",
               "salaryText": "RM 60,000", "converted": "$36,000", "threshold": "$30",
               "gdp": "$12,400", "first": "$41,000", "last": "$78,000"},
-    "my": {"median": "RM 3,200", "typical": "RM 3,200", "women": "RM 2,900", "men": "RM 3,300",
+    "my": {"thenPrice": "RM 1.92", "nowPrice": "RM 3.18", "median": "RM 3,200", "typical": "RM 3,200", "women": "RM 2,900", "men": "RM 3,300",
            "overall": "RM 3,100", "cut1": "RM 5,250", "cut2": "RM 11,819", "toNext": "RM 4,700"},
     "id": {"median": "Rp 2.500.000", "typical": "Rp 3.300.000", "perPerson": "Rp 2.000.000",
            "line": "Rp 669.235", "amount": "Rp 2.342.323", "gap": "Rp 342.323",

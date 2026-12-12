@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"MHOON":[52482,395,0.13,36.46,57.72,null,1.52,null,2.28],"MHATRE":[92719,198,0.07,5.05,0.0,91.92,0.0,3.03,0.0]}}}

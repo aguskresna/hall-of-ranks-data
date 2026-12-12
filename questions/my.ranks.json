@@ -91,5 +91,229 @@
         "Cut at the 40th and 80th percentiles of household income in Malaysia; the official cut-offs are published with each survey."
       ]
     }
+  },
+  {
+    "id": "my-formal-wage-rank",
+    "mode": "my",
+    "topic": "money",
+    "title": "Formal-sector pay rank",
+    "question": "Where does your monthly pay rank among formal-sector employees?",
+    "kind": "group_rank",
+    "datasets": [
+      "my.formal_wages"
+    ],
+    "inputs": [
+      {
+        "key": "salary",
+        "type": "money",
+        "label": "Monthly pay",
+        "currency": "MYR",
+        "default": 3000,
+        "min": 0,
+        "step": 100
+      }
+    ],
+    "params": {
+      "dataset": "my.formal_wages",
+      "path": [
+        "groups",
+        "Malaysia"
+      ],
+      "positions": [
+        "p"
+      ],
+      "value": "salary",
+      "format": {
+        "type": "money",
+        "currency": "MYR"
+      }
+    },
+    "text": {
+      "headline": "{rank}",
+      "odds": "Pick a random formal-sector employee in Malaysia: there's a {chanceAbove} chance they earn more than you ({oddsAbove}).",
+      "sentence": "Your monthly pay is higher than about {pct} of formal-sector employees in Malaysia.",
+      "stats": [
+        [
+          "Median formal-sector pay",
+          "{median}"
+        ]
+      ],
+      "caveats": [
+        "Formal-sector employees are those paying into the EPF; the figures are DOSM's for the latest month published.",
+        "DOSM publishes the 10th to 90th percentiles, so the lowest and highest 10% are not split further."
+      ]
+    }
+  },
+  {
+    "id": "my-marriage-age",
+    "mode": "my",
+    "topic": "dating",
+    "title": "Age at marriage",
+    "question": "Did you marry younger or older than most?",
+    "kind": "category_rank",
+    "datasets": [
+      "my.marriage_age"
+    ],
+    "inputs": [
+      {
+        "key": "age",
+        "type": "number",
+        "label": "Age when you married",
+        "default": 28,
+        "min": 16,
+        "max": 100,
+        "unit": "years"
+      },
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "Sex",
+        "options": "@sex_long",
+        "default": "female"
+      },
+      {
+        "key": "state",
+        "type": "select",
+        "label": "State",
+        "options": "@my_states_any",
+        "flags": "my",
+        "default": "Malaysia"
+      }
+    ],
+    "params": {
+      "dataset": "my.marriage_age",
+      "mode": "brackets",
+      "path": [
+        "groups"
+      ],
+      "valueExpr": "age + 0.5",
+      "parts": [
+        {
+          "input": "sex",
+          "phrase": {
+            "female": "brides",
+            "male": "grooms"
+          }
+        },
+        {
+          "input": "state",
+          "all": "Malaysia",
+          "phrase": {
+            "Malaysia": "in Malaysia",
+            "_": "in {label}"
+          }
+        }
+      ],
+      "fallbackOrder": [
+        1
+      ],
+      "format": {
+        "type": "number",
+        "digits": 0
+      },
+      "rangeText": {
+        "closed": "{from} to {to}",
+        "open": "{from} or more"
+      },
+      "fallbackCaveat": "There are too few marriages in {label.state} for every age group, so this uses Malaysia as a whole.",
+      "missing": "There are no marriage figures yet."
+    },
+    "text": {
+      "headline": "Older than {pct}",
+      "odds": "Pick a random one of the {group} that year: there's a {chanceAbove} chance they were older than you were.",
+      "sentence": "You married older than about {pct} of the {group} in the latest year, and younger than {pctAbove}.",
+      "caveats": [
+        "Counts the marriages registered that year, first marriages and remarriages alike.",
+        "Ages come in five-year groups; within each group they are assumed to be spread evenly."
+      ]
+    }
+  },
+  {
+    "id": "my-jobless-odds",
+    "mode": "my",
+    "topic": "money",
+    "title": "Unemployment where you live",
+    "question": "How many people like you who want work can't find it?",
+    "kind": "group_share",
+    "datasets": [
+      "my.labour"
+    ],
+    "inputs": [
+      {
+        "key": "sex",
+        "type": "choice",
+        "label": "For",
+        "options": [
+          [
+            "both",
+            "Everyone"
+          ],
+          [
+            "female",
+            "Women"
+          ],
+          [
+            "male",
+            "Men"
+          ]
+        ],
+        "default": "both"
+      },
+      {
+        "key": "state",
+        "type": "select",
+        "label": "State",
+        "options": "@my_states_any",
+        "flags": "my",
+        "default": "Malaysia"
+      }
+    ],
+    "params": {
+      "dataset": "my.labour",
+      "path": [
+        "groups"
+      ],
+      "parts": [
+        {
+          "input": "sex",
+          "phrase": {
+            "both": "people",
+            "female": "women",
+            "male": "men"
+          }
+        },
+        {
+          "input": "state",
+          "phrase": {
+            "Malaysia": "in Malaysia",
+            "_": "in {label}"
+          }
+        }
+      ],
+      "fallbackOrder": [],
+      "then": {
+        "path": [
+          "then",
+          "groups"
+        ],
+        "yearPath": [
+          "then",
+          "year"
+        ],
+        "stat": [
+          "In {thenYear}",
+          "{then}"
+        ]
+      },
+      "missing": "There are no labour figures for that group yet."
+    },
+    "text": {
+      "headline": "{share}",
+      "odds": "Pick a random one of the {sex} {state} who are working or looking for work: there's a {share} chance they have no job ({odds}).",
+      "sentence": "{share} of {sex} {state} who are working or looking for work have no job: the unemployment rate.",
+      "caveats": [
+        "Students, homemakers and retirees who aren't looking for work are not counted."
+      ]
+    }
   }
 ]

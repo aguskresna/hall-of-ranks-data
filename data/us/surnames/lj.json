@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"LJUNGGREN":[98982,183,0.06,91.26,null,0.0,5.46,2.73,null],"LJUCOVIC":[138304,121,0.04,100.0,0.0,0.0,0.0,0.0,0.0],"LJUNGQUIST":[159712,101,0.03,88.12,null,0.0,0.0,null,10.89]}}}

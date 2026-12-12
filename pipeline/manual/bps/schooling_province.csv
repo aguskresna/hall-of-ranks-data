@@ -1,0 +1,40 @@
+province,mean_years,expected_years,mean_years_male,mean_years_female,period
+Indonesia,9.07,13.3,9.35,8.79,2025
+Aceh,9.95,14.4,10.07,9.83,2025
+Sumatera Utara,10.08,13.5,10.25,9.92,2025
+Sumatera Barat,9.77,14.31,9.61,9.89,2025
+Riau,9.55,13.44,9.62,9.48,2025
+Jambi,8.95,13.34,9.2,8.7,2025
+Sumatera Selatan,8.91,12.65,9.12,8.7,2025
+Bengkulu,9.23,13.76,9.47,9.06,2025
+Lampung,8.61,12.79,8.82,8.38,2025
+Kepulauan Bangka Belitung,8.65,12.5,8.66,8.52,2025
+Kepulauan Riau,10.72,13.28,10.85,10.58,2025
+DKI Jakarta,11.59,13.8,11.88,11.31,2025
+Jawa Barat,9.14,13.02,9.46,8.81,2025
+Jawa Tengah,8.15,13.05,8.47,7.84,2025
+DI Yogyakarta,10.2,15.78,10.49,9.93,2025
+Jawa Timur,8.39,13.44,8.81,7.99,2025
+Banten,9.56,13.11,9.85,9.22,2025
+Bali,9.75,13.63,10.37,9.13,2025
+Nusa Tenggara Barat,8.21,13.99,8.75,7.62,2025
+Nusa Tenggara Timur,8.22,13.34,8.36,8.14,2025
+Kalimantan Barat,8.07,12.69,8.39,7.73,2025
+Kalimantan Tengah,8.96,12.78,9.13,8.77,2025
+Kalimantan Selatan,8.81,13.12,9.1,8.53,2025
+Kalimantan Timur,10.1,14.04,10.41,9.83,2025
+Kalimantan Utara,9.44,13.31,9.8,9.3,2025
+Sulawesi Utara,9.91,12.98,9.79,10.04,2025
+Sulawesi Tengah,9.1,13.35,9.17,9.05,2025
+Sulawesi Selatan,9.0,13.56,9.09,8.92,2025
+Sulawesi Tenggara,9.56,13.72,9.8,9.32,2025
+Gorontalo,8.38,13.18,7.89,8.9,2025
+Sulawesi Barat,8.31,12.9,8.52,8.23,2025
+Maluku,10.51,14.1,10.54,10.48,2025
+Maluku Utara,9.5,13.76,9.69,9.3,2025
+Papua Barat,8.07,13.21,10.28,7.73,2025
+Papua Barat Daya,8.69,13.89,10.87,8.67,2025
+Papua,10.01,13.94,10.4,9.91,2025
+Papua Selatan,8.64,12.68,9.06,8.23,2025
+Papua Tengah,6.13,9.64,6.71,5.64,2025
+Papua Pegunungan,4.3,9.98,5.36,3.6,2025

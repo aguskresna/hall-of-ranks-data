@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"CMIEL":[93513,196,0.07,96.43,0.0,null,null,null,null],"CMAR":[101247,178,0.06,97.75,null,null,null,0.0,0.0]}}}

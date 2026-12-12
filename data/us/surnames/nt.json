@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"NTI":[108199,164,0.06,null,96.95,0.0,null,null,null],"NTIM":[128249,133,0.05,null,94.74,null,0.0,null,null],"NTUYEN":[144141,115,0.04,0.0,0.0,99.13,0.0,null,null],"NTIAMOAH":[153769,106,0.04,null,93.4,0.0,0.0,null,0.0]}}}

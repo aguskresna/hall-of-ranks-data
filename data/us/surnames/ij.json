@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"IJAZ":[38214,580,0.2,3.1,null,92.41,null,2.59,0.86],"IJAMES":[39486,557,0.19,56.01,39.14,null,null,2.87,1.8],"IJAMS":[83541,225,0.08,95.56,3.11,0.0,0.0,null,null]}}}

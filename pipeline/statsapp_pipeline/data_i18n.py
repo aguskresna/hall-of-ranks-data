@@ -25,6 +25,7 @@ TERMS_FILE = QUESTIONS_DIR / "i18n" / "data_terms.csv"
 # Dataset id -> paths of text inside its "data": keys separated by "/", "*" for every key or item.
 TEXT_PATHS: dict[str, list[str]] = {
     "world.wpp.indicators": ["countries/*"],
+    "world.ilo.earnings": ["countries/*"],
     "world.aei.country": ["countries/*/name"],
     "world.oecd.hours": ["countries/*/name"],
     "world.oecd.time_use": ["countries/*/name"],
@@ -43,6 +44,11 @@ TEXT_PATHS: dict[str, list[str]] = {
     "us.fed.scf": ["debt/types/*/label"],
     "my.cpi": ["groups/*/label"],
     "my.population": ["ethnicities/*/1"],
+    "my.wages": ["occupations/*"],
+    "my.formal_wages": ["sectors/*"],
+    "my.life_expectancy": ["ethnicities/*"],
+    "my.cars": ["colourNames/*"],
+    "my.fuel": ["fuels/*"],
     "id.bps.poverty_line": ["bands/*/0", "period"],
     "id.bps.cpi": ["groups/*/label"],
     "id.bps.wages": ["jobs/*"],

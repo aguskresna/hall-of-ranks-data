@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:56+00:00","demo":false,"data":{"names":{"YBARRA":[1619,22211,7.53,10.33,0.3,0.4,0.6,0.31,88.06],"YBANEZ":[16734,1709,0.58,9.07,0.35,24.34,0.64,0.82,64.77],"YBARBO":[33280,687,0.23,29.99,null,null,0.0,1.6,67.83]}}}

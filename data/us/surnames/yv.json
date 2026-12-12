@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"YVON":[88020,211,0.07,69.19,14.69,0.0,0.0,0.0,16.11],"YVARRA":[119508,145,0.05,11.03,0.0,null,0.0,null,85.52]}}}

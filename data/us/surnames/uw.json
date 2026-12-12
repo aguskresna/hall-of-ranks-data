@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"UWANAWICH":[116829,149,0.05,92.62,0.0,null,3.36,null,null],"UWAKWE":[129825,131,0.04,0.0,99.24,0.0,0.0,null,null],"UWIMANA":[152628,107,0.04,null,94.39,null,0.0,null,null]}}}

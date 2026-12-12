@@ -383,6 +383,78 @@
       "pipeline": "auto",
       "refresh": "Yearly"
     },
+    "cps_voting": {
+      "name": "Voting and Registration in the Election of November 2024",
+      "publisher": "U.S. Census Bureau",
+      "region": "us",
+      "licenseCode": "PD",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "credit": "U.S. Census Bureau, Current Population Survey, November 2024",
+      "url": "https://www.census.gov/data/tables/time-series/demo/voting-and-registration/p20-590.html",
+      "pipeline": "auto",
+      "refresh": "Every two years (after each November election)"
+    },
+    "bls_ce": {
+      "name": "Consumer Expenditure Surveys",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "region": "us",
+      "licenseCode": "PD",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.bls.gov/opub/copyright-information.htm",
+      "credit": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+      "url": "https://www.bls.gov/cex/",
+      "pipeline": "auto",
+      "refresh": "Yearly (September)"
+    },
+    "census_surnames": {
+      "name": "Frequently occurring surnames, 2010 Census",
+      "publisher": "U.S. Census Bureau",
+      "region": "us",
+      "licenseCode": "PD",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "credit": "U.S. Census Bureau, 2010 Census surnames",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2010_surnames.html",
+      "pipeline": "auto",
+      "refresh": "Once a decade (the 2020 file isn't out yet)"
+    },
+    "ilostat": {
+      "name": "ILOSTAT",
+      "publisher": "International Labour Organization",
+      "region": "world",
+      "licenseCode": "CC BY 4.0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://www.ilo.org/rights-and-permissions",
+      "credit": "International Labour Organization, ILOSTAT, CC BY 4.0",
+      "url": "https://ilostat.ilo.org/data/",
+      "pipeline": "auto",
+      "refresh": "Yearly per country"
+    },
+    "datagovmy_cars": {
+      "name": "New car registrations",
+      "publisher": "Road Transport Department (JPJ), via data.gov.my",
+      "region": "my",
+      "licenseCode": "CC BY 4.0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://data.gov.my/data-catalogue/registration_transactions_car",
+      "credit": "Road Transport Department (JPJ), via data.gov.my, CC BY 4.0",
+      "url": "https://data.gov.my/data-catalogue/registration_transactions_car",
+      "pipeline": "auto",
+      "refresh": "Yearly (the latest complete year)"
+    },
+    "datagovmy_fuel": {
+      "name": "Fuel prices",
+      "publisher": "Ministry of Finance, via data.gov.my",
+      "region": "my",
+      "licenseCode": "CC BY 4.0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://data.gov.my/data-catalogue/fuelprice",
+      "credit": "Ministry of Finance, via data.gov.my, CC BY 4.0",
+      "url": "https://data.gov.my/data-catalogue/fuelprice",
+      "pipeline": "auto",
+      "refresh": "Weekly"
+    },
     "bps": {
       "name": "BPS statistics tables",
       "publisher": "Badan Pusat Statistik (BPS-Statistics Indonesia)",

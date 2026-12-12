@@ -24,6 +24,19 @@ Production and transport equipment operators and labourers,Pengendali peralatan 
 "Professional, technical and related workers","Pekerja profesional, teknikal dan yang berkaitan","Tenaga profesional, teknisi, dan yang sejenis",id.bps.wages
 Sales workers,Pekerja jualan,Tenaga usaha penjualan,id.bps.wages
 Service workers,Pekerja perkhidmatan,Tenaga usaha jasa,id.bps.wages
+Black,Hitam,Hitam,my.cars
+Blue,Biru,Biru,my.cars
+Brown,Coklat,Cokelat,my.cars
+Gold,Emas,Emas,my.cars
+Green,Hijau,Hijau,my.cars
+Grey,Kelabu,Abu-abu,my.cars
+Maroon,Merah marun,Merah marun,my.cars
+Orange,Jingga,Oranye,my.cars
+Pink,Merah jambu,Merah muda,my.cars
+Red,Merah,Merah,my.cars
+Silver,Perak,Perak,my.cars
+White,Putih,Putih,my.cars
+Yellow,Kuning,Kuning,my.cars
 Alcohol and tobacco,Alkohol dan tembakau,Alkohol dan tembakau,my.cpi
 Food and drinks,Makanan dan minuman,Makanan dan minuman,my.cpi
 Furnishings and household upkeep,Perabot dan penyelenggaraan rumah,Perabot dan pemeliharaan rumah tangga,my.cpi
@@ -32,13 +45,34 @@ Information and communication,Maklumat dan komunikasi,Informasi dan komunikasi,m
 Insurance and financial services,Insurans dan perkhidmatan kewangan,Asuransi dan jasa keuangan,my.cpi
 Personal care and other,Penjagaan diri dan lain-lain,Perawatan pribadi dan lainnya,my.cpi
 Restaurants and accommodation,Restoran dan penginapan,Restoran dan akomodasi,my.cpi
-Chinese,Cina,Tionghoa,my.population us.acs.languages
-Everyone,Semua orang,Semua orang,my.population
-Indian,India,India,my.population
-Malay,Melayu,Melayu,my.population us.acs.languages
-Non-citizens,Bukan warganegara,Bukan warga negara,my.population
-Other Bumiputera,Bumiputera lain,Bumiputera lainnya,my.population
+Agriculture,Pertanian,Pertanian,my.formal_wages
+Construction,Pembinaan,Konstruksi,my.formal_wages
+Manufacturing,Pembuatan,Industri pengolahan,my.formal_wages
+Mining and quarrying,Perlombongan dan pengkuarian,Pertambangan dan penggalian,my.formal_wages
+Services,Perkhidmatan,Jasa,my.formal_wages
+Diesel (Peninsular),Diesel (Semenanjung),Diesel (Semenanjung),my.fuel
+"Diesel (Sabah, Sarawak, Labuan)","Diesel (Sabah, Sarawak, Labuan)","Diesel (Sabah, Sarawak, Labuan)",my.fuel
+RON95,RON95,RON95,my.fuel
+RON95 (BUDI95 subsidy),RON95 (subsidi BUDI95),RON95 (subsidi BUDI95),my.fuel
+RON97,RON97,RON97,my.fuel
+Bumiputera,Bumiputera,Bumiputera,my.life_expectancy
+Chinese,Cina,Tionghoa,my.life_expectancy my.population us.acs.languages
+Citizens,Warganegara,Warga negara,my.life_expectancy
+Everyone,Semua orang,Semua orang,my.life_expectancy my.population
+Indian,India,India,my.life_expectancy my.population
+Malay,Melayu,Melayu,my.life_expectancy my.population us.acs.languages
+Non-citizens,Bukan warganegara,Bukan warga negara,my.life_expectancy my.population
+Other Bumiputera,Bumiputera lain,Bumiputera lainnya,my.life_expectancy my.population
 Other citizens,Warganegara lain,Warga negara lainnya,my.population
+Clerical support workers,Pekerja sokongan perkeranian,Tenaga tata usaha,my.wages
+Craft and related trades workers,Pekerja kemahiran dan pertukangan yang berkaitan,"Pekerja pengolahan, kerajinan, dan yang berhubungan",my.wages
+Elementary occupations,Pekerjaan asas,Pekerja kasar,my.wages
+Managers,Pengurus,Manajer,my.wages
+Plant and machine operators and assemblers,"Operator loji dan mesin, dan pemasang",Operator dan perakit mesin,my.wages
+Professionals,Profesional,Profesional,my.wages
+Service and sales workers,Pekerja perkhidmatan dan jualan,Tenaga usaha jasa dan penjualan,my.wages
+"Skilled agricultural, forestry and fishery workers","Pekerja mahir pertanian, perhutanan dan perikanan","Pekerja terampil pertanian, kehutanan, dan perikanan",my.wages
+Technicians and associate professionals,Juruteknik dan profesional bersekutu,Teknisi dan asisten profesional,my.wages
 Accounting,Perakaunan,Akuntansi,us.acs.degree_earnings
 Actuarial science,Sains aktuari,Ilmu aktuaria,us.acs.degree_earnings
 Advertising and public relations,Pengiklanan dan perhubungan awam,Periklanan dan hubungan masyarakat,us.acs.degree_earnings
@@ -205,162 +239,162 @@ Treatment therapy professions,Profesion terapi rawatan,Profesi terapi pengobatan
 United states history,Sejarah Amerika Syarikat,Sejarah Amerika Serikat,us.acs.degree_earnings
 Visual and performing arts,Seni visual dan persembahan,Seni rupa dan seni pertunjukan,us.acs.degree_earnings
 Zoology,Zoologi,Zoologi,us.acs.degree_earnings
-Afghanistan,Afghanistan,Afganistan,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Afghanistan,Afghanistan,Afganistan,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Africa,Afrika,Afrika,us.acs.diaspora
 Albania,Albania,Albania,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Algeria,Algeria,Aljazair,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 "Americas, Not Specified","Benua Amerika, tidak dinyatakan","Benua Amerika, tidak disebutkan",us.acs.diaspora
-Antigua and Barbuda,Antigua dan Barbuda,Antigua dan Barbuda,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Argentina,Argentina,Argentina,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Armenia,Armenia,Armenia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Antigua and Barbuda,Antigua dan Barbuda,Antigua dan Barbuda,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Argentina,Argentina,Argentina,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Armenia,Armenia,Armenia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Asia,Asia,Asia,us.acs.diaspora
-Australia,Australia,Australia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Austria,Austria,Austria,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Australia,Australia,Australia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Austria,Austria,Austria,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Azerbaijan,Azerbaijan,Azerbaijan,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Azores Islands,Kepulauan Azores,Kepulauan Azores,us.acs.diaspora
-Bahamas,Bahamas,Bahama,us.acs.diaspora world.wpp.indicators
-Bangladesh,Bangladesh,Bangladesh,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Barbados,Barbados,Barbados,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Bahamas,Bahamas,Bahama,us.acs.diaspora world.ilo.earnings world.wpp.indicators
+Bangladesh,Bangladesh,Bangladesh,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Barbados,Barbados,Barbados,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Belarus,Belarus,Belarus,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Belgium,Belgium,Belgia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Belize,Belize,Belize,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Belgium,Belgium,Belgia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Belize,Belize,Belize,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Bermuda,Bermuda,Bermuda,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Bhutan,Bhutan,Bhutan,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Bhutan,Bhutan,Bhutan,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Bolivia,Bolivia,Bolivia,us.acs.diaspora world.aei.country world.factbook.religion
-Bosnia and Herzegovina,Bosnia dan Herzegovina,Bosnia dan Herzegovina,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Brazil,Brazil,Brasil,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Bulgaria,Bulgaria,Bulgaria,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.time_use world.wpp.indicators
-Cabo Verde,Cabo Verde,Tanjung Verde,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Cambodia,Kemboja,Kamboja,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Bosnia and Herzegovina,Bosnia dan Herzegovina,Bosnia dan Herzegovina,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Brazil,Brazil,Brasil,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Bulgaria,Bulgaria,Bulgaria,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.time_use world.wpp.indicators
+Cabo Verde,Cabo Verde,Tanjung Verde,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Cambodia,Kemboja,Kamboja,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Cameroon,Cameroon,Kamerun,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Canada,Kanada,Kanada,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Canada,Kanada,Kanada,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 "Caribbean, Not Specified","Caribbean, tidak dinyatakan","Karibia, tidak disebutkan",us.acs.diaspora
-Chile,Chile,Cile,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
+Chile,Chile,Cile,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.wpp.indicators
 China,China,Tiongkok,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Colombia,Colombia,Kolombia,us.acs.diaspora world.aei.country world.oecd.hours world.wpp.indicators
+Colombia,Colombia,Kolombia,us.acs.diaspora world.aei.country world.ilo.earnings world.oecd.hours world.wpp.indicators
 Congo,Congo,Kongo,us.acs.diaspora world.wpp.indicators
-Costa Rica,Costa Rica,Kosta Rika,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
-Croatia,Croatia,Kroasia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.time_use world.wpp.indicators
+Costa Rica,Costa Rica,Kosta Rika,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.wpp.indicators
+Croatia,Croatia,Kroasia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.time_use world.wpp.indicators
 Cuba,Cuba,Kuba,us.acs.diaspora world.factbook.religion world.wpp.indicators
 Czech Republic,Republik Czech,Republik Ceko,us.acs.diaspora
 Czechoslovakia,Czechoslovakia,Cekoslowakia,us.acs.diaspora
-Democratic Republic of the Congo,Republik Demokratik Congo,Republik Demokratik Kongo,us.acs.diaspora world.wpp.indicators
-Denmark,Denmark,Denmark,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Democratic Republic of the Congo,Republik Demokratik Congo,Republik Demokratik Kongo,us.acs.diaspora world.ilo.earnings world.wpp.indicators
+Denmark,Denmark,Denmark,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Dominica,Dominica,Dominika,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Dominican Republic,Republik Dominican,Republik Dominika,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Dominican Republic,Republik Dominican,Republik Dominika,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 "Eastern Africa, Not Specified","Afrika Timur, tidak dinyatakan","Afrika Timur, tidak disebutkan",us.acs.diaspora
-Ecuador,Ecuador,Ekuador,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Egypt,Mesir,Mesir,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-El Salvador,El Salvador,El Salvador,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Ecuador,Ecuador,Ekuador,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Egypt,Mesir,Mesir,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+El Salvador,El Salvador,El Salvador,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 England,England,Inggris,us.acs.diaspora
 Eritrea,Eritrea,Eritrea,us.acs.diaspora world.wpp.indicators
-Ethiopia,Ethiopia,Etiopia,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Ethiopia,Ethiopia,Etiopia,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Europe,Eropah,Eropa,us.acs.diaspora
-Fiji,Fiji,Fiji,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Finland,Finland,Finlandia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-France,Perancis,Prancis,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Gambia,Gambia,Gambia,us.acs.diaspora world.wpp.indicators
-Georgia,Georgia,Georgia,us.acs.diaspora us.bls.oews world.aei.country world.factbook.religion world.wpp.indicators
-Germany,Jerman,Jerman,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Ghana,Ghana,Ghana,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Greece,Greece,Yunani,us.acs.diaspora world.aei.country world.oecd.hours world.oecd.time_use world.wpp.indicators
+Fiji,Fiji,Fiji,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Finland,Finland,Finlandia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+France,Perancis,Prancis,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Gambia,Gambia,Gambia,us.acs.diaspora world.ilo.earnings world.wpp.indicators
+Georgia,Georgia,Georgia,us.acs.diaspora us.bls.oews world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Germany,Jerman,Jerman,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Ghana,Ghana,Ghana,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Greece,Greece,Yunani,us.acs.diaspora world.aei.country world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Grenada,Grenada,Grenada,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Guatemala,Guatemala,Guatemala,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Guinea,Guinea,Guinea,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Guyana,Guyana,Guyana,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Guatemala,Guatemala,Guatemala,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Guinea,Guinea,Guinea,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Guyana,Guyana,Guyana,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Haiti,Haiti,Haiti,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Honduras,Honduras,Honduras,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Honduras,Honduras,Honduras,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Hong Kong,Hong Kong,Hong Kong,us.acs.diaspora world.factbook.religion
-Hungary,Hungary,Hongaria,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Iceland,Iceland,Islandia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
-India,India,India,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.time_use world.wpp.indicators
-Indonesia,Indonesia,Indonesia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Hungary,Hungary,Hongaria,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Iceland,Iceland,Islandia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.wpp.indicators
+India,India,India,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.time_use world.wpp.indicators
+Indonesia,Indonesia,Indonesia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Iran,Iran,Iran,us.acs.diaspora world.factbook.religion
 Iraq,Iraq,Irak,us.acs.diaspora world.aei.country world.wpp.indicators
-Ireland,Ireland,Irlandia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Ireland,Ireland,Irlandia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Israel,Israel,Israel,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
-Italy,Itali,Italia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Italy,Itali,Italia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Ivory Coast,Pantai Gading,Pantai Gading,us.acs.diaspora world.aei.country
 Jamaica,Jamaica,Jamaika,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Japan,Jepun,Jepang,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Jordan,Jordan,Yordania,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Jordan,Jordan,Yordania,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Kazakhstan,Kazakhstan,Kazakhstan,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Kenya,Kenya,Kenya,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Kenya,Kenya,Kenya,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Korea,Korea,Korea,us.acs.diaspora world.oecd.hours world.oecd.time_use
 Kosovo,Kosovo,Kosovo,us.acs.diaspora world.factbook.religion
 Kuwait,Kuwait,Kuwait,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Kyrgyzstan,Kyrgyzstan,Kirgizstan,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Laos,Laos,Laos,us.acs.diaspora world.factbook.religion
-Latvia,Latvia,Latvia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Lebanon,Lubnan,Lebanon,us.acs.diaspora world.aei.country world.wpp.indicators
-Liberia,Liberia,Liberia,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Latvia,Latvia,Latvia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Lebanon,Lubnan,Lebanon,us.acs.diaspora world.aei.country world.ilo.earnings world.wpp.indicators
+Liberia,Liberia,Liberia,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Libya,Libya,Libya,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Lithuania,Lithuania,Lituania,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Lithuania,Lithuania,Lituania,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Macedonia,Macedonia,Makedonia,us.acs.diaspora
 Malaysia,Malaysia,Malaysia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Marshall Islands,Kepulauan Marshall,Kepulauan Marshall,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Mexico,Mexico,Meksiko,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Marshall Islands,Kepulauan Marshall,Kepulauan Marshall,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Mexico,Mexico,Meksiko,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Micronesia,Mikronesia,Mikronesia,us.acs.diaspora
 Moldova,Moldova,Moldova,us.acs.diaspora world.aei.country world.factbook.religion
-Mongolia,Mongolia,Mongolia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Mongolia,Mongolia,Mongolia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Montenegro,Montenegro,Montenegro,us.acs.diaspora world.factbook.religion world.wpp.indicators
 Morocco,Maghribi,Maroko,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Myanmar,Myanmar,Myanmar,us.acs.diaspora world.wpp.indicators
-Nepal,Nepal,Nepal,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Netherlands,Belanda,Belanda,us.acs.diaspora world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Myanmar,Myanmar,Myanmar,us.acs.diaspora world.ilo.earnings world.wpp.indicators
+Nepal,Nepal,Nepal,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Netherlands,Belanda,Belanda,us.acs.diaspora world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 New Zealand,New Zealand,Selandia Baru,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
 Nicaragua,Nicaragua,Nikaragua,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Nigeria,Nigeria,Nigeria,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Nigeria,Nigeria,Nigeria,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 "Northern Africa, Not Specified","Afrika Utara, tidak dinyatakan","Afrika Utara, tidak disebutkan",us.acs.diaspora
 Northern Ireland,Ireland Utara,Irlandia Utara,us.acs.diaspora
-Norway,Norway,Norwegia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Norway,Norway,Norwegia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 "Other Africa, Not Specified","Afrika lain, tidak dinyatakan","Afrika lainnya, tidak disebutkan",us.acs.diaspora
 "Other Asia, Not Specified","Asia lain, tidak dinyatakan","Asia lainnya, tidak disebutkan",us.acs.diaspora
 "Other Europe, Not Specified","Eropah lain, tidak dinyatakan","Eropa lainnya, tidak disebutkan",us.acs.diaspora
 "Other US Island Areas, Oceania, Not Specified, or at Sea","Kawasan kepulauan AS lain, Oceania, tidak dinyatakan, atau di laut","Wilayah kepulauan AS lainnya, Oseania, tidak disebutkan, atau di laut",us.acs.diaspora
-Pakistan,Pakistan,Pakistan,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Panama,Panama,Panama,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Paraguay,Paraguay,Paraguay,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Peru,Peru,Peru,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Philippines,Filipina,Filipina,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Poland,Poland,Polandia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Portugal,Portugal,Portugal,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Romania,Romania,Rumania,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Pakistan,Pakistan,Pakistan,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Panama,Panama,Panama,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Paraguay,Paraguay,Paraguay,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Peru,Peru,Peru,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Philippines,Filipina,Filipina,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Poland,Poland,Polandia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Portugal,Portugal,Portugal,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Romania,Romania,Rumania,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Russia,Rusia,Rusia,us.acs.diaspora
-Rwanda,Rwanda,Rwanda,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Samoa,Samoa,Samoa,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Rwanda,Rwanda,Rwanda,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Samoa,Samoa,Samoa,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Saudi Arabia,Arab Saudi,Arab Saudi,us.acs.diaspora world.aei.country world.wpp.indicators
 Scotland,Scotland,Skotlandia,us.acs.diaspora
-Senegal,Senegal,Senegal,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Serbia,Serbia,Serbia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Sierra Leone,Sierra Leone,Sierra Leone,us.acs.diaspora world.factbook.religion world.wpp.indicators
+Senegal,Senegal,Senegal,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Serbia,Serbia,Serbia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Sierra Leone,Sierra Leone,Sierra Leone,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
 Singapore,Singapura,Singapura,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Slovakia,Slovakia,Slowakia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Somalia,Somalia,Somalia,us.acs.diaspora world.factbook.religion world.wpp.indicators
-South Africa,Afrika Selatan,Afrika Selatan,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.time_use world.wpp.indicators
+Slovakia,Slovakia,Slowakia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Somalia,Somalia,Somalia,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+South Africa,Afrika Selatan,Afrika Selatan,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.time_use world.wpp.indicators
 South America,Amerika Selatan,Amerika Selatan,us.acs.diaspora
 "South Central Asia, Not Specified","Asia Tengah Selatan, tidak dinyatakan","Asia Tengah Selatan, tidak disebutkan",us.acs.diaspora
-Spain,Sepanyol,Spanyol,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Sri Lanka,Sri Lanka,Sri Lanka,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Spain,Sepanyol,Spanyol,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Sri Lanka,Sri Lanka,Sri Lanka,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 St. Kitts-Nevis,Saint Kitts dan Nevis,Saint Kitts dan Nevis,us.acs.diaspora
 St. Lucia,Saint Lucia,Saint Lucia,us.acs.diaspora
 St. Vincent and the Grenadines,Saint Vincent dan Grenadines,Saint Vincent dan Grenadine,us.acs.diaspora
-Sudan,Sudan,Sudan,us.acs.diaspora world.wpp.indicators
-Sweden,Sweden,Swedia,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Switzerland,Switzerland,Swiss,us.acs.diaspora world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
+Sudan,Sudan,Sudan,us.acs.diaspora world.ilo.earnings world.wpp.indicators
+Sweden,Sweden,Swedia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Switzerland,Switzerland,Swiss,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.wpp.indicators
 Syria,Syria,Suriah,us.acs.diaspora world.factbook.religion
 Taiwan,Taiwan,Taiwan,us.acs.diaspora world.aei.country world.factbook.religion
 Tanzania,Tanzania,Tanzania,us.acs.diaspora world.aei.country world.factbook.religion
-Thailand,Thailand,Thailand,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Togo,Togo,Togo,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Tonga,Tonga,Tonga,us.acs.diaspora world.factbook.religion world.wpp.indicators
-Trinidad and Tobago,Trinidad dan Tobago,Trinidad dan Tobago,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Thailand,Thailand,Thailand,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Togo,Togo,Togo,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Tonga,Tonga,Tonga,us.acs.diaspora world.factbook.religion world.ilo.earnings world.wpp.indicators
+Trinidad and Tobago,Trinidad dan Tobago,Trinidad dan Tobago,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Turkey,Turkiye,Turki,us.acs.diaspora world.aei.country
-Uganda,Uganda,Uganda,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Uganda,Uganda,Uganda,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Ukraine,Ukraine,Ukraina,us.acs.diaspora world.aei.country world.wpp.indicators
 United Arab Emirates,Emiriah Arab Bersatu,Uni Emirat Arab,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 "United Kingdom, Not Specified","United Kingdom, tidak dinyatakan","Britania Raya, tidak disebutkan",us.acs.diaspora
-Uruguay,Uruguay,Uruguay,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Uruguay,Uruguay,Uruguay,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 USSR,Kesatuan Soviet,Uni Soviet,us.acs.diaspora
 Uzbekistan,Uzbekistan,Uzbekistan,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
 Venezuela,Venezuela,Venezuela,us.acs.diaspora world.factbook.religion
@@ -369,8 +403,8 @@ West Indies,Hindia Barat,Hindia Barat,us.acs.diaspora
 "Western Africa, Not Specified","Afrika Barat, tidak dinyatakan","Afrika Barat, tidak disebutkan",us.acs.diaspora
 Yemen,Yaman,Yaman,us.acs.diaspora world.factbook.religion world.wpp.indicators
 Yugoslavia,Yugoslavia,Yugoslavia,us.acs.diaspora
-Zambia,Zambia,Zambia,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
-Zimbabwe,Zimbabwe,Zimbabwe,us.acs.diaspora world.aei.country world.factbook.religion world.wpp.indicators
+Zambia,Zambia,Zambia,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Zimbabwe,Zimbabwe,Zimbabwe,us.acs.diaspora world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Bachelor's degree,Ijazah sarjana muda,Sarjana (S1),us.acs.education
 Graduate or professional degree,Ijazah lanjutan atau profesional,Pascasarjana atau gelar profesi,us.acs.education
 High school or GED,Sekolah menengah atau GED,SMA atau GED,us.acs.education
@@ -4609,7 +4643,7 @@ Pennsylvania,Pennsylvania,Pennsylvania,us.bls.oews
 Property Appraisers and Assessors,Penilai dan penaksir harta,Penilai dan penaksir properti,us.bls.oews
 "Protective Service Workers, All Other","Pekerja perkhidmatan perlindungan, lain-lain","Pekerja layanan perlindungan, lainnya",us.bls.oews
 "Psychologists, All Other","Ahli psikologi, lain-lain","Psikolog, lainnya",us.bls.oews
-Puerto Rico,Puerto Rico,Puerto Rico,us.bls.oews world.aei.country world.factbook.religion world.wpp.indicators
+Puerto Rico,Puerto Rico,Puerto Rico,us.bls.oews world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 "Rail Transportation Workers, All Other","Pekerja pengangkutan kereta api, lain-lain","Pekerja transportasi kereta api, lainnya",us.bls.oews
 "Religious Workers, All Other","Pekerja keagamaan, lain-lain","Pekerja keagamaan, lainnya",us.bls.oews
 Rhode Island,Rhode Island,Rhode Island,us.bls.oews
@@ -5183,30 +5217,30 @@ Credit cards,Kad kredit,Kartu kredit,us.fed.scf
 Mortgage and home equity,Gadai janji dan ekuiti rumah,KPR dan pinjaman ekuitas rumah,us.fed.scf
 Other debt,Hutang lain,Utang lainnya,us.fed.scf
 Student loans,Pinjaman pelajar,Pinjaman pendidikan,us.fed.scf
-Angola,Angola,Angola,world.aei.country world.factbook.religion world.wpp.indicators
+Angola,Angola,Angola,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 Bahrain,Bahrain,Bahrain,world.aei.country world.factbook.religion world.wpp.indicators
-Benin,Benin,Benin,world.aei.country world.factbook.religion world.wpp.indicators
-Botswana,Botswana,Botswana,world.aei.country world.factbook.religion world.wpp.indicators
-Burkina Faso,Burkina Faso,Burkina Faso,world.aei.country world.factbook.religion world.wpp.indicators
-Cyprus,Cyprus,Siprus,world.aei.country world.factbook.religion world.wpp.indicators
-Czechia,Czechia,Ceko,world.aei.country world.factbook.religion world.oecd.hours world.wpp.indicators
-Estonia,Estonia,Estonia,world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Luxembourg,Luxembourg,Luksemburg,world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
-Madagascar,Madagascar,Madagaskar,world.aei.country world.factbook.religion world.wpp.indicators
-Malta,Malta,Malta,world.aei.country world.factbook.religion world.wpp.indicators
-Mauritius,Mauritius,Mauritius,world.aei.country world.factbook.religion world.wpp.indicators
-Mozambique,Mozambique,Mozambik,world.aei.country world.factbook.religion world.wpp.indicators
-Namibia,Namibia,Namibia,world.aei.country world.factbook.religion world.wpp.indicators
+Benin,Benin,Benin,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Botswana,Botswana,Botswana,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Burkina Faso,Burkina Faso,Burkina Faso,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Cyprus,Cyprus,Siprus,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Czechia,Czechia,Ceko,world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.wpp.indicators
+Estonia,Estonia,Estonia,world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Luxembourg,Luxembourg,Luksemburg,world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+Madagascar,Madagascar,Madagaskar,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Malta,Malta,Malta,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Mauritius,Mauritius,Mauritius,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Mozambique,Mozambique,Mozambik,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+Namibia,Namibia,Namibia,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
 North Macedonia,Macedonia Utara,Makedonia Utara,world.aei.country world.factbook.religion world.wpp.indicators
 Oman,Oman,Oman,world.aei.country world.factbook.religion world.wpp.indicators
 Palestinian Territory,Wilayah Palestin,Wilayah Palestina,world.aei.country
 Qatar,Qatar,Qatar,world.aei.country world.factbook.religion world.wpp.indicators
 Republic of the Congo,Republik Congo,Republik Kongo,world.aei.country
-Slovenia,Slovenia,Slovenia,world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Slovenia,Slovenia,Slovenia,world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 South Korea,Korea Selatan,Korea Selatan,world.aei.country
 The Netherlands,Belanda,Belanda,world.aei.country
-Tunisia,Tunisia,Tunisia,world.aei.country world.factbook.religion world.wpp.indicators
-United Kingdom,United Kingdom,Britania Raya,world.aei.country world.factbook.religion world.oecd.hours world.oecd.time_use world.wpp.indicators
+Tunisia,Tunisia,Tunisia,world.aei.country world.factbook.religion world.ilo.earnings world.wpp.indicators
+United Kingdom,United Kingdom,Britania Raya,world.aei.country world.factbook.religion world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
 Adventist,Adventis,Advent,world.factbook.religion
 African American Cults/Umbanda,Kultus Afrika-Amerika/Umbanda,Kultus Afrika-Amerika/Umbanda,world.factbook.religion
 African American/umbanda,Afrika-Amerika/umbanda,Afrika-Amerika/umbanda,world.factbook.religion
@@ -5248,12 +5282,12 @@ Buddhist,Buddha,Buddha,world.factbook.religion
 Buddhist (official),Buddha (rasmi),Buddha (resmi),world.factbook.religion
 Buddhist or Taoist,Buddha atau Tao,Buddha atau Tao,world.factbook.religion
 Burma,Myanmar,Myanmar,world.factbook.religion
-Burundi,Burundi,Burundi,world.factbook.religion world.wpp.indicators
+Burundi,Burundi,Burundi,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Calvinist,Calvinis,Calvinis,world.factbook.religion
 Catholic,Katolik,Katolik,world.factbook.religion
 Cayman Islands,Kepulauan Cayman,Kepulauan Cayman,world.factbook.religion world.wpp.indicators
 Central African Republic,Republik Afrika Tengah,Republik Afrika Tengah,world.factbook.religion world.wpp.indicators
-Chad,Chad,Chad,world.factbook.religion world.wpp.indicators
+Chad,Chad,Chad,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Christian,Kristian,Kristen,world.factbook.religion
 "Christian (includes Anglican, Roman Catholic, Presbyterian, Methodist)","Kristian (termasuk Anglikan, Roman Katolik, Presbiterian, Metodis)","Kristen (termasuk Anglikan, Katolik Roma, Presbiterian, Metodis)",world.factbook.religion
 "Christian (majority Coptic Orthodox, other Christians include Armenian Apostolic, Catholic, Maronite, Orthodox, and Anglican)","Kristian (majoriti Ortodoks Koptik, Kristian lain termasuk Apostolik Armenia, Katolik, Maronit, Ortodoks dan Anglikan)","Kristen (mayoritas Ortodoks Koptik, Kristen lainnya termasuk Apostolik Armenia, Katolik, Maronit, Ortodoks, dan Anglikan)",world.factbook.religion
@@ -5268,14 +5302,14 @@ Church of Jesus Christ in Madagascar/Malagasy Lutheran Church/Anglican Church,Ge
 Church of Norway (Evangelical Lutheran - official),Gereja Norway (Evangelikal Lutheran - rasmi),Gereja Norwegia (Injili Lutheran - resmi),world.factbook.religion
 Church of Sweden (Lutheran),Gereja Sweden (Lutheran),Gereja Swedia (Lutheran),world.factbook.religion
 Cocos (Keeling) Islands,Kepulauan Cocos (Keeling),Kepulauan Cocos (Keeling),world.factbook.religion
-Comoros,Comoros,Komoro,world.factbook.religion world.wpp.indicators
+Comoros,Comoros,Komoro,world.factbook.religion world.ilo.earnings world.wpp.indicators
 "Congo, Republic of the",Republik Congo,Republik Kongo,world.factbook.religion
 Congregational Christian Church,Gereja Kristian Kongregasi,Gereja Kristen Kongregasional,world.factbook.religion
-Cook Islands,Kepulauan Cook,Kepulauan Cook,world.factbook.religion world.wpp.indicators
+Cook Islands,Kepulauan Cook,Kepulauan Cook,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Cote d'Ivoire,Pantai Gading,Pantai Gading,world.factbook.religion
 Curacao,Curaçao,Curaçao,world.factbook.religion
 customary beliefs (including Jon Frum cargo cult),kepercayaan adat (termasuk kultus kargo Jon Frum),kepercayaan adat (termasuk kultus kargo Jon Frum),world.factbook.religion
-Djibouti,Djibouti,Djibouti,world.factbook.religion world.wpp.indicators
+Djibouti,Djibouti,Djibouti,world.factbook.religion world.ilo.earnings world.wpp.indicators
 don't know/no answer,tidak tahu/tiada jawapan,tidak tahu/tidak menjawab,world.factbook.religion
 don't know/no response,tidak tahu/tiada jawapan,tidak tahu/tidak menjawab,world.factbook.religion
 don't know/refused,tidak tahu/enggan menjawab,tidak tahu/menolak menjawab,world.factbook.religion
@@ -5284,8 +5318,8 @@ Eastern Orthodox,Ortodoks Timur,Ortodoks Timur,world.factbook.religion
 Eastern Orthodox Christian,Kristian Ortodoks Timur,Kristen Ortodoks Timur,world.factbook.religion
 Eastern Orthodox Christian (official),Kristian Ortodoks Timur (rasmi),Kristen Ortodoks Timur (resmi),world.factbook.religion
 Ekalesia Niue,Ekalesia Niue,Ekalesia Niue,world.factbook.religion
-Equatorial Guinea,Guinea Khatulistiwa,Guinea Khatulistiwa,world.factbook.religion world.wpp.indicators
-Eswatini,Eswatini,Eswatini,world.factbook.religion world.wpp.indicators
+Equatorial Guinea,Guinea Khatulistiwa,Guinea Khatulistiwa,world.factbook.religion world.ilo.earnings world.wpp.indicators
+Eswatini,Eswatini,Eswatini,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Ethiopian Orthodox,Ortodoks Ethiopia,Ortodoks Etiopia,world.factbook.religion
 ethnic religionist,penganut agama etnik,penganut agama etnis,world.factbook.religion
 Evangelical,Evangelikal,Injili,world.factbook.religion
@@ -5308,7 +5342,7 @@ Gabon,Gabon,Gabon,world.factbook.religion world.wpp.indicators
 Gibraltar,Gibraltar,Gibraltar,world.factbook.religion world.wpp.indicators
 Greek Catholic,Katolik Yunani,Katolik Yunani,world.factbook.religion
 Greek Orthodox,Ortodoks Yunani,Ortodoks Yunani,world.factbook.religion
-Guinea-Bissau,Guinea-Bissau,Guinea-Bissau,world.factbook.religion world.wpp.indicators
+Guinea-Bissau,Guinea-Bissau,Guinea-Bissau,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Hindu,Hindu,Hindu,world.factbook.religion
 Icelandic Ethical Humanist Association,Persatuan Humanis Beretika Iceland,Asosiasi Humanis Etis Islandia,world.factbook.religion
 Iglesia ni Cristo,Iglesia ni Cristo,Iglesia ni Cristo,world.factbook.religion
@@ -5326,21 +5360,21 @@ Jersey,Jersey,Jersey,world.factbook.religion world.wpp.indicators
 Jewish,Yahudi,Yahudi,world.factbook.religion
 Kimbanguist,Kimbanguis,Kimbanguis,world.factbook.religion
 Kirat,Kirat,Kirat,world.factbook.religion
-Kiribati,Kiribati,Kiribati,world.factbook.religion world.wpp.indicators
+Kiribati,Kiribati,Kiribati,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Kiribati Protestant Church,Gereja Protestan Kiribati,Gereja Protestan Kiribati,world.factbook.religion
 Kiribati Uniting Church,Gereja Bersatu Kiribati,Gereja Persatuan Kiribati,world.factbook.religion
 "Korea, South",Korea Selatan,Korea Selatan,world.factbook.religion
 Lamaistic Buddhist,Buddha Lama,Buddha Lamaisme,world.factbook.religion
 Latter Day Saints,Orang Suci Zaman Akhir,Orang Suci Zaman Akhir,world.factbook.religion
-Lesotho,Lesotho,Lesotho,world.factbook.religion world.wpp.indicators
+Lesotho,Lesotho,Lesotho,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Liechtenstein,Liechtenstein,Liechtenstein,world.factbook.religion world.wpp.indicators
 Lutheran,Lutheran,Lutheran,world.factbook.religion
 Macau,Macau,Makau,world.factbook.religion
 Malawi,Malawi,Malawi,world.factbook.religion world.wpp.indicators
-Mali,Mali,Mali,world.factbook.religion world.wpp.indicators
+Mali,Mali,Mali,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Mana,Mana,Mana,world.factbook.religion
 Maori,Maori,Maori,world.factbook.religion
-Mauritania,Mauritania,Mauritania,world.factbook.religion world.wpp.indicators
+Mauritania,Mauritania,Mauritania,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Methodist,Metodis,Metodis,world.factbook.religion
 "Micronesia, Federated States of",Negara Persekutuan Mikronesia,Negara Federasi Mikronesia,world.factbook.religion
 Modekngei,Modekngei,Modekngei,world.factbook.religion
@@ -5355,8 +5389,8 @@ Muslim (predominantly Sunni),Islam (kebanyakannya Sunni),Islam (sebagian besar S
 Muslim/Jewish,Islam/Yahudi,Islam/Yahudi,world.factbook.religion
 Nauru,Nauru,Nauru,world.factbook.religion world.wpp.indicators
 New Apostolic,Apostolik Baharu,Kerasulan Baru,world.factbook.religion
-New Caledonia,New Caledonia,Kaledonia Baru,world.factbook.religion world.wpp.indicators
-Niger,Niger,Niger,world.factbook.religion world.wpp.indicators
+New Caledonia,New Caledonia,Kaledonia Baru,world.factbook.religion world.ilo.earnings world.wpp.indicators
+Niger,Niger,Niger,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Niue,Niue,Niue,world.factbook.religion world.wpp.indicators
 no answer,tiada jawapan,tidak menjawab,world.factbook.religion
 no religion,tiada agama,tidak beragama,world.factbook.religion
@@ -5406,7 +5440,7 @@ other traditional religions,agama tradisional lain,agama tradisional lainnya,wor
 "other/none/unspecified (denominations include Roman Catholic, Jehovah's Witness, Serbian Orthodox Christian, Jewish, Baptist, Buddhist, Church of Jesus Christ, Pentecostal, and nondenominational Christian)","lain-lain/tiada/tidak dinyatakan (denominasi termasuk Roman Katolik, Saksi Yehuwa, Kristian Ortodoks Serbia, Yahudi, Baptis, Buddha, Gereja Yesus Kristus, Pentakosta dan Kristian bukan denominasi)","lainnya/tidak ada/tidak disebutkan (denominasi termasuk Katolik Roma, Saksi-Saksi Yehuwa, Kristen Ortodoks Serbia, Yahudi, Baptis, Buddha, Gereja Yesus Kristus, Pentakosta, dan Kristen nondenominasi)",world.factbook.religion
 other/not stated,lain-lain/tidak dinyatakan,lainnya/tidak dinyatakan,world.factbook.religion
 pagan worship,penyembahan pagan,penyembahan pagan,world.factbook.religion
-Palau,Palau,Palau,world.factbook.religion world.wpp.indicators
+Palau,Palau,Palau,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Papua New Guinea,Papua New Guinea,Papua Nugini,world.factbook.religion world.wpp.indicators
 Pentecostal,Pentakosta,Pentakosta,world.factbook.religion
 Pitcairn Islands,Kepulauan Pitcairn,Kepulauan Pitcairn,world.factbook.religion
@@ -5425,13 +5459,13 @@ Roman Catholic (official) more than,Roman Katolik (rasmi) lebih daripada,Katolik
 Romanian Orthodox,Ortodoks Romania,Ortodoks Rumania,world.factbook.religion
 Russian Orthodox,Ortodoks Rusia,Ortodoks Rusia,world.factbook.religion
 "Saint Helena, Ascension, and Tristan da Cunha","Saint Helena, Ascension dan Tristan da Cunha","Saint Helena, Ascension, dan Tristan da Cunha",world.factbook.religion
-Saint Lucia,Saint Lucia,Saint Lucia,world.factbook.religion world.wpp.indicators
+Saint Lucia,Saint Lucia,Saint Lucia,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Saint Pierre and Miquelon,Saint Pierre dan Miquelon,Saint Pierre dan Miquelon,world.factbook.religion world.wpp.indicators
 Saint Vincent and the Grenadines,Saint Vincent dan Grenadines,Saint Vincent dan Grenadine,world.factbook.religion world.wpp.indicators
 Saio/Zione,Saio/Zione,Saio/Zione,world.factbook.religion
 Salutiste,Bala Keselamatan,Bala Keselamatan,world.factbook.religion
 Salvation Army,Bala Keselamatan,Bala Keselamatan,world.factbook.religion
-Sao Tome and Principe,Sao Tome dan Principe,Sao Tome dan Principe,world.factbook.religion world.wpp.indicators
+Sao Tome and Principe,Sao Tome dan Principe,Sao Tome dan Principe,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Serbian Orthodox,Ortodoks Serbia,Ortodoks Serbia,world.factbook.religion
 Seventh Day Adventist,Adventis Hari Ketujuh,Advent Hari Ketujuh,world.factbook.religion
 Seychelles,Seychelles,Seychelles,world.factbook.religion world.wpp.indicators
@@ -5443,11 +5477,11 @@ Solomon Islands,Kepulauan Solomon,Kepulauan Solomon,world.factbook.religion worl
 South Sudan,Sudan Selatan,Sudan Selatan,world.factbook.religion world.wpp.indicators
 Spirtism (Espírita),Spiritisme (Espírita),Spiritisme (Espírita),world.factbook.religion
 Sunni Muslim,Islam Sunni,Islam Sunni,world.factbook.religion
-Suriname,Suriname,Suriname,world.factbook.religion world.wpp.indicators
+Suriname,Suriname,Suriname,world.factbook.religion world.ilo.earnings world.wpp.indicators
 Tajikistan,Tajikistan,Tajikistan,world.factbook.religion world.wpp.indicators
 Taoist,Tao,Tao,world.factbook.religion
-Timor-Leste,Timor-Leste,Timor Leste,world.factbook.religion world.wpp.indicators
-Tokelau,Tokelau,Tokelau,world.factbook.religion world.wpp.indicators
+Timor-Leste,Timor-Leste,Timor Leste,world.factbook.religion world.ilo.earnings world.wpp.indicators
+Tokelau,Tokelau,Tokelau,world.factbook.religion world.ilo.earnings world.wpp.indicators
 traditional,tradisional,tradisional,world.factbook.religion
 Traditional,tradisional,tradisional,world.factbook.religion
 Traditional (North American Indigenous),Tradisional (Orang Asal Amerika Utara),Tradisional (Pribumi Amerika Utara),world.factbook.religion
@@ -5473,17 +5507,26 @@ Vodoun,Vodun,Vodun,world.factbook.religion
 Wallis and Futuna,Wallis dan Futuna,Wallis dan Futuna,world.factbook.religion
 Winti,Winti,Winti,world.factbook.religion
 Worship Centre,Pusat Ibadat,Pusat Ibadah,world.factbook.religion
+Bolivia (Plurinational State of),Bolivia (Negara Plurinasional),Bolivia (Negara Plurinasional),world.ilo.earnings world.wpp.indicators
+Côte d'Ivoire,Pantai Gading,Pantai Gading,world.ilo.earnings world.wpp.indicators
+Lao People's Democratic Republic,Republik Demokratik Rakyat Laos,Republik Demokratik Rakyat Laos,world.ilo.earnings world.wpp.indicators
+Maldives,Maldives,Maladewa,world.ilo.earnings world.wpp.indicators
+Republic of Moldova,Republik Moldova,Republik Moldova,world.ilo.earnings world.wpp.indicators
+State of Palestine,Negara Palestin,Negara Palestina,world.ilo.earnings world.wpp.indicators
+Türkiye,Turkiye,Turki,world.ilo.earnings world.oecd.hours world.oecd.time_use world.wpp.indicators
+United Republic of Tanzania,Republik Bersatu Tanzania,Republik Persatuan Tanzania,world.ilo.earnings world.wpp.indicators
+United States of America,Amerika Syarikat,Amerika Serikat,world.ilo.earnings world.wpp.indicators
+Venezuela (Bolivarian Republic of),Venezuela (Republik Bolivarian),Venezuela (Republik Bolivarian),world.ilo.earnings world.wpp.indicators
+Viet Nam,Vietnam,Vietnam,world.ilo.earnings world.wpp.indicators
+Wallis and Futuna Islands,Kepulauan Wallis dan Futuna,Kepulauan Wallis dan Futuna,world.ilo.earnings world.wpp.indicators
 Slovak Republic,Republik Slovak,Republik Slowakia,world.oecd.hours
-Türkiye,Turkiye,Turki,world.oecd.hours world.oecd.time_use world.wpp.indicators
 China (People’s Republic of),China (Republik Rakyat),Tiongkok (Republik Rakyat),world.oecd.time_use
-Bolivia (Plurinational State of),Bolivia (Negara Plurinasional),Bolivia (Negara Plurinasional),world.wpp.indicators
 "Bonaire, Sint Eustatius and Saba","Bonaire, Sint Eustatius dan Saba","Bonaire, Sint Eustatius, dan Saba",world.wpp.indicators
 Brunei Darussalam,Brunei Darussalam,Brunei Darussalam,world.wpp.indicators
 "China, Hong Kong SAR","China, Wilayah Pentadbiran Khas Hong Kong","Tiongkok, Daerah Administratif Khusus Hong Kong",world.wpp.indicators
 "China, Macao SAR","China, Wilayah Pentadbiran Khas Macau","Tiongkok, Daerah Administratif Khusus Makau",world.wpp.indicators
 "China, Taiwan Province of China","China, Wilayah Taiwan","Tiongkok, Provinsi Taiwan",world.wpp.indicators
 Curaçao,Curaçao,Curaçao,world.wpp.indicators
-Côte d'Ivoire,Pantai Gading,Pantai Gading,world.wpp.indicators
 Dem. People's Republic of Korea,Republik Demokratik Rakyat Korea,Republik Demokratik Rakyat Korea,world.wpp.indicators
 Falkland Islands (Malvinas),Kepulauan Falkland (Malvinas),Kepulauan Falkland (Malvinas),world.wpp.indicators
 French Guiana,Guiana Perancis,Guyana Prancis,world.wpp.indicators
@@ -5493,14 +5536,11 @@ Guernsey,Guernsey,Guernsey,world.wpp.indicators
 Holy See,Takhta Suci,Takhta Suci,world.wpp.indicators
 Iran (Islamic Republic of),Iran (Republik Islam),Iran (Republik Islam),world.wpp.indicators
 Kosovo (under UNSC res. 1244),Kosovo (di bawah resolusi Majlis Keselamatan PBB 1244),Kosovo (berdasarkan resolusi Dewan Keamanan PBB 1244),world.wpp.indicators
-Lao People's Democratic Republic,Republik Demokratik Rakyat Laos,Republik Demokratik Rakyat Laos,world.wpp.indicators
-Maldives,Maldives,Maladewa,world.wpp.indicators
 Martinique,Martinique,Martinik,world.wpp.indicators
 Mayotte,Mayotte,Mayotte,world.wpp.indicators
 Micronesia (Fed. States of),Mikronesia (Negara Persekutuan),Mikronesia (Negara Federasi),world.wpp.indicators
 Northern Mariana Islands,Kepulauan Mariana Utara,Kepulauan Mariana Utara,world.wpp.indicators
 Republic of Korea,Republik Korea,Republik Korea,world.wpp.indicators
-Republic of Moldova,Republik Moldova,Republik Moldova,world.wpp.indicators
 Russian Federation,Persekutuan Rusia,Federasi Rusia,world.wpp.indicators
 Réunion,Réunion,Réunion,world.wpp.indicators
 Saint Barthélemy,Saint Barthélemy,Saint Barthélemy,world.wpp.indicators
@@ -5509,13 +5549,7 @@ Saint Kitts and Nevis,Saint Kitts dan Nevis,Saint Kitts dan Nevis,world.wpp.indi
 Saint Martin (French part),Saint Martin (bahagian Perancis),Saint Martin (bagian Prancis),world.wpp.indicators
 San Marino,San Marino,San Marino,world.wpp.indicators
 Sint Maarten (Dutch part),Sint Maarten (bahagian Belanda),Sint Maarten (bagian Belanda),world.wpp.indicators
-State of Palestine,Negara Palestin,Negara Palestina,world.wpp.indicators
 Syrian Arab Republic,Republik Arab Syria,Republik Arab Suriah,world.wpp.indicators
-United Republic of Tanzania,Republik Bersatu Tanzania,Republik Persatuan Tanzania,world.wpp.indicators
-United States of America,Amerika Syarikat,Amerika Serikat,world.wpp.indicators
 United States Virgin Islands,Kepulauan Virgin Amerika Syarikat,Kepulauan Virgin Amerika Serikat,world.wpp.indicators
-Venezuela (Bolivarian Republic of),Venezuela (Republik Bolivarian),Venezuela (Republik Bolivarian),world.wpp.indicators
-Viet Nam,Vietnam,Vietnam,world.wpp.indicators
-Wallis and Futuna Islands,Kepulauan Wallis dan Futuna,Kepulauan Wallis dan Futuna,world.wpp.indicators
 Western Sahara,Sahara Barat,Sahara Barat,world.wpp.indicators
 World,Dunia,Dunia,world.wpp.indicators

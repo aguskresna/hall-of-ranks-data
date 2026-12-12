@@ -1,0 +1,1 @@
+{"id":"us.census.surnames","kind":"table","sources":["census_surnames"],"year":2010,"built":"2026-12-12T03:30:57+00:00","demo":false,"data":{"names":{"GSELL":[32169,717,0.24,91.91,null,2.09,null,3.07,2.79],"GSCHWIND":[53667,385,0.13,92.99,null,null,2.34,1.82,2.08],"GSCHWEND":[78316,244,0.08,96.72,0.0,null,0.0,null,2.05]}}}

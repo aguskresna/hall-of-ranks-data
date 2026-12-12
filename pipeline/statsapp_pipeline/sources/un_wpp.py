@@ -20,7 +20,8 @@ INDICATORS = "WPP2024_Demographic_Indicators_Medium.csv.gz"
 POP_AGE = "WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz"
 # Estimates for past years, for "then and now": where the same age stood THEN_YEARS ago.
 POP_AGE_PAST = "WPP2024_PopulationBySingleAgeSex_Medium_1950-2023.csv.gz"
-THEN_YEARS = 20
+THEN_YEARS = 20  # the default; BACKS are the choices the questions offer
+BACKS = (10, 20, 30)
 LIFE = {"B": "WPP2024_Life_Table_Complete_Medium_Both_2024-2100.csv.gz",
         "F": "WPP2024_Life_Table_Complete_Medium_Female_2024-2100.csv.gz",
         "M": "WPP2024_Life_Table_Complete_Medium_Male_2024-2100.csv.gz"}
@@ -48,12 +49,16 @@ def code_locations(df: pd.DataFrame) -> pd.DataFrame:
 def build(ctx) -> None:
     year = min(max(ctx.today.year, 2024), 2100)
     loc = ["LocID", "ISO3_code", "LocTypeName", "Location", "Time"]
-    ind = read(ctx.manual(INDICATORS, HOW), loc + ["TPopulation1July", "Births", "TFR", "MAC", "LEx"], lambda c: c["Time"].between(FIRST, LAST))
+    ind = read(ctx.manual(INDICATORS, HOW), loc + ["TPopulation1July", "Births", "TFR", "MAC", "LEx", "MedianAgePop"], lambda c: c["Time"].between(FIRST, LAST))
     ages = read(ctx.manual(POP_AGE, HOW), loc + ["AgeGrpStart", "PopMale", "PopFemale"], lambda c: c["Time"] == year)
     tables = {s: read(ctx.manual(name, HOW), loc + ["AgeGrpStart", "lx", "ex"], lambda c: c["Time"] == year) for s, name in LIFE.items()}
-    then = year - THEN_YEARS
-    ages_then = read(ctx.manual(POP_AGE_PAST if then <= 2023 else POP_AGE, HOW), loc + ["AgeGrpStart", "PopMale", "PopFemale"], lambda c: c["Time"] == then)
-    build_from(ctx, ind, ages, tables, year, ages_then)
+    thens = [year - b for b in BACKS]
+    cols = loc + ["AgeGrpStart", "PopMale", "PopFemale"]
+    past = read(ctx.manual(POP_AGE_PAST, HOW), cols, lambda c: c["Time"].isin([t for t in thens if t <= 2023]))
+    later = [t for t in thens if t > 2023]
+    if later:
+        past = pd.concat([past, read(ctx.manual(POP_AGE, HOW), cols, lambda c: c["Time"].isin(later))], ignore_index=True)
+    build_from(ctx, ind, ages, tables, year, past)
 
 
 def age_groups(ages: pd.DataFrame) -> dict:
@@ -73,10 +78,10 @@ def build_from(ctx, ind: pd.DataFrame, ages: pd.DataFrame, tables: dict[str, pd.
     names["WLD"] = "World"
     series = {}
     n = LAST - FIRST + 1
-    fields = {"pop": ("TPopulation1July", 3), "births": ("Births", 3), "tfr": ("TFR", 3), "mac": ("MAC", 2), "e0": ("LEx", 2)}
+    fields = {"pop": ("TPopulation1July", 3), "births": ("Births", 3), "tfr": ("TFR", 3), "mac": ("MAC", 2), "e0": ("LEx", 2), "medAge": ("MedianAgePop", 1)}
     for code, rows in ind.groupby("code"):
         rows = rows.set_index("Time").reindex(range(FIRST, LAST + 1))
-        series[code] = {k: [None if pd.isna(v) else round(float(v), d) for v in rows[col]] for k, (col, d) in fields.items()}
+        series[code] = {k: [None if pd.isna(v) else round(float(v), d) for v in rows[col]] for k, (col, d) in fields.items() if col in rows}
         if len(series[code]["pop"]) != n:
             raise PipelineError(f"Unexpected years for {code}")
     ctx.write("world.wpp.indicators", {"first": FIRST, "last": LAST, "countries": dict(sorted(names.items())), "series": series},
@@ -84,9 +89,16 @@ def build_from(ctx, ind: pd.DataFrame, ages: pd.DataFrame, tables: dict[str, pd.
 
     ctx.write("world.wpp.pop_age", {"year": year, "groups": age_groups(ages)}, year=year, note="Thousands of people at 1 July, by single year of age (100 = 100+).")
     if ages_then is not None:
-        then = year - THEN_YEARS
-        ctx.write("world.wpp.pop_age_then", {"year": then, "groups": age_groups(ages_then)}, year=then,
-                  note=f"Thousands of people at 1 July {then} ({THEN_YEARS} years before {year}), by single year of age (100 = 100+).")
+        by_back = {}
+        for back in BACKS:
+            rows = ages_then[ages_then["Time"] == year - back]
+            if len(rows):
+                by_back[str(back)] = {"year": year - back, "groups": age_groups(rows)}
+        if str(THEN_YEARS) not in by_back:
+            raise PipelineError(f"No population by age for {year - THEN_YEARS}")
+        default = by_back[str(THEN_YEARS)]
+        ctx.write("world.wpp.pop_age_then", {"year": default["year"], "groups": default["groups"], "byBack": {k: v for k, v in by_back.items() if k != str(THEN_YEARS)}},
+                  year=default["year"], note=f"Thousands of people at 1 July of earlier years, by single year of age (100 = 100+): {THEN_YEARS} years before {year} at the top level, the other choices under byBack (years back).")
 
     by_code: dict[str, dict] = {}
     for sex, df in tables.items():
