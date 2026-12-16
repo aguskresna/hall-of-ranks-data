@@ -19,6 +19,7 @@ Vulnerable (rentan miskin),Rentan miskin,Rentan miskin,id.bps.poverty_line
 Administrative and managerial workers,Pekerja pentadbiran dan pengurusan,Tenaga kepemimpinan dan ketatalaksanaan,id.bps.wages
 "Agricultural, forestry, hunting and fishery workers","Pekerja pertanian, perhutanan, pemburuan dan perikanan","Tenaga usaha pertanian, kehutanan, perburuan, dan perikanan",id.bps.wages
 Clerical and related workers,Pekerja perkeranian dan yang berkaitan,Tenaga tata usaha dan yang sejenis,id.bps.wages
+February 2026,Februari 2026,Februari 2026,id.bps.wages
 Other,lain-lain,lainnya,id.bps.wages world.factbook.religion
 Production and transport equipment operators and labourers,Pengendali peralatan pengeluaran dan pengangkutan serta buruh,"Tenaga produksi, operator alat angkutan, dan pekerja kasar",id.bps.wages
 "Professional, technical and related workers","Pekerja profesional, teknikal dan yang berkaitan","Tenaga profesional, teknisi, dan yang sejenis",id.bps.wages
@@ -5521,6 +5522,7 @@ Viet Nam,Vietnam,Vietnam,world.ilo.earnings world.wpp.indicators
 Wallis and Futuna Islands,Kepulauan Wallis dan Futuna,Kepulauan Wallis dan Futuna,world.ilo.earnings world.wpp.indicators
 Slovak Republic,Republik Slovak,Republik Slowakia,world.oecd.hours
 China (People’s Republic of),China (Republik Rakyat),Tiongkok (Republik Rakyat),world.oecd.time_use
+latest survey,tinjauan terkini,survei terbaru,world.oecd.time_use
 "Bonaire, Sint Eustatius and Saba","Bonaire, Sint Eustatius dan Saba","Bonaire, Sint Eustatius, dan Saba",world.wpp.indicators
 Brunei Darussalam,Brunei Darussalam,Brunei Darussalam,world.wpp.indicators
 "China, Hong Kong SAR","China, Wilayah Pentadbiran Khas Hong Kong","Tiongkok, Daerah Administratif Khusus Hong Kong",world.wpp.indicators

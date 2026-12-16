@@ -73,6 +73,8 @@ def test_publish_writes_hashed_files_and_an_index(tmp_path):
     assert "lists" in catalog and "topics" in catalog
     sources = json.loads((site / index["sources"]["path"]).read_text(encoding="utf-8"))
     assert "bps" in sources and all(s["licenseUrl"] for s in sources.values())
+    # Each source carries its own page, shown in the app beside the answers it feeds.
+    assert all(s["url"].startswith("https://") for s in sources.values())
     assert "max-age=300" in (site / "_headers").read_text()
 
     app = tmp_path / "app"

@@ -90,7 +90,10 @@ def publish(out: Path, *, data_dir: Path = DATA_DIR, qdir: Path = QUESTIONS_DIR,
             index["datasets"][did] = {**meta, **_put(out, did, src.read_bytes())}
 
     registry = load_sources(data_dir)
-    keep = ("name", "publisher", "credit", "license", "licenseUrl", "licenseCode", "region")
+    # url: the publisher's page for the data, shown in the app beside every answer (Google Play wants
+    # each government source named with a working, official link). government: false marks the few
+    # sources that aren't a government or international agency, so the app can say so.
+    keep = ("name", "publisher", "credit", "url", "government", "license", "licenseUrl", "licenseCode", "region")
     sources = {sid: {k: registry[sid][k] for k in keep if k in registry[sid]} for sid in sorted(used_sources)}
     index["catalog"] = _put(out, "catalog", _json_bytes(shown))
     # One overlay per language, so a phone downloads only the language it shows.

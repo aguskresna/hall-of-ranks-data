@@ -47,6 +47,22 @@ def test_the_sheet_covers_every_name_in_the_built_data():
     assert left == {"ms": 0, "id": 0}
 
 
+def test_the_period_in_every_source_line_is_translated():
+    # "February 2026" or "latest survey" printed under an answer read in Malay and Indonesian too.
+    found = data_i18n.collect()
+    terms = data_i18n.load_terms()
+    assert "February 2026" in found and "latest survey" in found
+    for did, spec in load_contract()["datasets"].items():
+        f = DATA_DIR / spec["file"]
+        if "{shard}" in spec["file"] or not f.exists():
+            continue
+        year = json.loads(f.read_text(encoding="utf-8")).get("year")
+        if isinstance(year, str) and any(c.isalpha() for c in year):
+            assert all(terms.get(year, {}).get(lang) for lang in ("ms", "id")), (did, year)
+    published = data_i18n.published("id", {"id.bps.wages"})
+    assert published["terms"]["February 2026"] == "Februari 2026"
+
+
 def test_the_owner_sheet_round_trips_and_checks_corrections(tmp_path):
     sheet = tmp_path / "terms.csv"
     data_i18n.write_terms({"Germany": {"world.wpp.indicators"}, "Answer questions.": {"us.aei.tasks"}}, sheet)

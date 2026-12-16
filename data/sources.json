@@ -32,7 +32,7 @@
       "region": "us",
       "licenseCode": "NCHS",
       "license": "Public domain, with NCHS data-use rules",
-      "licenseUrl": "https://cdc.gov/nchs/data_access/restrictions.htm",
+      "licenseUrl": "https://www.cdc.gov/nchs/policy/data-user-agreement.html",
       "rules": [
         "Use for statistical reporting and analysis only",
         "Make no attempt to identify any person"
@@ -48,7 +48,7 @@
       "region": "us",
       "licenseCode": "NCHS",
       "license": "Public domain, with NCHS data-use rules",
-      "licenseUrl": "https://cdc.gov/nchs/data_access/restrictions.htm",
+      "licenseUrl": "https://www.cdc.gov/nchs/policy/data-user-agreement.html",
       "rules": [
         "Use for statistical reporting and analysis only",
         "Make no attempt to identify any person"
@@ -65,7 +65,7 @@
       "region": "us",
       "licenseCode": "NCHS",
       "license": "Public domain, with NCHS data-use rules",
-      "licenseUrl": "https://cdc.gov/nchs/data_access/restrictions.htm",
+      "licenseUrl": "https://www.cdc.gov/nchs/policy/data-user-agreement.html",
       "rules": [
         "Use for statistical reporting and analysis only",
         "Make no attempt to identify any person"
@@ -235,6 +235,7 @@
       "refresh": "Yearly (around Mother's Day)"
     },
     "births_538": {
+      "government": false,
       "name": "US births by date, 1994-2014",
       "publisher": "FiveThirtyEight, from SSA and CDC/NCHS data",
       "region": "us",
@@ -268,6 +269,7 @@
       "todo": "Built by the anthropic_aei builder (task statements label the Economic Index tasks)."
     },
     "anthropic_aei": {
+      "government": false,
       "name": "Anthropic Economic Index",
       "publisher": "Anthropic",
       "region": "world",
@@ -275,7 +277,7 @@
       "license": "Data CC BY 4.0",
       "licenseUrl": "https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/README.md",
       "credit": "Anthropic Economic Index (Anthropic), CC BY 4.0",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+      "url": "https://www.anthropic.com/economic-index",
       "pipeline": "auto",
       "refresh": "Each new release",
       "todo": "From the latest release, write task usage shares by occupation (us.aei.tasks, with O*NET task text) and usage per person by country (world.aei.country)."
@@ -286,7 +288,7 @@
       "region": "world",
       "licenseCode": "CC BY 3.0 IGO",
       "license": "CC BY 3.0 IGO",
-      "licenseUrl": "https://population.un.org/WPP/Publications/Files/WPP2024_Methodology.pdf",
+      "licenseUrl": "https://population.un.org/wpp/downloads",
       "credit": "United Nations, DESA, Population Division (2024). World Population Prospects 2024",
       "url": "https://population.un.org/wpp/downloads",
       "pipeline": "manual",
@@ -305,12 +307,12 @@
       "region": "world",
       "licenseCode": "CC0",
       "license": "CC0",
-      "licenseUrl": "https://datacatalog.worldbank.org/search/dataset/0063646",
+      "licenseUrl": "https://datacatalog.worldbank.org/search/dataset/0063646/poverty-and-inequality-platform-pip-percentiles",
       "rules": [
         "Do not imply the World Bank endorses the app or use its logo"
       ],
       "credit": "World Bank, Poverty and Inequality Platform (2021 PPP)",
-      "url": "https://datacatalog.worldbank.org/search/dataset/0063646",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0063646/poverty-and-inequality-platform-pip-percentiles",
       "pipeline": "manual",
       "refresh": "About twice a year",
       "manualFiles": [
@@ -323,7 +325,7 @@
       "region": "world",
       "licenseCode": "CC BY 4.0",
       "license": "CC BY 4.0 unless an indicator's metadata says otherwise; the pipeline checks each indicator",
-      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "licenseUrl": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators",
       "rules": [
         "Do not imply the World Bank endorses the app or use its logo",
         "Only use indicators whose metadata license is CC BY"
@@ -339,7 +341,7 @@
       "region": "world",
       "licenseCode": "CC BY 4.0",
       "license": "CC BY 4.0 (content from July 2024)",
-      "licenseUrl": "https://oecd.org/en/about/oecd-open-by-default-policy.html",
+      "licenseUrl": "https://www.oecd.org/en/about/oecd-open-by-default-policy.html",
       "credit": "OECD, CC BY 4.0",
       "url": "https://data-explorer.oecd.org/",
       "pipeline": "auto",
@@ -389,7 +391,7 @@
       "region": "us",
       "licenseCode": "PD",
       "license": "Public domain (U.S. government work)",
-      "licenseUrl": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "licenseUrl": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
       "credit": "U.S. Census Bureau, Current Population Survey, November 2024",
       "url": "https://www.census.gov/data/tables/time-series/demo/voting-and-registration/p20-590.html",
       "pipeline": "auto",
@@ -413,7 +415,7 @@
       "region": "us",
       "licenseCode": "PD",
       "license": "Public domain (U.S. government work)",
-      "licenseUrl": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "licenseUrl": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
       "credit": "U.S. Census Bureau, 2010 Census surnames",
       "url": "https://www.census.gov/topics/population/genealogy/data/2010_surnames.html",
       "pipeline": "auto",

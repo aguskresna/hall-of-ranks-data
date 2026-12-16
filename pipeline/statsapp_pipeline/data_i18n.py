@@ -84,15 +84,19 @@ def collect(data_dir: Path = DATA_DIR) -> dict[str, set[str]]:
     """Each English name in the built data -> the datasets it appears in."""
     contract = load_contract(data_dir)["datasets"]
     out: dict[str, set[str]] = {}
-    for did, paths in TEXT_PATHS.items():
-        spec = contract.get(did)
-        if not spec or not spec.get("file"):
+    for did, spec in contract.items():
+        if not spec.get("file") or "{shard}" in spec["file"]:
             continue
         f = data_dir / spec["file"]
         if not f.exists():
             continue
-        data = load_json(f).get("data", {})
-        for p in paths:
+        envelope = load_json(f)
+        # The period every answer prints in its source line ("February 2026", "latest survey").
+        year = envelope.get("year")
+        if isinstance(year, str) and any(c.isalpha() for c in year):
+            out.setdefault(year, set()).add(did)
+        data = envelope.get("data", {})
+        for p in TEXT_PATHS.get(did, []):
             for s in strings_at(data, p):
                 out.setdefault(s, set()).add(did)
     return out
@@ -140,7 +144,7 @@ def published(lang: str, published_ids: set[str], data_dir: Path = DATA_DIR) -> 
     out = {}
     for en, ids in found.items():
         tr = terms.get(en, {}).get(lang)
-        if tr and tr != en and ids & set(paths):
+        if tr and tr != en and ids & published_ids:
             out[en] = tr
     return {"paths": paths, "terms": dict(sorted(out.items()))}
 
