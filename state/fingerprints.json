@@ -84,8 +84,8 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "158c8222e83f8b8e59c47c5bad50e23a689f8426a06cfd0324e6a2f0b976a1f9",
-    "built": "2026-12-16T16:21:38+00:00",
+    "fingerprint": "64048606c4f408932c2762aa73b6d04576a9598da044803f99a278eaa472e71a",
+    "built": "2026-12-17T08:36:57+00:00",
     "datasets": [
       "us.ahs.size"
     ]
@@ -134,8 +134,8 @@
     ]
   },
   "datagovmy_fuel": {
-    "fingerprint": "0aea0fd327033e919a67f01a88deaca6d8cd4a9ddbf2e44dd664d3f519948a0d",
-    "built": "2026-12-12T03:57:49+00:00",
+    "fingerprint": "58c7da322d95968ddae8a9cb1ac5a068350a082b316e60097461693d761d9cd8",
+    "built": "2026-12-17T08:36:54+00:00",
     "datasets": [
       "my.fuel"
     ]
