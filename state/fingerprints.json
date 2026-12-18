@@ -54,8 +54,8 @@
     ]
   },
   "cdc_wonder": {
-    "fingerprint": "138f434aa674d060cc5ae2d72bcf73c5a647c322bec3f008a370843e6bdfa57e",
-    "built": "2026-11-12T12:08:26+00:00",
+    "fingerprint": "2268f0c808e2aac357b043263669cb3f76051b352051b210efcdaa29754ad41b",
+    "built": "2026-12-18T09:04:18+00:00",
     "datasets": [
       "us.cdc.natality",
       "us.cdc.causes"
@@ -84,8 +84,8 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "64048606c4f408932c2762aa73b6d04576a9598da044803f99a278eaa472e71a",
-    "built": "2026-12-17T08:36:57+00:00",
+    "fingerprint": "f1b360df502759618785653e69692e072d4ca26c79ca35aeeeb7f4b08f0f4cb5",
+    "built": "2026-12-18T08:41:08+00:00",
     "datasets": [
       "us.ahs.size"
     ]
@@ -155,8 +155,8 @@
     ]
   },
   "ilostat": {
-    "fingerprint": "42c980d4b2b56061109682ae8f91d9847f6bc2b6b219497684edaff760357458",
-    "built": "2026-12-12T05:12:26+00:00",
+    "fingerprint": "e7c0c3b2805eabe32ff29f8b0ab7a23b3c2b5aaeced651fec5bf10f87c17ac50",
+    "built": "2026-12-18T09:04:20+00:00",
     "datasets": [
       "world.ilo.earnings"
     ]
@@ -206,8 +206,8 @@
     ]
   },
   "opendosm": {
-    "fingerprint": "fd34f98daad0aa6b106dada256f88400f76191d61d767e51bac6247d033c7ade",
-    "built": "2026-12-12T03:57:42+00:00",
+    "fingerprint": "ed76539211b2be8656b4075501b407a0aed272333a17b7193ceb0aa2c6625119",
+    "built": "2026-12-18T08:41:01+00:00",
     "datasets": [
       "my.hies.percentile",
       "my.wages",

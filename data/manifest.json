@@ -58,7 +58,7 @@
       "year": 2025
     },
     "my.cpi": {
-      "built": "2026-12-12T03:57:34+00:00",
+      "built": "2026-12-18T08:40:54+00:00",
       "file": "my/cpi.json",
       "sources": [
         "opendosm"
@@ -355,12 +355,12 @@
       "year": 2025
     },
     "us.cdc.causes": {
-      "built": "2026-11-12T11:42:15+00:00",
+      "built": "2026-12-18T09:04:18+00:00",
       "file": "us/cdc_causes.json",
       "sources": [
         "cdc_wonder"
       ],
-      "year": 2024
+      "year": 2025
     },
     "us.cdc.natality": {
       "built": "2026-12-10T08:29:55+00:00",
@@ -1395,7 +1395,7 @@
       "year": "2026-01-22"
     },
     "world.ilo.earnings": {
-      "built": "2026-12-12T04:47:14+00:00",
+      "built": "2026-12-18T09:04:20+00:00",
       "file": "world/ilo_earnings.json",
       "sources": [
         "ilostat",
