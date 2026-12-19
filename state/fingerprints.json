@@ -84,8 +84,8 @@
     ]
   },
   "census_ahs": {
-    "fingerprint": "f1b360df502759618785653e69692e072d4ca26c79ca35aeeeb7f4b08f0f4cb5",
-    "built": "2026-12-18T08:41:08+00:00",
+    "fingerprint": "a66547c1c17ead06e4add8f11792f38fb30a728d93985a359cd1c48a330b9443",
+    "built": "2026-12-19T08:09:12+00:00",
     "datasets": [
       "us.ahs.size"
     ]
@@ -238,8 +238,8 @@
     ]
   },
   "worldbank_wdi": {
-    "fingerprint": "0d0418e576e14489210300d3b264114aeca8c44f9c258175212846ef5c1a3e4b",
-    "built": "2026-11-14T13:31:29+00:00",
+    "fingerprint": "0b5aafb54989b02931f96499a72bdc17893e328a4ad2314427c9510af7b781b9",
+    "built": "2026-12-19T08:08:51+00:00",
     "datasets": [
       "world.wdi"
     ]
